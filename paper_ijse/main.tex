@@ -19,8 +19,8 @@
 \newif\ifanonymous
 \IfFileExists{anonymous.flag}{\anonymoustrue}{\anonymousfalse}
 
-\title{Who would climate-AI adaptation funding reach? Research capacity, agricultural heat
-exposure and inclusive allocation}
+\title{Whose climate exposure would AI adaptation funding reach? Research capacity, income and
+inclusive allocation in agriculture}
 \ifanonymous
 \author{}
 \else
@@ -35,37 +35,33 @@ exposure and inclusive allocation}
 
 \begin{abstract}
 \noindent\textbf{Purpose} -- Funders of artificial intelligence (AI) for climate adaptation
-must choose where to build capacity first. This paper asks whose climate exposure is reached
-when funding follows existing climate-AI research strength rather than vulnerability, and
-whether research strength signals greater agricultural resilience.
+must decide where to build capacity first. This paper asks whose agricultural heat exposure
+is reached when funding follows existing climate-AI research capacity, and whether that
+capacity is associated with greater resilience.
 
-\smallskip\noindent\textbf{Design/methodology/approach} -- We combine OpenAlex research
-counts, ERA5 temperature, World Bank decile incomes and agricultural employment for 126
-countries. We compare allocation rules by the equity-weighted share of agricultural heat
-exposure they cover, estimate heat damage to cereal yields, and test with doubly robust
-machine-learning scores whether research capacity lowers that damage.
+\smallskip\noindent\textbf{Design/methodology/approach} -- Using OpenAlex research counts, ERA5
+temperature, decile incomes and agricultural employment for 126 countries, we compare
+allocation rules by the inequality-weighted share of exposure they cover. We then estimate
+heat damage to cereal yields and test, with doubly robust machine learning, whether research
+capacity reduces it.
 
-\smallskip\noindent\textbf{Findings} -- Research capacity is concentrated where agricultural
-heat exposure is low. At a common 37-country budget, research-first allocation covers 3.3 per
-cent of exposure, against 58.8 per cent for poorest-first and 89.6 per cent for
-exposure-first. With inequality-averse weights the share falls to 1.5 per cent. Hot months
-reduce cereal-yield growth, but research capacity is not associated with measurably smaller
-damage.
+\smallskip\noindent\textbf{Findings} -- At a 37-country budget, ranking by research per person
+covers 3.3 per cent of exposure and ranking by total research output 67.6 per cent, against
+58.8 per cent for poorest-first. Weighting poorer households more, total output covers 53.2 per
+cent against 72.8 per cent. Research beyond what income predicts is unrelated to exposure. Heat
+reduces yields; evidence that research capacity reduces this damage is inconclusive.
 
-\smallskip\noindent\textbf{Research limitations/implications} -- Publications measure research
-capacity, not deployment or uptake.
+\smallskip\noindent\textbf{Research limitations/implications} -- Publications measure research,
+not deployment.
 
-\smallskip\noindent\textbf{Practical implications} -- Funders should start from vulnerability
-and fund the delivery capacity the most exposed countries lack.
+\smallskip\noindent\textbf{Practical implications} -- Funders should target exposure and finance
+delivery capacity where it is lacking.
 
-\smallskip\noindent\textbf{Social implications} -- Capability-based targeting risks a
-Matthew effect in climate-AI funding.
+\smallskip\noindent\textbf{Originality/value} -- The paper quantifies whom capability-based
+allocation of climate-AI funding reaches.
 
-\smallskip\noindent\textbf{Originality/value} -- The paper quantifies the reach of
-capability-based allocation of climate-AI funding.
-
-\smallskip\noindent\textbf{Keywords} -- Artificial intelligence, Climate adaptation,
-Agriculture, Inequality, Targeting, Development finance
+\smallskip\noindent\textbf{Keywords} -- Artificial intelligence, Climate adaptation, Agriculture,
+Inequality, Digital divide, Development finance
 
 \smallskip\noindent\textbf{Paper type} -- Research paper
 \end{abstract}
@@ -76,77 +72,81 @@ Artificial intelligence (AI) is increasingly presented as a tool for climate ada
 Machine learning supports early warning of compound hazards, crop and yield forecasting, and
 the targeting of relief \citep{rolnick2022,lealfilho2022,reichstein2025}. Development agencies,
 philanthropies and multilateral banks are beginning to fund ``AI for climate resilience''
-programmes in low- and middle-income countries. Each such programme must decide where to build
-capacity first. One natural answer is to build on existing strength: to fund places with
-research groups, data infrastructure and skilled staff, which can absorb funds quickly and
-deliver results. Another is to start from need: to fund places where people are most exposed
-to climate damage.
+programmes in low- and middle-income countries. Each programme must decide where to build
+capacity first. One answer is to build on existing strength: to fund places with research
+groups, data and skilled staff, which can absorb funds and deliver results quickly. Another is
+to start from need: to fund places where people are most exposed to climate damage.
 
-The two answers coincide only if research capacity is located where exposure is. This paper
-shows that, for agricultural heat exposure, it is not. Climate damage falls disproportionately
-on poor countries and on poor households within them
+The two answers coincide only if research capacity is located where exposure is. Climate damage
+falls disproportionately on poor countries and on poor households within them
 \citep{hallegatte2017,diffenbaugh2019}, and agriculture is the channel through which heat
-reaches the poor most directly \citep{ortizbobea2021,christiaensen2011}. The capabilities to
-develop and use AI are concentrated in rich countries and better-off groups
-\citep{cazzaniga2024,korinek2021}. A funder that allocates by research strength may therefore
-reinforce an existing advantage, a Matthew effect \citep{merton1968}, while leaving the most
-exposed populations without services. \citet{larosa2024} argue that AI can help the most
-climate-vulnerable only if it is inclusive and accessible. The allocation of AI capacity is one
-place where that condition is decided.
+reaches the poor most directly \citep{ortizbobea2021,christiaensen2011}. The capabilities needed
+to develop and use AI are concentrated in rich countries \citep{cazzaniga2024,korinek2021}.
+\citet{larosa2024} argue that AI can help the most climate-vulnerable only if it is inclusive and
+accessible. Where AI capacity is funded is one place where that condition is decided.
 
 We ask two questions, which correspond to the special issue's concern with who benefits from
-AI-driven climate solutions and under what conditions. First, how much of the world's
-agricultural heat exposure, weighted towards poorer households, would a research-first
-allocation reach compared with allocations based on poverty, agricultural employment or
-exposure itself? Second, is there evidence that research capacity buys resilience? If countries
-with stronger climate-AI research suffered smaller yield losses in hot years, a funder could
-argue that capacity is where returns are highest, and the trade-off would be harder to judge.
+AI-driven climate solutions and under what conditions. First, whose agricultural heat exposure
+would a capability-based allocation reach, compared with allocations based on poverty,
+agricultural employment or exposure itself, and how does the answer change when poorer
+households count more? Second, is research capacity associated with greater resilience, which
+would give an efficiency reason to favour it?
 
-We assemble a dataset for 126 countries, 86 of them emerging and developing economies (EMDEs).
-Climate-AI research capacity is a depreciated stock of publications at the intersection of AI
-and climate change from the OpenAlex index \citep{priem2022}. Agricultural heat exposure
-combines population, agricultural employment and the variability of hottest-month temperature
-from the ERA5 reanalysis \citep{hersbach2020}. Poverty weights come from decile incomes in the
-World Bank's Poverty and Inequality Platform.
+We assemble data for 126 countries, 86 of them emerging and developing economies (EMDEs).
+Climate-AI research capacity is a depreciated stock of publications at the intersection of AI and
+climate change from the OpenAlex index \citep{priem2022}. Agricultural heat exposure combines
+population, agricultural employment and the variability of hottest-month temperature from the ERA5
+reanalysis \citep{hersbach2020}. Inequality weights use decile incomes from the World Bank's
+Poverty and Inequality Platform.
 
-The findings are clear on the first question and negative on the second. Research capacity
-is strongly negatively rank-correlated with agricultural employment ($\rho=-0.79$) and with
-equity-weighted exposure ($\rho=-0.63$). At a budget of 37 countries, research-first allocation
-covers 3.3 per cent of exposure, compared with 58.8 per cent for poorest-first, 63.3 per cent
-for most-agricultural-first and 89.6 per cent for an exposure-first benchmark. Weighting
-poorer deciles more heavily lowers research-first coverage to 1.5 per cent. Twenty-six of the
-37 countries it selects are in Europe and Central Asia, and two are in Sub-Saharan Africa. The
-result does not depend on China and India, which together account for almost half of measured
-exposure. On the second question, a 1$^{\circ}$C hotter-than-trend hottest month lowers
-cereal-yield growth by 3.6 percentage points, but doubly robust machine-learning estimates
-find no reliable difference in this damage between countries with more or less climate-AI
-research than their income predicts.
+Three findings stand out. First, whom capability-based targeting reaches depends on how capability
+is measured. Ranking countries by research per person, a measure of research intensity, selects
+mainly small high-income economies and covers 3.3 per cent of exposure at a 37-country budget.
+Ranking by total research output selects large producers, including China, India, Indonesia and
+Pakistan, and covers 67.6 per cent, more than the 58.8 per cent reached by poorest-first. Second,
+once poorer households receive more weight, every capability-based rule falls behind: total output
+covers 53.2 per cent of inequality-weighted exposure, against 72.8 per cent for poorest-first, and
+outside China and India the gap widens to 38 percentage points. Research capacity in excess of what
+a country's income predicts is unrelated to exposure, so the divergence reflects the income
+gradient of research rather than anything specific to AI. Third, a $1^{\circ}$C hotter-than-trend
+hottest month lowers cereal-yield growth by 3.6 percentage points, but the cross-country data
+cannot tell whether research capacity reduces this damage: the estimated difference is small
+relative to its uncertainty.
 
-The paper contributes in three ways. It moves the debate on AI for adaptation from technical
-potential to the distribution of access, which the special issue identifies as a gap. It
-provides a simple, transparent measure of the reach of allocation rules that adaptation
-funders can apply to their own portfolios. And it shows that the efficiency argument for
-capability-based targeting has no support in the cross-country evidence on agricultural
-resilience. Section~\ref{sec:lit} reviews the literature. Section~\ref{sec:data} describes the
-data and Section~\ref{sec:method} the methods. Section~\ref{sec:results} presents the results,
-and Section~\ref{sec:discussion} discusses implications for EMDEs, including Viet Nam and its
-ASEAN neighbours.
+The paper contributes to the special issue in three ways. It moves the debate on AI for
+adaptation from technical potential to the distribution of access. It offers a transparent measure
+of the reach of allocation rules, computable from public data, that funders can apply to their own
+portfolios. And it shows that the inclusiveness of capability-based targeting is not fixed but
+depends on the capability measure and on the weight given to the poor, which are choices funders
+should make explicitly. Section~\ref{sec:lit} reviews the literature, Section~\ref{sec:data}
+describes the data and Section~\ref{sec:method} the methods. Section~\ref{sec:results} reports the
+results and Section~\ref{sec:discussion} discusses implications for EMDEs, including Viet Nam and
+its ASEAN neighbours.
 
 \section{Literature and framework}\label{sec:lit}
 
 \subsection{AI for adaptation and the question of access}
 
 Adaptation is partly an information problem. Households, firms and governments must anticipate
-hazards, identify who is exposed and allocate scarce resources before and after shocks. Machine
-learning lowers the cost of these tasks \citep{rolnick2022,hilbert2016}. Reviews of AI for the
-Sustainable Development Goals identify climate action and food security among the goals AI most
-often enables \citep{vinuesa2020}, and reviews of AI for adaptation document applications in
+hazards, identify who is exposed and allocate scarce resources before and after shocks, and
+machine learning lowers the cost of these tasks \citep{rolnick2022,hilbert2016}. Reviews of AI for
+the Sustainable Development Goals identify climate action and food security among the goals AI
+most often enables \citep{vinuesa2020}, and reviews of AI for adaptation document applications in
 agriculture, water, health and infrastructure \citep{lealfilho2022,cowls2023}. Much of this
-literature is about what AI can do. Less is known about who it will reach. Models trained on
-data from other regions perform poorly in data-scarce settings, and the agencies that run
-early-warning and extension systems need local capacity to adapt and maintain them
-\citep{larosa2024}. Whether AI-enabled adaptation is inclusive therefore depends on where
-capacity is built.
+literature concerns what AI can do rather than whom it will reach. Models trained on data from
+other regions perform poorly in data-scarce settings, and the agencies that run early-warning and
+extension systems need local capacity to adapt and maintain them \citep{larosa2024}. Access also
+depends on connectivity: the value of an AI-based warning or advisory depends on whether exposed
+households can receive it \citep{worldbank2016}. Whether AI-enabled adaptation is inclusive
+therefore depends on where capacity is built and how services are delivered.
+
+AI also has environmental and labour-market costs. Training and running models requires
+electricity and water \citep{strubell2019,devries2023}, data-centre demand is projected to rise
+steeply \citep{iea2025}, and the carbon benefits of AI appear weaker where income is unequal
+\citep{dong2024}. Around 40 per cent of jobs worldwide are exposed to AI, with complementarities
+concentrated among higher-income workers \citep{cazzaniga2024,acemoglu2018}. These costs and
+benefits are distributed across countries in ways that need not match the distribution of climate
+risk, which is the subject of this paper.
 
 \subsection{Who bears agricultural heat damage}
 
@@ -155,344 +155,346 @@ reduce growth in poor countries \citep{dell2012}, the response of output to temp
 non-linear \citep{burke2015}, and damages differ across regions with climate and income
 \citep{kalkuhl2020,hsiang2016}. Crop yields fall sharply once temperatures exceed crop-specific
 thresholds \citep{schlenker2009}, warming since 1980 has reduced global maize and wheat output
-\citep{lobell2011}, and climate change has slowed agricultural productivity growth most in
-warmer, poorer regions \citep{ortizbobea2021}. Because the poorest households in developing
-economies depend disproportionately on farming, and agricultural growth reduces poverty more
-than growth in other sectors \citep{christiaensen2011}, heat damage to agriculture is damage
-concentrated at the bottom of the income distribution.
+\citep{lobell2011}, and climate change has slowed agricultural productivity growth most in warmer,
+poorer regions \citep{ortizbobea2021}. Because the poorest households in developing economies
+depend disproportionately on farming, and agricultural growth reduces poverty more than growth in
+other sectors \citep{christiaensen2011}, heat damage to agriculture is concentrated at the bottom
+of the income distribution.
 
 \subsection{Capability versus need in allocation}
 
-The aid-allocation literature distinguishes allocation by recipient need from allocation by
-donor interest or recipient capacity to use funds \citep{alesina2000}. For adaptation finance,
-\citet{weiler2018} find that vulnerability matters, but that governance and donor interests
-also shape allocations. A capability argument is especially natural for AI, because AI projects
-need data, compute and skilled staff. It implies a trade-off: concentrating funds where capacity
-exists may raise the chance that a project succeeds, but it may also exclude the people whose
-exposure the programme is meant to reduce. Two empirical facts determine the size of this
-trade-off. The first is how far capability and exposure diverge. The second is whether
-capability actually raises the resilience returns to adaptation. We measure both.
+The aid-allocation literature distinguishes allocation by recipient need from allocation by donor
+interest or by the recipient's capacity to use funds \citep{alesina2000}. For adaptation finance,
+\citet{weiler2018} find that vulnerability matters but that governance and donor interests also
+shape allocations. A capability argument is especially natural for AI, because AI projects need
+data, compute and skilled staff. It implies a potential trade-off: concentrating funds where
+capacity exists may raise the chance that projects succeed, but it may exclude the people whose
+exposure a programme is meant to reduce. The size of the trade-off depends on two empirical
+questions: how far capability and exposure diverge, and whether capability raises the resilience
+returns to adaptation. We address both.
 
-We judge allocations by an Atkinson social welfare function \citep{atkinson1970}, in which a
+We judge allocations with an Atkinson social welfare function \citep{atkinson1970}, in which a
 parameter $\epsilon\geq0$ sets how much more weight a unit of protected income receives when it
-accrues to a poorer household. With $\epsilon=0$ every unit counts equally; with $\epsilon=1$
-the weight is inversely proportional to income. This makes the inclusion criterion explicit
-and lets readers see how conclusions depend on it, in the spirit of equality-minded treatment
-choice \citep{kitagawa2021}.
+accrues to a poorer household. With $\epsilon=0$ every unit counts equally; with $\epsilon=1$ the
+weight is inversely proportional to income. This makes the inclusion criterion explicit, in the
+spirit of equality-minded treatment choice \citep{kitagawa2021}.
 
 \section{Data}\label{sec:data}
 
-All data are public, and the code that reproduces every number is available with the paper.
+All data are public, and code that reproduces every number is available on request during review.
 
-\paragraph{Climate-AI research capacity.} We query OpenAlex \citep{priem2022} for every country
-and year since 1998, counting works with at least one author affiliated in the country.
-Climate-AI works are those tagged with the ``artificial intelligence'' or ``machine learning''
-concepts and with ``climate change''. Because capability accumulates, we build a knowledge stock
+\paragraph{Climate-AI research capacity.} We query OpenAlex \citep{priem2022} for every country and
+year since 1998, counting works with at least one author affiliated in the country. Climate-AI
+works are those tagged with the ``artificial intelligence'' or ``machine learning'' concepts and
+with ``climate change''. Because capacity accumulates, we build a knowledge stock
 $K_{it}=\sum_{\tau\le t}(1-\delta)^{t-\tau}C_{i\tau}$ from annual output $C_{i\tau}$ with
-depreciation $\delta=0.15$, express it per million people, and use the country mean of
-$\ln(1+K_{i,t-1}/\text{pop}_{i,t-1})$ over 2000--2023 to rank countries. Publications measure
-research capacity, not deployment; Section~\ref{sec:discussion} returns to this point.
+depreciation $\delta=0.15$. We use three measures. \emph{Research per person} is the mean over
+2000--2023 of $\ln(1+K_{i,t-1}/\text{pop}_{i,t-1})$, with population in millions. \emph{Total
+research output} is $K_i$ in 2022. \emph{Research beyond income} is the residual from regressing
+research per person on a cubic in log GDP per capita; income explains 80 per cent of its variance.
 
 \paragraph{Agricultural heat exposure.} Monthly mean surface temperature comes from the ERA5
-reanalysis \citep{hersbach2020}, aggregated to countries by Our World in Data
-\citep{owid2026}. For each country and year we take the hottest month and remove a
-country-specific linear trend estimated over 1980--2023. The typical shock size $\bar s_i$ is
-the standard deviation of these anomalies over 2000--2023. Agricultural employment shares
-$a_i$ (averaged over 2000--2023) and population in 2023 come from the World Development
-Indicators \citep{wdi2026}.
+reanalysis \citep{hersbach2020}, aggregated to countries by Our World in Data \citep{owid2026}.
+For each country and year we take the hottest month and remove a country-specific linear trend
+estimated over 1980--2023. The typical shock size $\bar s_i$ is the standard deviation of these
+anomalies over 2000--2023. Agricultural employment shares $a_i$ (averaged over 2000--2023),
+population in 2023, GDP per capita and internet use come from the World Development Indicators
+\citep{wdi2026}.
 
-\paragraph{Poverty weights.} Decile mean incomes $y_{id}$ ($d=1,\ldots,10$), in purchasing-power
-parity dollars, come from each country's latest survey in the Poverty and Inequality Platform
-\citep{pip2026}. The share of each decile that depends on agriculture is not observed. In the
-main specification we allocate the agricultural employment share to the poorest deciles first,
-reflecting the concentration of farm households at the bottom of the distribution
+\paragraph{Inequality weights.} Decile mean incomes $y_{id}$ ($d=1,\ldots,10$), in
+purchasing-power parity dollars, come from each country's latest survey in the Poverty and
+Inequality Platform \citep{pip2026}. The share of each decile that depends on agriculture is not
+observed. In the main specification we assign the agricultural employment share to the poorest
+deciles first, reflecting the concentration of farm households at the bottom of the distribution
 \citep{christiaensen2011}: decile $d$'s exposed share is $x_{id}=\min\{1,\max\{0,10a_i-(d-1)\}\}$.
 The alternative assigns the same share $a_i$ to every decile.
 
 \paragraph{Yields.} The outcome for the resilience analysis is $100\times\Delta\ln$ cereal yield
-(kilograms per hectare) from the World Development Indicators. The policy sample contains the
-126 countries with complete data on all inputs. The yield panel contains 3,336 country-years in
-145 countries for which yields and lagged covariates are available.
+(kilograms per hectare) from the World Development Indicators. The policy sample contains the 126
+countries with complete data on all inputs. The yield panel contains 3,336 country-years in 145
+countries for which yields and lagged covariates are available; the first-stage damage regression
+uses all 3,679 country-years in 155 countries with yields and temperature.
 
 \section{Methods}\label{sec:method}
 
 \subsection{Reach of allocation rules}
 
-Equity-weighted agricultural heat exposure of country $i$ is
+Inequality-weighted agricultural heat exposure of country $i$ is
 \begin{equation}\label{eq:exposure}
 H_i(\epsilon)=\text{pop}_i\,\bar s_i\sum_{d=1}^{10}\tfrac{1}{10}\,\omega_{id}(\epsilon)\,x_{id},
 \qquad \omega_{id}(\epsilon)=\left(y_{id}/\bar y\right)^{-\epsilon},
 \end{equation}
 where $\bar y$ is the population-weighted mean decile income and the weights are normalised to a
-population-weighted mean of one, so that $\epsilon=0$ gives every person equal weight. $H_i$
-is proportional to the equity-weighted income protected if adaptation services reduced heat
-sensitivity by the same amount everywhere. A rule $\pi$ that selects a set $S_\pi$ of countries
-covers
+population-weighted mean of one, so that $\epsilon=0$ gives every person equal weight. $H_i$ is an
+index, not a loss: it is proportional to the inequality-weighted income that would be protected if
+adaptation services reduced heat sensitivity by the same amount in every country. A rule $\pi$
+that selects a set $S_\pi$ of countries covers
 \begin{equation}\label{eq:coverage}
 \text{Coverage}(\pi,\epsilon)=\frac{\sum_{i\in S_\pi}H_i(\epsilon)}{\sum_{i=1}^{N}H_i(\epsilon)} .
 \end{equation}
-We compare five rules at a common budget of $k=0.3$, that is 37 of 126 countries:
-\emph{research-first} (largest research stock per person), \emph{poorest-first} (lowest GDP per
-capita), \emph{most-agricultural-first} (highest agricultural employment share),
-\emph{exposure-first} (largest $H_i(0)$, the attainable maximum at $\epsilon=0$) and random
-selection. To summarise the relationship across the whole distribution, we compute the
-concentration index of $H_i$ across countries ranked by research capacity
-\citep{kakwani1997}. It is negative when exposure is concentrated among countries with little
-research, and we report country-bootstrap confidence intervals.
+We compare rules at a common budget of $k=0.3$, that is 37 of 126 countries. The capability-based
+rules select the countries with the highest research per person, total research output, or research
+beyond income. The need-based rules select the poorest countries (lowest GDP per capita), the most
+agricultural (highest agricultural employment share), or the most exposed (largest $H_i(0)$), the
+last being the attainable maximum at $\epsilon=0$. We also report random selection, and a
+permutation benchmark in which research per person is shuffled among countries in the same income
+decile, which shows how much of the result income alone produces. To summarise the relationship
+over the whole distribution we compute the concentration index of $H_i$ across countries ranked by
+research per person \citep{kakwani1997}, with country-bootstrap confidence intervals.
 
-\subsection{Does research capacity buy resilience?}
+\subsection{Is research capacity associated with resilience?}
 
-Coverage holds the resilience gain per unit of exposure fixed. A funder might argue that the gain
-is larger where research capacity is stronger. We test this with cereal yields. Let $Y_{it}$ be
-yield growth, $S_{it}$ the hottest-month anomaly, and $T_{it}$ an indicator of climate-AI
-capacity. Because research is concentrated in rich countries, an indicator based on the level of
-the stock would mostly measure income. We therefore regress the lagged log stock on a cubic in
-lagged log GDP per capita with year effects and set $T_{it}=1$ when the residual is positive, that
-is, when a country has more climate-AI research than its income predicts.
+Coverage holds the resilience gain per unit of exposure fixed. A funder might argue that gains are
+larger where research capacity is stronger. We examine this with cereal yields. Let $Y_{it}$ be
+yield growth, $S_{it}$ the hottest-month anomaly and $T_{it}$ an indicator equal to one when the
+country's research stock exceeds the level its income predicts, obtained by regressing the lagged
+log stock on a cubic in lagged log GDP per capita with year effects. Adjusting for income is
+necessary because an indicator based on the level of research would mostly measure income.
 
 We model $Y_{it}=\beta(X_{it},T_{it})S_{it}+g(X_{it},T_{it})+u_{it}$, where $\beta$ is the heat
 sensitivity of yield growth and $X_{it}$ contains lagged income, internet use, agricultural share,
 urbanisation, population, fertiliser use, adaptation readiness from ND-GAIN
 \citep{chen2015ndgain}, general AI output, baseline temperature, precipitation shocks, year and
-region. The quantity of interest is the resilience difference
-$\rho(X)=\beta(X,1)-\beta(X,0)$. We estimate it with orthogonal, cross-fitted doubly robust
-scores \citep{robinson1988,chernozhukov2018,kennedy2023}. Gradient-boosted trees estimate the
-nuisance functions on country folds; a Robinson-type ratio gives a slope signal for each
-observation; and augmented inverse-propensity weighting across capability states gives a score
-whose mean estimates the average of $\rho$. Propensities are clipped to $[0.1,0.9]$
-\citep{crump2009}. Because results with about 145 countries depend on the assignment of countries
-to folds, we repeat the procedure over 20 random splits and report the median with a
-split-adjusted standard error \citep{chernozhukov2018}. Identification requires that, given $X$,
-capacity is unrelated to unobserved shock sensitivity. We read the estimates as conditional
-associations, and report a conventional fixed-effects interaction for comparison.
-
-\subsection{Should a vulnerability ranking be revised?}
-
-Finally, we ask whether the estimated scores justify departing from an exposure ranking. Starting
-from the exposure-first list, we consider budget-neutral exchanges that replace up to a fixed
-number of listed countries with unlisted ones on one side of a threshold in an observable
-characteristic. An exchange is adopted only if it raises estimated equity-weighted welfare under
-every one of several score specifications, a worst-case criterion in the spirit of
-\citet{kalluszhou2021}. We learn exchanges on training countries and evaluate them on held-out
-countries and on held-out world regions. The full procedure and its simulation properties are in
-the supplementary material.
+region. The quantity of interest is the resilience difference $\rho(X)=\beta(X,1)-\beta(X,0)$. We
+estimate its average with orthogonal, cross-fitted doubly robust scores
+\citep{robinson1988,chernozhukov2018,kennedy2023}: gradient-boosted trees estimate the nuisance
+functions on country folds, a Robinson-type ratio gives a slope signal for each observation, and
+augmented inverse-propensity weighting across capacity states gives a score whose mean estimates
+the average of $\rho$. Propensities are clipped to $[0.1,0.9]$ \citep{crump2009}. Because results
+with about 145 countries depend on how countries are assigned to folds, we repeat the procedure over
+20 random splits and report the median with a split-adjusted standard error
+\citep{chernozhukov2018}. Identification requires that, given $X$, capacity is unrelated to
+unobserved heat sensitivity; we therefore interpret the estimates as conditional associations, and
+report a conventional fixed-effects interaction for comparison.
 
 \section{Results}\label{sec:results}
 
-\subsection{Research capacity and exposure diverge}
+\subsection{Research capacity, income and exposure}
 
-Climate-AI research capacity and agricultural heat exposure are located in different places.
-Across the 126 countries, the Spearman correlation between research capacity and the
-agricultural employment share is $-0.79$, and with log GDP per capita it is $0.82$. The
-correlation with exposure $H_i(0)$ is $-0.49$, and with equity-weighted exposure $H_i(1)$ it is
-$-0.63$ (all $p<0.001$). Only the temperature component of exposure runs the other way
-($\rho=0.46$): anomalies vary more in temperate, research-intensive countries, which works
-against our conclusions.
+Research per person is strongly correlated with income across the 126 countries (Spearman
+$\rho=0.82$) and negatively with the agricultural employment share ($\rho=-0.79$). Its rank
+correlation with exposure $H_i(0)$ is $-0.49$, and with inequality-weighted exposure $H_i(1)$ it is
+$-0.63$ (all $p<0.001$). The temperature component of exposure runs the other way ($\rho=0.46$):
+anomalies vary more in temperate, research-intensive countries. Figure~\ref{fig:curve} plots the
+cumulative share of exposure against countries ranked from the most to the least
+research-intensive. The concentration index is $-0.23$ (95 per cent interval $[-0.42,-0.01]$) at
+$\epsilon=0$ and $-0.37$ ($[-0.52,-0.20]$) at $\epsilon=1$. Research intensity and exposure are
+located in different countries, and more so for the exposure of poorer households.
 
-Figure~\ref{fig:curve} plots the cumulative share of exposure against the cumulative share of
-countries, ranked from the most to the least research-intensive. Both curves lie below the
-diagonal over most of the range: the most research-intensive countries hold much less than a
-proportional share of exposure, and the curves catch up only when the least research-intensive
-countries, India among them, are added. The concentration index is $-0.23$ (95 per cent interval $[-0.42,-0.01]$) at
-$\epsilon=0$ and $-0.37$ ($[-0.52,-0.20]$) with inequality-averse weights. Weighting the poor
-more heavily makes the mismatch larger.
+Income accounts for most of this pattern. Research beyond income has a rank correlation with
+exposure of only $-0.15$ ($p=0.10$) at $\epsilon=0$ and $-0.08$ ($p=0.38$) at $\epsilon=1$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.72\linewidth]{concentration_curve.pdf}
-\caption{Cumulative share of agricultural heat exposure across 126 countries ranked by
-climate-AI research per person, from highest to lowest. The vertical line marks the 37-country
-budget. Curves below the diagonal indicate that exposure is concentrated in countries with
-little research capacity.}
+\caption{Cumulative share of agricultural heat exposure across 126 countries ranked by climate-AI
+research per person, from highest to lowest. The vertical line marks the 37-country budget. Curves
+below the diagonal indicate that exposure is concentrated in countries with little research per
+person.}
 \label{fig:curve}
 \end{figure}
 
 \subsection{Reach of allocation rules}
 
-Table~\ref{tab:coverage} reports coverage at the 37-country budget. Research-first allocation
-covers 3.3 per cent of exposure with equal weights per person, below the 29.4 per cent expected
-from random selection. Poorest-first covers 58.8 per cent, most-agricultural-first 63.3 per
-cent, and exposure-first 89.6 per cent. Research-first thus reaches less than 4 per cent of the
-exposure attainable at this budget. With $\epsilon=1$ and exposure assigned to the poorest
-deciles first, its share falls to 1.5 per cent, while the shares of poorest-first and
-most-agricultural-first rise to 72.8 and 78.4 per cent. Assigning exposure uniformly across
-deciles gives the same ordering.
+Table~\ref{tab:coverage} reports coverage at the 37-country budget. Three patterns stand out.
+
+First, the capability measure matters. Research per person selects mainly small high-income
+economies (26 of its 37 countries are in Europe and Central Asia, and five are EMDEs) and covers
+3.3 per cent of exposure, below the 29.4 per cent expected from random selection. Shuffling
+research within income deciles gives 5.2 per cent on average (5th--95th percentile 3.4--7.2), so
+the low coverage is almost entirely an income effect. Total research output selects large
+producers, including China, India, Indonesia, Pakistan, Nigeria and Ethiopia, and covers 67.6 per
+cent, more than poorest-first (58.8 per cent). Research beyond income covers 26.6 per cent, close to
+random.
+
+Second, giving more weight to poorer households separates capability-based from need-based rules.
+At $\epsilon=1$, total research output covers 53.2 per cent, against 72.8 per cent for
+poorest-first and 78.4 per cent for most-agricultural-first. In the full sample, every capability-based
+rule loses coverage as $\epsilon$ rises, and every need-based rule gains. The ordering is the same when
+agricultural exposure is spread uniformly across deciles.
+
+Third, the strong performance of total research output rests on China and India, which together
+hold 47.6 per cent of measured exposure. Excluding them and re-selecting 37 of 124 countries, total
+output covers 44.7 per cent at $\epsilon=0$ and 33.5 per cent at $\epsilon=1$, against 53.6 and
+71.8 per cent for poorest-first. Beyond the two largest research systems, building on research
+strength reaches about half as much inequality-weighted exposure as targeting poverty.
 
 \begin{table}[htbp]
 \centering
 \caption{Share of agricultural heat exposure covered at a budget of 37 countries (per cent)}
 \label{tab:coverage}
 \small
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccc}
 \toprule
- & & \multicolumn{3}{c}{All 126 countries} & \multicolumn{2}{c}{Excl.\ China, India} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-7}
-Rule & EMDEs & $\epsilon=0$ & $\epsilon=1$, & $\epsilon=1$, & $\epsilon=0$ & $\epsilon=1$, \\
- & selected & & bottom-first & uniform & & bottom-first \\
+ & & \multicolumn{2}{c}{All 126 countries} & \multicolumn{2}{c}{Excl.\ China, India} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Rule & EMDEs & $\epsilon=0$ & $\epsilon=1$ & $\epsilon=0$ & $\epsilon=1$ \\
 \midrule
-Research-first & 5 & 3.3 & 1.5 & 0.9 & 6.2 & 2.3 \\
-Poorest-first & 37 & 58.8 & 72.8 & 77.6 & 53.6 & 71.8 \\
-Most-agricultural-first & 37 & 63.3 & 78.4 & 83.1 & 62.2 & 80.1 \\
-Exposure-first & 35 & 89.6 & 91.4 & 93.1 & 81.7 & 89.3 \\
-Random (expected) & 25.3 & 29.4 & 29.4 & 29.4 & 29.8 & 29.8 \\
+\multicolumn{6}{l}{\emph{Capability-based}}\\
+Research per person & 5 & 3.3 & 1.5 & 6.2 & 2.3 \\
+Total research output & 13 & 67.6 & 53.2 & 44.7 & 33.5 \\
+Research beyond income & 22 & 26.6 & 20.5 & 19.7 & 20.1 \\
+\multicolumn{6}{l}{\emph{Need-based}}\\
+Poorest-first & 37 & 58.8 & 72.8 & 53.6 & 71.8 \\
+Most-agricultural-first & 37 & 63.3 & 78.4 & 62.2 & 80.1 \\
+Exposure-first & 35 & 89.6 & 91.4 & 81.7 & 89.3 \\
+\multicolumn{6}{l}{\emph{Benchmarks}}\\
+Random (expected) & 25.3 & 29.4 & 29.4 & 29.8 & 29.8 \\
+Research per person shuffled within income deciles & -- & 5.2 & 2.3 & 10.3 & 3.6 \\
 \bottomrule
 \end{tabular}
 \begin{minipage}{0.95\textwidth}\footnotesize\smallskip
-\emph{Notes:} Coverage is Equation~\eqref{eq:coverage}. Research-first ranks countries by
-climate-AI research stock per person; poorest-first by GDP per capita; most-agricultural-first by
-agricultural employment share; exposure-first by $H_i(0)$. Bottom-first assigns agricultural
-exposure to the poorest deciles first; uniform assigns the same share to every decile. The
-excluded-sample columns re-select 37 of 124 countries. 86 of the 126 countries are EMDEs.
+\emph{Notes:} Coverage is Equation~\eqref{eq:coverage}. $\epsilon=1$ assigns agricultural exposure
+to the poorest deciles first; with uniform assignment the full-sample $\epsilon=1$ shares are 0.9 (research
+per person), 52.6 (total research output), 19.4 (research beyond income), 77.6 (poorest-first)
+and 83.1 (most-agricultural-first). The excluded-sample columns
+re-select 37 of 124 countries. The shuffled benchmark averages 2,000 permutations. 86 of the 126
+countries are EMDEs.
 \end{minipage}
 \end{table}
 
-India and China together hold 47.6 per cent of measured exposure, so the comparison could be
-driven by two countries. It is not. Without them, research-first covers 6.2 per cent and
-poorest-first 53.6 per cent. The ordering also holds at budgets of 25 and 63 countries; at the
-larger budget research-first covers 26.7 per cent against 87.1 per cent for poorest-first. When
-each country rather than each person receives equal weight, the gap narrows but remains large
-(9.8 against 48.5 per cent).
-
-The rules also differ in where they direct funds. Research-first selects only five EMDEs; 26 of
-its 37 countries are in Europe and Central Asia, two are in North America, and two are in
-Sub-Saharan Africa. Poorest-first and most-agricultural-first select 27 and 26 countries in
-Sub-Saharan Africa. Figure~\ref{fig:map} maps exposure and the two contrasting selections, which
-do not overlap at this budget.
+The ordering holds at other budgets. At 25 countries, research per person covers 1.7 per cent of
+exposure and poorest-first 18.4 per cent; at 63 countries, 26.7 and 87.1 per cent. When each country
+rather than each person receives equal weight, research per person covers 9.8 per cent and
+poorest-first 48.5 per cent. Figure~\ref{fig:map} maps exposure and the selections of research per
+person and poorest-first, which do not overlap at this budget.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{allocation_maps.pdf}
-\caption{Agricultural heat exposure and country selection. Panel A: each country's share of
-total sample exposure at $\epsilon=0$. Panel B: countries selected by research-first and
+\caption{Agricultural heat exposure and country selection. Panel A: each country's share of total
+sample exposure at $\epsilon=0$. Panel B: countries selected by research per person and by
 poorest-first at a budget of 37. Grey: outside the 126-country sample. Boundaries: Natural Earth
 1:50m.}
 \label{fig:map}
 \end{figure}
 
-\subsection{Research capacity and agricultural resilience}
+\subsection{The digital divide among the exposed}
 
-The efficiency case for research-first allocation would rest on larger resilience gains where
-research is strong. Table~\ref{tab:resilience} reports the evidence. With country and year
-fixed effects, a $1^{\circ}$C hotter-than-trend hottest month lowers cereal-yield growth by 3.57
-percentage points across 155 countries (SE 0.53) and by 2.68 points in EMDEs (SE 0.76).
-Hot months therefore cause measurable agricultural damage.
+Reaching exposure also means reaching people with little connectivity. Weighted by exposure,
+average internet use over 2000--2023 in the sample is 20.3 per cent, and 14.7 per cent when poorer
+households are weighted more, against 30.0 per cent weighted by population. The exposure covered by
+poorest-first is in countries where average internet use was 10.9 per cent, compared with 57.6 per
+cent for the exposure covered by research per person. Rules that reach the exposed therefore direct
+funds to places where AI services cannot rely on smartphones and broadband alone.
+
+\subsection{Is research capacity associated with resilience?}
+
+Table~\ref{tab:resilience} reports the yield evidence. With country and year fixed effects, a
+$1^{\circ}$C hotter-than-trend hottest month lowers cereal-yield growth by 3.57 percentage points
+(SE 0.53) and by 2.68 points in EMDEs (SE 0.76). The annual-mean anomaly has no detectable effect
+($-0.61$, SE 1.01), and we chose the hottest-month measure after comparing the two.
 
 \begin{table}[htbp]
 \centering
-\caption{Heat damage to cereal-yield growth and its difference by climate-AI research capacity}
+\caption{Heat damage to cereal-yield growth and its difference by research capacity}
 \label{tab:resilience}
 \small
 \begin{tabular}{lccc}
 \toprule
  & Estimate & SE & 95\% interval \\
 \midrule
-\multicolumn{4}{l}{\emph{A. Heat damage (fixed effects), percentage points per $^{\circ}$C}}\\
+\multicolumn{4}{l}{\emph{A. Heat damage, fixed effects (percentage points per $^{\circ}$C)}}\\
 All countries (3,679 obs., 155 countries) & $-3.572$ & 0.530 & \\
 EMDEs (2,538 obs., 107 countries) & $-2.684$ & 0.759 & \\
 \midrule
 \multicolumn{4}{l}{\emph{B. Resilience difference $\rho$ (3,336 obs., 145 countries)}}\\
-Doubly robust, median of 20 splits (main) & 1.022 & 2.118 & [$-3.13$, 5.17] \\
-Doubly robust, two-way clustered & 0.843 & 0.937 & [$-1.00$, 2.68] \\
-Doubly robust, scores winsorised at 1/99 per cent & 0.505 & 0.738 & [$-0.94$, 1.95] \\
+Doubly robust, median of 20 splits, split-adjusted SE & 1.022 & 2.118 & [$-3.13$, 5.17] \\
+Doubly robust, observation-level median score, country clusters & 0.843 & 1.014 & [$-1.14$, 2.83] \\
+\quad two-way clusters (country, year) & 0.843 & 0.937 & [$-1.00$, 2.68] \\
+\quad scores winsorised at 1/99 per cent & 0.505 & 0.738 & [$-0.94$, 1.95] \\
 Fixed-effects interaction (heat $\times$ capacity) & 0.315 & 0.970 & \\
 \midrule
 \multicolumn{4}{l}{\emph{C. Agricultural value-added growth}}\\
-Doubly robust, median of 20 splits & 0.066 & 1.014 & [$-1.92$, 2.05] \\
-Fixed-effects interaction & 0.817 & 0.457 & \\
+Doubly robust, split-adjusted (3,305 obs., 125 countries) & 0.066 & 1.014 & [$-1.92$, 2.05] \\
+Fixed-effects interaction (3,305 obs., 146 countries) & 0.817 & 0.457 & \\
 \bottomrule
 \end{tabular}
 \begin{minipage}{0.95\textwidth}\footnotesize\smallskip
-\emph{Notes:} Outcome: $100\times\Delta\ln$ cereal yield (Panels A, B) or agricultural
-value-added growth (Panel C). Heat: hottest-month anomaly from a country-specific trend. Capacity:
-climate-AI research stock above the level predicted by income. A positive $\rho$ means smaller
-damage with capacity. Standard errors are clustered by country unless stated.
+\emph{Notes:} Outcome: $100\times\Delta\ln$ cereal yield (Panels A, B) or agricultural value-added
+growth (Panel C). Heat: hottest-month anomaly from a country-specific trend. Capacity: climate-AI
+research stock above the level predicted by income. A positive $\rho$ means smaller damage with
+capacity. Fixed-effects and observation-level standard errors are clustered by country unless
+stated. The doubly robust sample for Panel C requires complete covariates.
 \end{minipage}
 \end{table}
 
-Research capacity is not associated with measurably smaller damage. The doubly robust estimate of
-the resilience difference is 1.02 percentage points per degree with a split-adjusted standard
-error of 2.12. The interval is wide: it includes zero, a worsening of heat sensitivity, and an
-improvement as large as the average damage itself. Alternative standard errors, winsorised scores
-and the conventional interaction lead to the same conclusion. For agricultural value added, the
-interaction regression suggests a difference of 0.82 ($p\approx0.07$) that the doubly robust
-estimate (0.07, SE 1.01) does not confirm. Simulations in the supplementary material show why
-such interactions should be read with caution: when capacity is correlated with income and
-connectivity, a pooled interaction model attributes to capacity what belongs to those
-characteristics. We also find no reliable heterogeneity: none of the projections of the scores
-on income, inequality, connectivity, agricultural share, climate or knowledge sovereignty is
-statistically distinguishable from zero.
-
-The evidence therefore gives no efficiency reason to depart from vulnerability. The exchange
-analysis confirms this. Worst-case exchanges learned on training countries replace 21 of the 37
-exposure-ranked countries in held-out country folds, with an estimated welfare gain of 0.46 (95
-per cent interval $[-0.12,1.22]$). When whole regions are held out, they replace 14 countries
-with an estimated gain of 0.06 ($[-0.18,0.40]$). Neither interval excludes zero, and the two
-designs disagree on which countries to exchange. On this evidence a funder has no basis for
-revising an exposure ranking towards research capacity.
+The resilience evidence is inconclusive. The doubly robust estimate of the difference in heat
+sensitivity between country-years with more and less research than their income predicts is 1.02
+percentage points per degree, with a split-adjusted standard error of 2.12. With this precision,
+the minimum effect detectable with 80 per cent power at the 5 per cent level is about 5.9
+percentage points, larger than the average damage itself; the design could not detect even a
+complete offset of heat damage. Alternative standard errors and winsorised scores give narrower
+intervals that still include zero. For agricultural value added, the fixed-effects interaction
+suggests a difference of 0.82 ($p\approx0.07$) that the doubly robust estimate (0.07, SE 1.01)
+does not reproduce. Projections of the doubly robust scores on income, inequality, connectivity,
+agricultural share and climate reveal no reliable heterogeneity.
 
 \section{Discussion and policy implications}\label{sec:discussion}
 
-\paragraph{Who benefits?} The special issue asks who benefits from AI-driven climate solutions.
-If climate-AI adaptation funding followed existing research strength, the answer would be: mostly
-people who are not exposed. The most research-intensive countries hold a small fraction of the
-agricultural heat exposure in our sample, and almost none of the exposure of poor households.
-This is the clearest result of the paper, and it holds with or without the two largest exposed
-countries, with alternative assumptions about which deciles farm, and at different budgets.
+\paragraph{Who benefits?} The special issue asks who benefits from AI-driven climate solutions. If
+climate-AI adaptation funding followed research intensity, it would reach few of the people exposed
+to agricultural heat. If it followed total research output, it would reach many of them, but mainly
+by funding the two largest research systems, China and India; elsewhere it would reach about half
+as much of the exposure of poor households as poverty targeting. In both cases, the more weight a
+funder gives to poorer households, the further capability-based allocation falls behind. The
+divergence is driven by income rather than by anything specific to AI: research beyond income is
+unrelated to exposure. Capability-based targeting is therefore, in effect, income-based targeting
+in reverse.
 
-\paragraph{Is there a trade-off?} A capability argument would be persuasive if research capacity
-made adaptation more effective. Cross-country yield data give it no support. Heat damages yields,
-but countries with more climate-AI research than their income predicts do not suffer measurably
-smaller losses. The estimate is imprecise, so the data cannot rule out benefits from capacity; but
-neither do they provide evidence for them. In this state of knowledge, the cost of
-capability-based targeting is measured in excluded exposure, and its benefit is speculative.
+\paragraph{Under what conditions?} A capability argument would be persuasive if research capacity
+made adaptation more effective. The cross-country yield data cannot settle this. Heat damages
+yields, but the difference in damage associated with research capacity is estimated too imprecisely
+to support or reject an efficiency case. Funders who favour capability should therefore base that
+choice on programme-level evidence of effectiveness, and recognise its distributional cost, which
+our coverage measures quantify.
 
-\paragraph{Implications for EMDEs.} Three implications follow for funders and governments. First,
-allocation should start from vulnerability, measured by the exposure of poorer households, and
-treat the lack of local capacity as something to finance rather than as a reason for exclusion.
-Building data systems, extension services and applied research in exposed countries is the
-inclusive route to AI-enabled adaptation \citep{larosa2024}. Second, funders should report the
-reach of their portfolios. The coverage measure in Equation~\eqref{eq:coverage} needs only
-public data and makes the distributional consequences of a portfolio visible. Third, middle-income
-countries with large agricultural exposure risk falling between rules. Viet Nam is the twelfth
-most exposed country of the 126 but ranks 77th in research capacity and 44th from the bottom in
-income. It is excluded by research-first and poorest-first allocation alike and included only
-when funders target exposure or agricultural employment. Thailand, Indonesia and the Philippines
-are in the same position: all four enter the exposure-first allocation, and none enters the
-research-first one. For ASEAN, the policy implication is that funding criteria should be based
-on exposure, not on income ceilings or research rankings.
+\paragraph{Implications for EMDEs.} Three implications follow. First, allocation should start
+from the exposure of poorer households and treat missing local capacity as something to finance
+rather than as a reason for exclusion; building data systems, extension services and applied
+research in exposed countries is the route to inclusive AI-enabled adaptation \citep{larosa2024}.
+Second, because the exposed populations have low connectivity, programmes should combine AI-based
+analysis with delivery channels that do not depend on internet access, such as extension agents,
+radio and text messages, which narrows the digital divide rather than reproducing it. Third,
+funders should report the reach of their portfolios. The coverage measure needs only public data
+and makes the distributional consequences of allocation choices visible.
 
-\paragraph{Who bears the costs?} AI also has environmental costs, notably the electricity and
-water demand of data centres \citep{iea2025,devries2023}. These arise where computation is
-located, which is not where agricultural exposure is. The distribution of costs and benefits of
-AI for adaptation is therefore a cross-border question that national research indicators cannot
-answer, and a natural subject for further work.
+For ASEAN, the results illustrate a particular risk for exposed middle-income countries. Viet Nam is
+the twelfth most exposed of the 126 countries but ranks 77th in research per person and 44th from
+the bottom in income. It is excluded by research per person and by poorest-first, and included by
+exposure-first and most-agricultural-first; Thailand, Indonesia and the Philippines are also selected
+by exposure-first but not by research per person or by poorest-first. Funding criteria based on
+research rankings or income ceilings can leave such countries out even when their agricultural
+exposure is large.
 
 \paragraph{Limitations.} Publications measure research capacity rather than deployment, uptake or
-avoided losses, and the binary capacity indicator measures it with error. Exposure is an index,
-not a measured loss, and the decile allocation of agricultural exposure is an assumption that we
-vary. The resilience analysis relies on selection on observables, and overlap between countries
-with and without capacity is limited. The shock definition was chosen after examining
-alternatives; the annual-mean anomaly has no detectable average effect on yields. None of these
-limitations affects the coverage comparison, which is descriptive. Linking programme-level data on
-AI-enabled advisory and early-warning services to household losses would allow a direct test of
-whether and where capacity improves resilience. Data on adaptation finance by recipient and
-purpose would show how far actual allocations resemble the rules compared here.
+avoided losses, and the three measures used here capture different aspects of it. Exposure is an
+index rather than a measured loss: its temperature component favours temperate countries, and the
+allocation of agricultural exposure across deciles is an assumption that we vary. These choices
+affect the coverage shares, although the ordering of need-based over capability-based rules at
+$\epsilon=1$ is robust to them. The resilience analysis relies on selection on observables, overlap
+between countries with and without capacity is limited, and the shock measure was chosen after
+comparing alternatives. Linking programme-level data on AI-enabled advisory and early-warning
+services to household losses, and data on adaptation finance by recipient and purpose, would allow
+direct tests of effectiveness and of how actual allocations compare with the rules studied here.
 
 \section{Conclusion}\label{sec:conclusion}
 
-Climate-AI research capacity and agricultural heat exposure are located in different countries. A
-funder that builds AI adaptation capacity where research is already strong would reach about 3
-per cent of global agricultural heat exposure at a budget of 37 countries, against about 60 per
-cent for poverty-based and 90 per cent for exposure-based allocation, and even less of the exposure
-of poor households. Cross-country yield data provide no evidence that research capacity reduces
-heat damage, so the efficiency case for capability-based targeting is unsupported. Inclusive
-AI-enabled adaptation requires funders to start from vulnerability and to build, rather than
-presuppose, the capacity to deliver AI services where people are most exposed.
+Whom climate-AI adaptation funding reaches depends on how funders define capability and how much
+weight they give to the poor. Ranking countries by research intensity would reach about 3 per cent
+of agricultural heat exposure at a 37-country budget. Ranking by total research output would reach
+two-thirds, but mainly through China and India, and a smaller share of the exposure of poor
+households than poverty targeting. Because research capacity largely mirrors income,
+capability-based allocation systematically underweights poorer, more agricultural and less
+connected populations, and the cross-country evidence does not show that it buys greater
+resilience in return. Inclusive AI-enabled adaptation requires funders to start from vulnerability,
+to finance the delivery capacity that exposed countries lack, and to report whose exposure their
+portfolios reach.
 
 \section*{Declarations}
 \paragraph{Data availability.} All data are public and cited in Section~\ref{sec:data}. Code and
-processed data that reproduce all results are available from the author and will be deposited in
-a public repository on publication. OpenAlex counts were retrieved on 27 November 2026.
+processed data that reproduce all results will be deposited in a public repository on publication.
+OpenAlex counts were retrieved on 27 November 2026.
 \paragraph{Funding.} [To be completed by the author.]
 \paragraph{Competing interests.} [To be completed by the author.]
 

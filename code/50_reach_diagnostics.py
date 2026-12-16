@@ -156,5 +156,73 @@ def main() -> None:
     print((OUT / "coverage_region.csv").read_text())
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--alternatives" not in sys.argv:
     main()
+
+
+# ---------------------------------------------------------------------------------------------
+# Alternative definitions of research capacity (added after editorial review)
+# ---------------------------------------------------------------------------------------------
+def total_stock(delta: float = 0.15, year: int = 2022) -> pd.Series:
+    """Depreciated climate-AI publication stock (not per person) at `year`, by ISO3."""
+    cy = pd.read_csv(ROOT / "data" / "processed" / "country_year_v2.csv",
+                     keep_default_na=False, na_values=[""])
+    cy = cy[cy["year"] <= year].sort_values(["iso3", "year"])
+    def stock(g):
+        w = (1 - delta) ** (year - g["year"].to_numpy())
+        return float(np.nansum(g["climai_works"].to_numpy(float) * w))
+    return cy.groupby("iso3")[["year", "climai_works"]].apply(stock)
+
+
+def alternative_rules(k: float = K, n_perm: int = 2000) -> pd.DataFrame:
+    panel = agri.load_panel()
+    frame, _ = agri.make_frame(panel)
+    c = agri.policy_country_frame(frame, panel)
+    c["K_total"] = total_stock().reindex(c.index).fillna(0.0)
+    x = c["ln_gdppc"].to_numpy(float)
+    X = np.column_stack([np.ones_like(x), x, x ** 2, x ** 3])
+    y = c["ln_kpc_lag"].to_numpy(float)
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    c["res_beyond_income"] = y - X @ beta
+    r2 = 1 - np.var(c["res_beyond_income"]) / np.var(y)
+    out = []
+    for sample, d in [("All countries", c), ("Excluding China and India", c.drop(index=["CHN", "IND"]))]:
+        m0 = exposure_mass(d, 0.0, "uniform")
+        m1 = exposure_mass(d, 1.0, "bottom")
+        rules = {"Research per person": d["ln_kpc_lag"], "Total research stock": d["K_total"],
+                 "Research beyond income": d["res_beyond_income"],
+                 "Poorest-first": -d["ln_gdppc"], "Exposure-first": pd.Series(m0, index=d.index)}
+        for name, r in rules.items():
+            sel = agri.topk_policy(r.to_numpy(float), k)
+            out.append({"sample": sample, "rule": name, "emdes": int(d["emde"].to_numpy()[sel].sum()),
+                        "eps0_pct": 100 * m0[sel].sum(), "eps1_bottom_pct": 100 * m1[sel].sum(),
+                        "selected": " ".join(d.index[sel])})
+        # Permutation null: research per person shuffled within income deciles
+        rng = np.random.default_rng(SEED)
+        dec = pd.qcut(d["ln_gdppc"], 10, labels=False).to_numpy()
+        base = d["ln_kpc_lag"].to_numpy(float)
+        sims0, sims1 = [], []
+        for _ in range(n_perm):
+            r = base.copy()
+            for g in np.unique(dec):
+                ix = np.where(dec == g)[0]
+                r[ix] = rng.permutation(r[ix])
+            sel = agri.topk_policy(r, k)
+            sims0.append(100 * m0[sel].sum())
+            sims1.append(100 * m1[sel].sum())
+        out.append({"sample": sample, "rule": "Research per person, shuffled within income deciles (mean)",
+                    "emdes": np.nan, "eps0_pct": np.mean(sims0), "eps1_bottom_pct": np.mean(sims1),
+                    "selected": f"5-95 pct eps0 [{np.percentile(sims0, 5):.1f}, {np.percentile(sims0, 95):.1f}]"})
+        # Rank correlations of research beyond income with exposure
+        rho0 = spearmanr(d["res_beyond_income"], m0)
+        rho1 = spearmanr(d["res_beyond_income"], m1)
+        out.append({"sample": sample, "rule": "Spearman: research beyond income vs exposure",
+                    "emdes": np.nan, "eps0_pct": rho0[0], "eps1_bottom_pct": rho1[0],
+                    "selected": f"p={rho0[1]:.3f}, {rho1[1]:.3f}; income R2={r2:.3f}"})
+    res = pd.DataFrame(out)
+    res.to_csv(OUT / "alternative_rules.csv", index=False, float_format="%.3f")
+    return res
+
+
+if __name__ == "__main__" and "--alternatives" in sys.argv:
+    print(alternative_rules().drop(columns="selected").to_string())
