@@ -1,0 +1,6 @@
+variable,spearman_rho,p_value,countries
+Exposure share (epsilon=0),-0.4863,0.0000,126
+"Exposure share (epsilon=1, bottom-first)",-0.6328,0.0000,126
+Agricultural employment share,-0.7881,0.0000,126
+Log GDP per capita,0.8210,0.0000,126
+Hottest-month variability,0.4626,0.0000,126

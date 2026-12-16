@@ -1,0 +1,3 @@
+exposure,concentration_index,ci_low,ci_high,countries
+epsilon=0,-0.2349,-0.4163,-0.0147,126
+"epsilon=1, bottom-first",-0.3679,-0.5169,-0.1973,126

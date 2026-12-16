@@ -1,0 +1,11 @@
+rule,countries,eligible,emdes,eps0_pct,eps1_bottom_pct,eps1_uniform_pct,asean_selected,sample
+Research-first,37,126,5.00,3.27,1.54,0.88,MYS,All countries
+Poorest-first,37,126,37.00,58.79,72.80,77.65,LAO MMR,All countries
+Most-agricultural-first,37,126,37.00,63.26,78.43,83.05,LAO MMR VNM,All countries
+Exposure-first (epsilon=0),37,126,35.00,89.62,91.39,93.08,IDN MMR PHL THA VNM,All countries
+Random (expected),37,126,25.25,29.37,29.37,29.37,,All countries
+Research-first,37,124,5.00,6.23,2.25,1.31,MYS,Excluding China and India
+Poorest-first,37,124,37.00,53.55,71.84,77.02,LAO MMR,Excluding China and India
+Most-agricultural-first,37,124,37.00,62.21,80.10,85.06,LAO MMR VNM,Excluding China and India
+Exposure-first (epsilon=0),37,124,35.00,81.69,89.34,91.73,IDN MMR PHL THA VNM,Excluding China and India
+Random (expected),37,124,25.06,29.84,29.84,29.84,,Excluding China and India
