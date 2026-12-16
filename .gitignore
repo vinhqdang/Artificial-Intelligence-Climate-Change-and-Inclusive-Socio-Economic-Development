@@ -231,3 +231,9 @@ paper/*.bbl
 paper/*.blg
 paper/*.out
 paper/anonymous.flag
+paper_ijse/anonymous.flag
+paper_ijse/*.aux
+paper_ijse/*.log
+paper_ijse/*.bbl
+paper_ijse/*.blg
+paper_ijse/*.out
