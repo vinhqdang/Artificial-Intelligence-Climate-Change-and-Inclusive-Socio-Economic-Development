@@ -1,0 +1,37 @@
+exposure,rule,eps0_pct,eps1_bottom_pct
+Main (temperature variability),Research per person (delta=0.05),2.70,1.09
+Main (temperature variability),Total research output (delta=0.05),68.05,54.51
+Main (temperature variability),Research beyond income (delta=0.05),26.26,19.97
+Main (temperature variability),Research per person (delta=0.15),3.27,1.54
+Main (temperature variability),Total research output (delta=0.15),67.61,53.16
+Main (temperature variability),Research beyond income (delta=0.15),26.62,20.47
+Main (temperature variability),Research per person (delta=0.25),3.27,1.54
+Main (temperature variability),Total research output (delta=0.25),66.83,50.22
+Main (temperature variability),Research beyond income (delta=0.25),26.79,21.15
+Main (temperature variability),Poorest-first,58.79,72.80
+Main (temperature variability),Most-agricultural-first,63.26,78.43
+Main (temperature variability),Exposure-first,89.62,91.39
+No temperature term,Research per person (delta=0.05),1.73,0.74
+No temperature term,Total research output (delta=0.05),68.81,53.77
+No temperature term,Research beyond income (delta=0.05),27.85,19.98
+No temperature term,Research per person (delta=0.15),2.33,1.20
+No temperature term,Total research output (delta=0.15),68.20,52.32
+No temperature term,Research beyond income (delta=0.15),28.33,20.60
+No temperature term,Research per person (delta=0.25),2.33,1.20
+No temperature term,Total research output (delta=0.25),67.53,49.25
+No temperature term,Research beyond income (delta=0.25),28.32,20.99
+No temperature term,Poorest-first,57.15,71.05
+No temperature term,Most-agricultural-first,62.22,77.22
+No temperature term,Exposure-first,91.96,92.82
+Warm-climate weighting,Research per person (delta=0.05),1.65,0.73
+Warm-climate weighting,Total research output (delta=0.05),64.56,52.37
+Warm-climate weighting,Research beyond income (delta=0.05),15.76,14.64
+Warm-climate weighting,Research per person (delta=0.15),2.16,1.09
+Warm-climate weighting,Total research output (delta=0.15),63.75,50.66
+Warm-climate weighting,Research beyond income (delta=0.15),16.31,15.30
+Warm-climate weighting,Research per person (delta=0.25),2.16,1.09
+Warm-climate weighting,Total research output (delta=0.25),62.48,46.80
+Warm-climate weighting,Research beyond income (delta=0.25),16.29,15.74
+Warm-climate weighting,Poorest-first,70.28,78.16
+Warm-climate weighting,Most-agricultural-first,76.16,85.29
+Warm-climate weighting,Exposure-first,92.29,94.20

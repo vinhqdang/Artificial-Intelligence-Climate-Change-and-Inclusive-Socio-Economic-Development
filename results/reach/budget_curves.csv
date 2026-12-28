@@ -1,0 +1,505 @@
+countries,rule,eps0_pct,eps1_bottom_pct
+1,Research per person,0.03,0.00
+1,Total research output,0.26,0.05
+1,Poorest-first,0.53,1.19
+1,Most-agricultural-first,0.53,1.19
+2,Research per person,0.04,0.01
+2,Total research output,17.06,7.95
+2,Poorest-first,1.69,5.29
+2,Most-agricultural-first,0.81,1.39
+3,Research per person,0.09,0.01
+3,Total research output,17.12,7.97
+3,Poorest-first,3.83,12.82
+3,Most-agricultural-first,1.97,5.49
+4,Research per person,0.12,0.02
+4,Total research output,17.26,7.99
+4,Poorest-first,4.52,13.93
+4,Most-agricultural-first,2.66,6.61
+5,Research per person,0.16,0.02
+5,Total research output,17.29,8.00
+5,Poorest-first,8.78,19.57
+5,Most-agricultural-first,3.17,7.30
+6,Research per person,0.20,0.03
+6,Total research output,17.34,8.01
+6,Poorest-first,9.48,21.35
+6,Most-agricultural-first,3.69,8.48
+7,Research per person,0.21,0.03
+7,Total research output,17.54,8.04
+7,Poorest-first,9.56,21.47
+7,Most-agricultural-first,7.95,14.12
+8,Research per person,0.24,0.04
+8,Total research output,48.31,31.83
+8,Poorest-first,10.08,22.66
+8,Most-agricultural-first,9.25,16.22
+9,Research per person,0.30,0.05
+9,Total research output,48.36,31.83
+9,Poorest-first,10.47,23.54
+9,Most-agricultural-first,9.95,18.00
+10,Research per person,0.32,0.05
+10,Total research output,48.53,31.88
+10,Poorest-first,10.92,24.19
+10,Most-agricultural-first,10.59,20.34
+11,Research per person,0.35,0.05
+11,Total research output,48.68,31.92
+11,Poorest-first,12.43,27.03
+11,Most-agricultural-first,10.63,20.40
+12,Research per person,0.37,0.06
+12,Total research output,48.71,31.93
+12,Poorest-first,12.48,27.09
+12,Most-agricultural-first,12.15,23.24
+13,Research per person,0.63,0.11
+13,Total research output,48.74,31.93
+13,Poorest-first,12.99,27.78
+13,Most-agricultural-first,12.63,23.88
+14,Research per person,0.76,0.14
+14,Total research output,49.32,32.40
+14,Poorest-first,13.36,28.07
+14,Most-agricultural-first,14.77,31.40
+15,Research per person,0.77,0.14
+15,Total research output,49.65,32.51
+15,Poorest-first,13.46,28.21
+15,Most-agricultural-first,15.21,32.06
+16,Research per person,0.82,0.15
+16,Total research output,49.86,32.55
+16,Poorest-first,13.64,28.47
+16,Most-agricultural-first,15.61,32.93
+17,Research per person,1.02,0.19
+17,Total research output,49.87,32.55
+17,Poorest-first,14.11,29.11
+17,Most-agricultural-first,16.10,33.85
+18,Research per person,1.02,0.19
+18,Total research output,50.62,33.22
+18,Poorest-first,14.15,29.16
+18,Most-agricultural-first,16.27,34.11
+19,Research per person,1.09,0.21
+19,Total research output,52.40,34.69
+19,Poorest-first,15.45,31.26
+19,Most-agricultural-first,16.52,34.38
+20,Research per person,1.10,0.21
+20,Total research output,52.44,34.70
+20,Poorest-first,15.70,31.53
+20,Most-agricultural-first,17.67,36.25
+21,Research per person,1.27,0.26
+21,Total research output,52.45,34.70
+21,Poorest-first,15.87,31.78
+21,Most-agricultural-first,17.79,36.30
+22,Research per person,1.42,0.30
+22,Total research output,52.94,34.90
+22,Poorest-first,16.51,34.12
+22,Most-agricultural-first,18.28,37.01
+23,Research per person,1.43,0.30
+23,Total research output,52.97,34.91
+23,Poorest-first,16.71,34.59
+23,Most-agricultural-first,19.79,38.39
+24,Research per person,1.46,0.31
+24,Total research output,53.16,35.29
+24,Poorest-first,16.93,34.87
+24,Most-agricultural-first,20.17,38.67
+25,Research per person,1.67,0.34
+25,Total research output,54.45,36.03
+25,Poorest-first,18.44,36.25
+25,Most-agricultural-first,20.59,39.54
+26,Research per person,1.81,0.41
+26,Total research output,58.70,41.67
+26,Poorest-first,21.96,40.77
+26,Most-agricultural-first,51.37,63.33
+27,Research per person,1.84,0.42
+27,Total research output,58.72,41.68
+27,Poorest-first,23.11,42.63
+27,Most-agricultural-first,51.39,63.36
+28,Research per person,1.88,0.43
+28,Total research output,58.77,41.69
+28,Poorest-first,25.68,45.54
+28,Most-agricultural-first,53.95,66.27
+29,Research per person,1.91,0.49
+29,Total research output,58.89,41.73
+29,Poorest-first,25.70,45.58
+29,Most-agricultural-first,54.10,66.37
+30,Research per person,2.24,0.59
+30,Total research output,58.95,41.75
+30,Poorest-first,26.20,46.28
+30,Most-agricultural-first,54.49,66.81
+31,Research per person,2.26,0.60
+31,Total research output,62.48,46.27
+31,Poorest-first,26.68,47.20
+31,Most-agricultural-first,55.98,67.51
+32,Research per person,2.32,0.62
+32,Total research output,62.92,46.36
+32,Poorest-first,27.11,48.06
+32,Most-agricultural-first,56.07,67.64
+33,Research per person,2.51,1.00
+33,Total research output,62.95,46.37
+33,Poorest-first,27.49,48.51
+33,Most-agricultural-first,59.41,73.49
+34,Research per person,2.53,1.01
+34,Total research output,63.55,46.79
+34,Poorest-first,27.61,48.61
+34,Most-agricultural-first,59.50,73.64
+35,Research per person,2.65,1.05
+35,Total research output,64.24,47.30
+35,Poorest-first,58.38,72.40
+35,Most-agricultural-first,59.68,73.88
+36,Research per person,2.69,1.06
+36,Total research output,64.27,47.31
+36,Poorest-first,58.66,72.60
+36,Most-agricultural-first,59.74,73.91
+37,Research per person,3.27,1.54
+37,Total research output,67.61,53.16
+37,Poorest-first,58.79,72.80
+37,Most-agricultural-first,63.26,78.43
+38,Research per person,3.29,1.55
+38,Total research output,69.10,53.86
+38,Poorest-first,58.85,72.86
+38,Most-agricultural-first,63.39,78.51
+39,Research per person,3.73,1.64
+39,Total research output,71.03,54.58
+39,Poorest-first,59.62,73.22
+39,Most-agricultural-first,63.45,78.57
+40,Research per person,3.98,1.73
+40,Total research output,73.59,57.49
+40,Poorest-first,59.70,73.30
+40,Most-agricultural-first,64.15,79.08
+41,Research per person,3.99,1.75
+41,Total research output,74.74,59.36
+41,Poorest-first,60.70,74.42
+41,Most-agricultural-first,64.41,79.22
+42,Research per person,4.00,1.75
+42,Total research output,74.80,59.38
+42,Poorest-first,61.40,74.94
+42,Most-agricultural-first,64.47,79.36
+43,Research per person,4.05,1.83
+43,Total research output,76.12,60.52
+43,Poorest-first,64.74,80.79
+43,Most-agricultural-first,64.56,79.42
+44,Research per person,4.08,1.84
+44,Total research output,76.37,60.61
+44,Poorest-first,66.23,81.49
+44,Most-agricultural-first,66.48,80.15
+45,Research per person,20.88,9.75
+45,Total research output,76.53,60.71
+45,Poorest-first,66.55,81.71
+45,Most-agricultural-first,66.71,80.42
+46,Research per person,22.03,11.61
+46,Total research output,76.73,61.19
+46,Poorest-first,66.61,81.86
+46,Most-agricultural-first,68.49,81.90
+47,Research per person,22.03,11.61
+47,Total research output,76.76,61.20
+47,Poorest-first,66.62,81.88
+47,Most-agricultural-first,85.30,89.80
+48,Research per person,23.32,12.36
+48,Total research output,77.18,62.07
+48,Poorest-first,66.66,81.92
+48,Most-agricultural-first,85.60,90.12
+49,Research per person,23.47,12.46
+49,Total research output,77.56,62.57
+49,Poorest-first,68.45,83.40
+49,Most-agricultural-first,85.68,90.19
+50,Research per person,23.61,12.54
+50,Total research output,77.57,62.57
+50,Poorest-first,68.60,83.48
+50,Most-agricultural-first,85.87,90.34
+51,Research per person,23.64,12.56
+51,Total research output,77.71,62.66
+51,Poorest-first,68.72,83.52
+51,Most-agricultural-first,86.02,90.42
+52,Research per person,23.83,13.03
+52,Total research output,78.71,63.78
+52,Poorest-first,68.85,83.60
+52,Most-agricultural-first,86.06,90.47
+53,Research per person,23.96,13.11
+53,Total research output,79.01,64.03
+53,Poorest-first,85.65,91.51
+53,Most-agricultural-first,86.29,90.63
+54,Research per person,23.99,13.13
+54,Total research output,79.35,64.28
+54,Poorest-first,85.84,91.65
+54,Most-agricultural-first,87.28,91.75
+55,Research per person,24.47,13.33
+55,Total research output,79.36,64.28
+55,Poorest-first,85.88,91.73
+55,Most-agricultural-first,88.06,92.11
+56,Research per person,24.63,13.44
+56,Total research output,79.51,64.35
+56,Poorest-first,86.18,92.05
+56,Most-agricultural-first,88.25,92.59
+57,Research per person,24.66,13.46
+57,Total research output,79.69,64.50
+57,Poorest-first,86.20,92.06
+57,Most-agricultural-first,88.40,92.65
+58,Research per person,24.68,13.47
+58,Total research output,79.69,64.50
+58,Poorest-first,86.23,92.08
+58,Most-agricultural-first,89.72,93.79
+59,Research per person,24.70,13.49
+59,Total research output,79.71,64.50
+59,Poorest-first,86.38,92.18
+59,Most-agricultural-first,90.02,94.04
+60,Research per person,24.89,13.64
+60,Total research output,80.24,64.75
+60,Poorest-first,86.45,92.21
+60,Most-agricultural-first,90.06,94.12
+61,Research per person,25.63,14.31
+61,Total research output,81.54,66.85
+61,Poorest-first,86.59,92.30
+61,Most-agricultural-first,90.15,94.18
+62,Research per person,26.05,15.17
+62,Total research output,81.93,67.29
+62,Poorest-first,86.89,92.54
+62,Most-agricultural-first,90.28,94.38
+63,Research per person,26.75,15.69
+63,Total research output,82.15,67.57
+63,Poorest-first,87.12,92.70
+63,Most-agricultural-first,90.39,94.48
+64,Research per person,26.81,15.83
+64,Total research output,82.19,67.58
+64,Poorest-first,87.17,92.73
+64,Most-agricultural-first,90.76,94.64
+65,Research per person,28.73,16.56
+65,Total research output,82.20,67.59
+65,Poorest-first,87.50,92.97
+65,Most-agricultural-first,92.04,95.38
+66,Research per person,32.99,22.20
+66,Total research output,82.37,67.83
+66,Poorest-first,87.60,93.03
+66,Most-agricultural-first,92.09,95.41
+67,Research per person,33.59,22.62
+67,Total research output,82.41,67.84
+67,Poorest-first,88.92,94.17
+67,Most-agricultural-first,92.40,95.63
+68,Research per person,33.88,22.86
+68,Total research output,82.64,68.00
+68,Poorest-first,89.11,94.55
+68,Most-agricultural-first,92.65,95.72
+69,Research per person,34.37,23.78
+69,Total research output,83.12,68.63
+69,Poorest-first,89.50,95.05
+69,Most-agricultural-first,92.70,95.75
+70,Research per person,34.55,24.02
+70,Total research output,83.15,68.64
+70,Poorest-first,89.58,95.11
+70,Most-agricultural-first,92.71,95.76
+71,Research per person,34.93,24.52
+71,Total research output,84.67,71.48
+71,Poorest-first,90.16,95.59
+71,Most-agricultural-first,92.74,95.78
+72,Research per person,35.16,24.80
+72,Total research output,85.44,71.84
+72,Poorest-first,90.42,95.72
+72,Most-agricultural-first,93.32,96.26
+73,Research per person,35.39,24.96
+73,Total research output,85.45,71.84
+73,Poorest-first,90.45,95.74
+73,Most-agricultural-first,93.34,96.31
+74,Research per person,35.43,24.98
+74,Total research output,85.47,71.85
+74,Poorest-first,90.98,95.98
+74,Most-agricultural-first,93.37,96.33
+75,Research per person,35.82,25.43
+75,Total research output,85.97,72.56
+75,Poorest-first,91.01,96.03
+75,Most-agricultural-first,93.75,96.83
+76,Research per person,36.18,25.59
+76,Total research output,86.06,72.71
+76,Poorest-first,91.03,96.05
+76,Most-agricultural-first,93.90,96.92
+77,Research per person,37.68,26.29
+77,Total research output,86.09,72.73
+77,Poorest-first,92.95,96.78
+77,Most-agricultural-first,94.43,97.17
+78,Research per person,38.21,26.53
+78,Total research output,86.45,72.89
+78,Poorest-first,93.70,97.45
+78,Most-agricultural-first,94.45,97.18
+79,Research per person,38.29,26.59
+79,Total research output,86.48,72.90
+79,Poorest-first,93.72,97.46
+79,Most-agricultural-first,95.05,97.60
+80,Research per person,40.08,28.07
+80,Total research output,86.97,73.82
+80,Poorest-first,93.72,97.47
+80,Most-agricultural-first,95.06,97.62
+81,Research per person,40.21,28.11
+81,Total research output,87.09,73.90
+81,Poorest-first,93.87,97.53
+81,Most-agricultural-first,95.50,97.72
+82,Research per person,41.52,30.21
+82,Total research output,87.12,73.95
+82,Poorest-first,94.47,97.95
+82,Most-agricultural-first,95.62,97.76
+83,Research per person,41.61,30.36
+83,Total research output,87.82,75.72
+83,Poorest-first,94.51,97.96
+83,Most-agricultural-first,95.76,97.80
+84,Research per person,41.76,30.44
+84,Total research output,87.84,75.73
+84,Poorest-first,94.64,98.01
+84,Most-agricultural-first,95.82,97.83
+85,Research per person,42.26,31.15
+85,Total research output,87.99,75.81
+85,Poorest-first,95.93,98.76
+85,Most-agricultural-first,95.85,97.84
+86,Research per person,43.26,32.27
+86,Total research output,88.14,75.91
+86,Poorest-first,95.95,98.78
+86,Most-agricultural-first,96.59,98.51
+87,Research per person,43.70,32.93
+87,Total research output,88.58,76.56
+87,Poorest-first,95.97,98.79
+87,Most-agricultural-first,96.62,98.52
+88,Research per person,43.78,33.00
+88,Total research output,88.60,76.57
+88,Poorest-first,96.03,98.81
+88,Most-agricultural-first,96.96,98.77
+89,Research per person,74.56,56.79
+89,Total research output,88.65,76.59
+89,Poorest-first,96.15,98.85
+89,Most-agricultural-first,96.98,98.78
+90,Research per person,75.04,57.43
+90,Total research output,88.69,76.68
+90,Poorest-first,96.51,99.01
+90,Most-agricultural-first,97.01,98.79
+91,Research per person,76.37,58.57
+91,Total research output,88.71,76.69
+91,Poorest-first,96.76,99.10
+91,Most-agricultural-first,97.03,98.80
+92,Research per person,77.88,61.40
+92,Total research output,89.41,77.81
+92,Poorest-first,96.92,99.21
+92,Most-agricultural-first,97.19,98.90
+93,Research per person,77.95,61.43
+93,Total research output,91.55,85.33
+93,Poorest-first,96.94,99.21
+93,Most-agricultural-first,97.25,98.93
+94,Research per person,78.28,61.68
+94,Total research output,93.06,86.72
+94,Poorest-first,97.39,99.31
+94,Most-agricultural-first,97.25,98.93
+95,Research per person,78.40,61.73
+95,Total research output,94.21,90.83
+95,Poorest-first,97.40,99.31
+95,Most-agricultural-first,97.74,99.14
+96,Research per person,79.10,62.84
+96,Total research output,94.33,90.92
+96,Poorest-first,97.44,99.32
+96,Most-agricultural-first,97.78,99.15
+97,Research per person,82.44,68.70
+97,Total research output,94.72,91.80
+97,Poorest-first,97.47,99.33
+97,Most-agricultural-first,97.79,99.15
+98,Research per person,82.47,68.75
+98,Total research output,94.86,91.85
+98,Poorest-first,97.50,99.35
+98,Most-agricultural-first,98.00,99.19
+99,Research per person,85.04,71.66
+99,Total research output,95.16,92.16
+99,Poorest-first,97.98,99.55
+99,Most-agricultural-first,98.19,99.57
+100,Research per person,85.32,71.86
+100,Total research output,95.17,92.17
+100,Poorest-first,97.99,99.55
+100,Most-agricultural-first,98.21,99.58
+101,Research per person,85.43,71.95
+101,Total research output,95.17,92.19
+101,Poorest-first,98.06,99.57
+101,Most-agricultural-first,98.26,99.59
+102,Research per person,86.13,73.73
+102,Total research output,95.30,92.40
+102,Poorest-first,98.11,99.59
+102,Most-agricultural-first,98.29,99.61
+103,Research per person,86.66,74.92
+103,Total research output,95.32,92.42
+103,Poorest-first,98.12,99.59
+103,Most-agricultural-first,98.32,99.61
+104,Research per person,87.82,79.02
+104,Total research output,95.63,92.64
+104,Poorest-first,98.12,99.59
+104,Most-agricultural-first,98.34,99.62
+105,Research per person,88.00,79.28
+105,Total research output,96.15,93.83
+105,Poorest-first,98.33,99.63
+105,Most-agricultural-first,98.49,99.66
+106,Research per person,91.52,83.80
+106,Total research output,96.18,93.84
+106,Poorest-first,98.36,99.64
+106,Most-agricultural-first,98.52,99.66
+107,Research per person,91.61,83.85
+107,Total research output,96.21,93.89
+107,Poorest-first,98.37,99.64
+107,Most-agricultural-first,98.53,99.66
+108,Research per person,91.98,84.13
+108,Total research output,96.85,96.23
+108,Poorest-first,98.70,99.74
+108,Most-agricultural-first,98.86,99.77
+109,Research per person,92.38,85.01
+109,Total research output,97.03,96.49
+109,Poorest-first,98.85,99.78
+109,Most-agricultural-first,99.04,99.81
+110,Research per person,92.63,85.29
+110,Total research output,97.11,96.57
+110,Poorest-first,98.91,99.79
+110,Most-agricultural-first,99.04,99.81
+111,Research per person,92.75,85.49
+111,Total research output,97.48,96.85
+111,Poorest-first,99.11,99.83
+111,Most-agricultural-first,99.07,99.83
+112,Research per person,93.52,85.85
+112,Total research output,98.02,98.04
+112,Poorest-first,99.28,99.87
+112,Most-agricultural-first,99.10,99.84
+113,Research per person,94.04,87.04
+113,Total research output,98.08,98.18
+113,Poorest-first,99.31,99.88
+113,Most-agricultural-first,99.15,99.85
+114,Research per person,96.18,94.56
+114,Total research output,98.17,98.24
+114,Poorest-first,99.36,99.89
+114,Most-agricultural-first,99.18,99.85
+115,Research per person,96.82,96.91
+115,Total research output,98.45,98.44
+115,Poorest-first,99.39,99.89
+115,Most-agricultural-first,99.20,99.85
+116,Research per person,97.12,97.22
+116,Total research output,98.96,99.13
+116,Poorest-first,99.42,99.90
+116,Most-agricultural-first,99.40,99.89
+117,Research per person,97.63,97.91
+117,Total research output,99.05,99.19
+117,Poorest-first,99.55,99.92
+117,Most-agricultural-first,99.41,99.89
+118,Research per person,99.14,99.30
+118,Total research output,99.17,99.24
+118,Poorest-first,99.57,99.92
+118,Most-agricultural-first,99.42,99.89
+119,Research per person,99.17,99.32
+119,Total research output,99.24,99.26
+119,Poorest-first,99.60,99.93
+119,Most-agricultural-first,99.47,99.90
+120,Research per person,99.43,99.45
+120,Total research output,99.48,99.54
+120,Poorest-first,99.86,99.98
+120,Most-agricultural-first,99.49,99.90
+121,Research per person,99.48,99.51
+121,Total research output,99.74,99.67
+121,Poorest-first,99.90,99.99
+121,Most-agricultural-first,99.75,99.95
+122,Research per person,99.56,99.64
+122,Total research output,99.79,99.74
+122,Poorest-first,99.92,99.99
+122,Most-agricultural-first,99.78,99.96
+123,Research per person,99.63,99.70
+123,Total research output,99.87,99.87
+123,Poorest-first,99.94,99.99
+123,Most-agricultural-first,99.92,99.98
+124,Research per person,99.67,99.74
+124,Total research output,99.94,99.93
+124,Poorest-first,99.97,100.00
+124,Most-agricultural-first,99.93,99.99
+125,Research per person,99.98,99.97
+125,Total research output,99.98,99.97
+125,Poorest-first,99.99,100.00
+125,Most-agricultural-first,99.94,99.99
+126,Research per person,100.00,100.00
+126,Total research output,100.00,100.00
+126,Poorest-first,100.00,100.00
+126,Most-agricultural-first,100.00,100.00

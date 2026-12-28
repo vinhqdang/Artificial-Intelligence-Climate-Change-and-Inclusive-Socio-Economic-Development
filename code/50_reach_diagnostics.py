@@ -156,7 +156,7 @@ def main() -> None:
     print((OUT / "coverage_region.csv").read_text())
 
 
-if __name__ == "__main__" and "--alternatives" not in sys.argv:
+if __name__ == "__main__" and "--alternatives" not in sys.argv and "--robustness" not in sys.argv and "--budgets" not in sys.argv:
     main()
 
 
@@ -226,3 +226,128 @@ def alternative_rules(k: float = K, n_perm: int = 2000) -> pd.DataFrame:
 
 if __name__ == "__main__" and "--alternatives" in sys.argv:
     print(alternative_rules().drop(columns="selected").to_string())
+
+
+# ---------------------------------------------------------------------------------------------
+# Robustness grid (JEAS revision): exposure index variants x research-stock depreciation
+# ---------------------------------------------------------------------------------------------
+def per_person_stock(delta: float) -> pd.Series:
+    """Mean over 2000-2023 of log(1 + K_{t-1} / pop_{t-1} in millions), by ISO3."""
+    cy = pd.read_csv(ROOT / "data" / "processed" / "country_year_v2.csv",
+                     keep_default_na=False, na_values=[""]).sort_values(["iso3", "year"])
+    out = {}
+    for iso, g in cy.groupby("iso3"):
+        c = g["climai_works"].to_numpy(float)
+        c = np.nan_to_num(c)
+        K = np.zeros_like(c)
+        for t in range(len(c)):
+            K[t] = c[t] + ((1 - delta) * K[t - 1] if t > 0 else 0.0)
+        lagK = np.r_[np.nan, K[:-1]]
+        lagpop = np.r_[np.nan, g["pop"].to_numpy(float)[:-1]] / 1e6
+        v = np.log1p(lagK / lagpop)
+        yr = g["year"].to_numpy()
+        out[iso] = np.nanmean(v[(yr >= 2000) & (yr <= 2023)])
+    return pd.Series(out)
+
+
+def robustness_grid(k: float = K) -> pd.DataFrame:
+    panel = agri.load_panel()
+    frame, _ = agri.make_frame(panel)
+    c = agri.policy_country_frame(frame, panel)
+    variants = {
+        "Main (temperature variability)": c["s_bar"].to_numpy(float),
+        "No temperature term": np.ones(len(c)),
+        "Warm-climate weighting": c["s_bar"].to_numpy(float) * np.clip(c["base_temp"].to_numpy(float), 0, None),
+    }
+    x = c["ln_gdppc"].to_numpy(float)
+    X = np.column_stack([np.ones_like(x), x, x ** 2, x ** 3])
+    rows = []
+    check = spearmanr(per_person_stock(0.15).reindex(c.index), c["ln_kpc_lag"])[0]
+    for vname, shock in variants.items():
+        d = c.copy()
+        d["s_bar"] = shock
+        m0 = exposure_mass(d, 0.0, "uniform")
+        m1 = exposure_mass(d, 1.0, "bottom")
+        rules = {}
+        for delta in (0.05, 0.15, 0.25):
+            # delta=0.15 is the main measure used throughout the paper; other rates are recomputed
+            pp = (c["ln_kpc_lag"].to_numpy(float) if delta == 0.15
+                  else per_person_stock(delta).reindex(c.index).to_numpy(float))
+            rules[f"Research per person (delta={delta})"] = pp
+            rules[f"Total research output (delta={delta})"] = total_stock(delta).reindex(c.index).fillna(0).to_numpy(float)
+            b, *_ = np.linalg.lstsq(X, pp, rcond=None)
+            rules[f"Research beyond income (delta={delta})"] = pp - X @ b
+        rules["Poorest-first"] = -x
+        rules["Most-agricultural-first"] = c["agri"].to_numpy(float)
+        rules["Exposure-first"] = m0
+        for name, r in rules.items():
+            sel = agri.topk_policy(r, k)
+            rows.append({"exposure": vname, "rule": name, "eps0_pct": 100 * m0[sel].sum(),
+                         "eps1_bottom_pct": 100 * m1[sel].sum()})
+    res = pd.DataFrame(rows)
+    res.attrs["check"] = check
+    res.to_csv(OUT / "robustness_grid.csv", index=False, float_format="%.2f")
+    print(f"Spearman(per_person_stock(0.15), ln_kpc_lag) = {check:.4f}")
+    return res
+
+
+if __name__ == "__main__" and "--robustness" in sys.argv:
+    r = robustness_grid()
+    print(r.pivot_table(index="rule", columns="exposure", values=["eps0_pct", "eps1_bottom_pct"],
+                        sort=False).round(1).to_string())
+
+
+# ---------------------------------------------------------------------------------------------
+# Coverage across budgets (JEAS revision)
+# ---------------------------------------------------------------------------------------------
+def budget_curves() -> pd.DataFrame:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    panel = agri.load_panel()
+    frame, _ = agri.make_frame(panel)
+    c = agri.policy_country_frame(frame, panel)
+    c["K_total"] = total_stock().reindex(c.index).fillna(0.0)
+    m0 = exposure_mass(c, 0.0, "uniform")
+    m1 = exposure_mass(c, 1.0, "bottom")
+    rules = {"Research per person": c["ln_kpc_lag"].to_numpy(float),
+             "Total research output": c["K_total"].to_numpy(float),
+             "Poorest-first": -c["ln_gdppc"].to_numpy(float),
+             "Most-agricultural-first": c["agri"].to_numpy(float)}
+    n = len(c)
+    rows = []
+    for m in range(1, n + 1):
+        k = m / n
+        for name, r in rules.items():
+            sel = agri.topk_policy(r, k)
+            rows.append({"countries": int(sel.sum()), "rule": name,
+                         "eps0_pct": 100 * m0[sel].sum(), "eps1_bottom_pct": 100 * m1[sel].sum()})
+    df = pd.DataFrame(rows).drop_duplicates(["countries", "rule"])
+    df.to_csv(OUT / "budget_curves.csv", index=False, float_format="%.2f")
+    styles = {"Research per person": ("-", "#999999"), "Total research output": ("--", "black"),
+              "Poorest-first": ("-", "black"), "Most-agricultural-first": (":", "black")}
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.8), sharey=True)
+    for ax, col, ttl in [(axes[0], "eps0_pct", r"A. Equal weights ($\epsilon=0$)"),
+                         (axes[1], "eps1_bottom_pct", r"B. Inequality-averse weights ($\epsilon=1$)")]:
+        for name, (ls, colr) in styles.items():
+            s = df[df.rule == name]
+            ax.plot(s["countries"], s[col], ls, color=colr, lw=1.5, label=name)
+        ax.plot([0, n], [0, 100], color="grey", lw=0.6, alpha=0.6)
+        ax.axvline(37, color="grey", lw=0.6)
+        ax.set_title(ttl, fontsize=9)
+        ax.set_xlabel("Number of countries funded", fontsize=8)
+        ax.set_xlim(0, n)
+        ax.set_ylim(0, 100)
+        ax.tick_params(labelsize=8)
+    axes[0].set_ylabel("Share of exposure covered (%)", fontsize=8)
+    axes[1].legend(frameon=False, fontsize=7.5, loc="lower right")
+    fig.tight_layout()
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"budget_curves.{ext}", dpi=300)
+    return df
+
+
+if __name__ == "__main__" and "--budgets" in sys.argv:
+    d = budget_curves()
+    print(d[d.countries.isin([13, 25, 37, 50, 63, 88])].pivot_table(index="countries", columns="rule",
+          values="eps1_bottom_pct").round(1).to_string())
