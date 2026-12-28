@@ -1,0 +1,157 @@
+sample,rule,pop_share,eps0,eps1
+All 126,Research per person,0.10000,1.13148,0.20817
+All 126,Research per person,0.20000,6.00950,3.45542
+All 126,Research per person,0.30000,13.34255,7.73001
+All 126,Research per person,0.50000,30.58452,21.79016
+All 126,Total climate-AI output,0.10000,4.29625,1.99679
+All 126,Total climate-AI output,0.20000,11.53481,5.50194
+All 126,Total climate-AI output,0.30000,19.46726,10.50643
+All 126,Total climate-AI output,0.50000,47.71231,30.90216
+All 126,Income-adjusted research intensity,0.10000,9.26965,11.47496
+All 126,Income-adjusted research intensity,0.20000,18.21408,22.69784
+All 126,Income-adjusted research intensity,0.30000,24.85163,29.84624
+All 126,Income-adjusted research intensity,0.50000,58.27923,54.61107
+All 126,Total AI output,0.10000,7.23857,3.50515
+All 126,Total AI output,0.20000,13.58932,6.55517
+All 126,Total AI output,0.30000,25.47294,15.14779
+All 126,Total AI output,0.50000,48.00103,31.37599
+All 126,Total scientific output,0.10000,4.29625,1.99679
+All 126,Total scientific output,0.20000,11.53481,5.50194
+All 126,Total scientific output,0.30000,20.89266,11.59081
+All 126,Total scientific output,0.50000,48.40840,31.90371
+All 126,Narrow climate-AI output (agriculture),0.10000,9.68921,6.93989
+All 126,Narrow climate-AI output (agriculture),0.20000,26.65094,19.35711
+All 126,Narrow climate-AI output (agriculture),0.30000,37.26492,25.95610
+All 126,Narrow climate-AI output (agriculture),0.50000,48.32125,31.64590
+All 126,Population-first,0.10000,16.96173,12.41723
+All 126,Population-first,0.20000,32.96867,23.95932
+All 126,Population-first,0.30000,40.20724,27.46447
+All 126,Population-first,0.50000,52.56716,37.90504
+All 126,Total GDP-first,0.10000,7.23857,3.50515
+All 126,Total GDP-first,0.20000,13.58932,6.55517
+All 126,Total GDP-first,0.30000,25.47294,15.14779
+All 126,Total GDP-first,0.50000,47.78911,31.25468
+All 126,Agricultural-workers-first,0.10000,16.96173,12.41723
+All 126,Agricultural-workers-first,0.20000,32.96867,23.95932
+All 126,Agricultural-workers-first,0.30000,40.20724,27.46447
+All 126,Agricultural-workers-first,0.50000,59.97938,48.31678
+All 126,Poorest-first,0.10000,20.09376,38.73023
+All 126,Poorest-first,0.20000,32.63018,55.70486
+All 126,Poorest-first,0.30000,49.05054,68.28785
+All 126,Poorest-first,0.50000,73.52879,86.30477
+All 126,Most-agricultural-first,0.10000,21.57492,40.07120
+All 126,Most-agricultural-first,0.20000,37.46129,53.12886
+All 126,Most-agricultural-first,0.30000,54.42302,65.54609
+All 126,Most-agricultural-first,0.50000,75.78476,86.27551
+All 126,Exposure per person (eps=0),0.10000,22.82956,37.36227
+All 126,Exposure per person (eps=0),0.20000,39.79129,49.77950
+All 126,Exposure per person (eps=0),0.30000,56.66078,63.70718
+All 126,Exposure per person (eps=0),0.50000,77.87225,87.07373
+All 126,Exposure per person (eps=1),0.10000,21.85544,40.53953
+All 126,Exposure per person (eps=1),0.20000,33.61095,56.36190
+All 126,Exposure per person (eps=1),0.30000,50.39215,68.80159
+All 126,Exposure per person (eps=1),0.50000,77.15062,88.18586
+EMDE 86,Research per person,0.10000,6.15280,4.88389
+EMDE 86,Research per person,0.20000,12.33783,7.80722
+EMDE 86,Research per person,0.30000,18.89772,11.58987
+EMDE 86,Research per person,0.50000,33.54493,24.76139
+EMDE 86,Total climate-AI output,0.10000,6.18503,2.92333
+EMDE 86,Total climate-AI output,0.20000,12.37006,5.84665
+EMDE 86,Total climate-AI output,0.30000,24.74041,14.30366
+EMDE 86,Total climate-AI output,0.50000,48.56427,31.44250
+EMDE 86,Income-adjusted research intensity,0.10000,11.09414,14.48237
+EMDE 86,Income-adjusted research intensity,0.20000,17.58905,17.67057
+EMDE 86,Income-adjusted research intensity,0.30000,23.77408,20.59390
+EMDE 86,Income-adjusted research intensity,0.50000,40.19209,42.47755
+EMDE 86,Total AI output,0.10000,6.18503,2.92333
+EMDE 86,Total AI output,0.20000,12.37006,5.84665
+EMDE 86,Total AI output,0.30000,24.74041,14.30366
+EMDE 86,Total AI output,0.50000,49.00055,31.76410
+EMDE 86,Total scientific output,0.10000,6.18503,2.92333
+EMDE 86,Total scientific output,0.20000,12.37006,5.84665
+EMDE 86,Total scientific output,0.30000,24.74041,14.30366
+EMDE 86,Total scientific output,0.50000,49.00055,31.76410
+EMDE 86,Narrow climate-AI output (agriculture),0.10000,14.49304,10.35607
+EMDE 86,Narrow climate-AI output (agriculture),0.20000,28.98607,20.71214
+EMDE 86,Narrow climate-AI output (agriculture),0.30000,37.65722,25.85966
+EMDE 86,Narrow climate-AI output (agriculture),0.50000,50.92652,34.44528
+EMDE 86,Population-first,0.10000,14.49304,10.35607
+EMDE 86,Population-first,0.20000,28.98607,20.71214
+EMDE 86,Population-first,0.30000,37.65722,25.85966
+EMDE 86,Population-first,0.50000,49.00055,31.76410
+EMDE 86,Total GDP-first,0.10000,6.18503,2.92333
+EMDE 86,Total GDP-first,0.20000,12.37006,5.84665
+EMDE 86,Total GDP-first,0.30000,24.74041,14.30366
+EMDE 86,Total GDP-first,0.50000,48.42916,31.36050
+EMDE 86,Agricultural-workers-first,0.10000,14.49304,10.35607
+EMDE 86,Agricultural-workers-first,0.20000,28.98607,20.71214
+EMDE 86,Agricultural-workers-first,0.30000,37.65722,25.85966
+EMDE 86,Agricultural-workers-first,0.50000,49.00055,31.76410
+EMDE 86,Poorest-first,0.10000,18.47421,36.13378
+EMDE 86,Poorest-first,0.20000,29.62817,50.04400
+EMDE 86,Poorest-first,0.30000,41.58389,62.36197
+EMDE 86,Poorest-first,0.50000,69.98416,82.73814
+EMDE 86,Most-agricultural-first,0.10000,19.20753,37.08986
+EMDE 86,Most-agricultural-first,0.20000,32.64073,49.24139
+EMDE 86,Most-agricultural-first,0.30000,47.13377,59.59746
+EMDE 86,Most-agricultural-first,0.50000,70.80343,82.02452
+EMDE 86,Exposure per person (eps=0),0.10000,20.51386,31.24596
+EMDE 86,Exposure per person (eps=0),0.20000,35.04767,45.86423
+EMDE 86,Exposure per person (eps=0),0.30000,49.54070,56.22030
+EMDE 86,Exposure per person (eps=0),0.50000,72.57319,81.72769
+EMDE 86,Exposure per person (eps=1),0.10000,19.04437,37.34145
+EMDE 86,Exposure per person (eps=1),0.20000,30.38741,52.11782
+EMDE 86,Exposure per person (eps=1),0.30000,42.96980,62.87997
+EMDE 86,Exposure per person (eps=1),0.50000,70.73577,83.22497
+EMDE excl. China and India,Research per person,0.10000,5.97605,3.89247
+EMDE excl. China and India,Research per person,0.20000,11.82651,9.35543
+EMDE excl. China and India,Research per person,0.30000,26.41580,20.31661
+EMDE excl. China and India,Research per person,0.50000,36.74578,25.97094
+EMDE excl. China and India,Total climate-AI output,0.10000,3.05926,1.86281
+EMDE excl. China and India,Total climate-AI output,0.20000,7.22612,4.51290
+EMDE excl. China and India,Total climate-AI output,0.30000,21.41812,16.94200
+EMDE excl. China and India,Total climate-AI output,0.50000,40.04643,31.71138
+EMDE excl. China and India,Income-adjusted research intensity,0.10000,8.04637,6.62965
+EMDE excl. China and India,Income-adjusted research intensity,0.20000,22.47500,21.43572
+EMDE excl. China and India,Income-adjusted research intensity,0.30000,27.76465,25.44008
+EMDE excl. China and India,Income-adjusted research intensity,0.50000,50.96109,50.26267
+EMDE excl. China and India,Total AI output,0.10000,4.09578,2.42416
+EMDE excl. China and India,Total AI output,0.20000,8.18815,4.54219
+EMDE excl. China and India,Total AI output,0.30000,17.67287,12.09770
+EMDE excl. China and India,Total AI output,0.50000,33.39189,21.04165
+EMDE excl. China and India,Total scientific output,0.10000,3.70130,2.22570
+EMDE excl. China and India,Total scientific output,0.20000,8.49978,4.64849
+EMDE excl. China and India,Total scientific output,0.30000,13.21747,7.30184
+EMDE excl. China and India,Total scientific output,0.50000,32.57167,24.61176
+EMDE excl. China and India,Narrow climate-AI output (agriculture),0.10000,8.80907,7.45727
+EMDE excl. China and India,Narrow climate-AI output (agriculture),0.20000,12.63851,9.44523
+EMDE excl. China and India,Narrow climate-AI output (agriculture),0.30000,16.52458,12.06339
+EMDE excl. China and India,Narrow climate-AI output (agriculture),0.50000,35.99909,29.96187
+EMDE excl. China and India,Population-first,0.10000,5.11741,3.58948
+EMDE excl. China and India,Population-first,0.20000,15.27082,14.30095
+EMDE excl. China and India,Population-first,0.30000,20.55058,19.31440
+EMDE excl. China and India,Population-first,0.50000,41.83118,42.55410
+EMDE excl. China and India,Total GDP-first,0.10000,2.92241,1.80888
+EMDE excl. China and India,Total GDP-first,0.20000,7.89724,4.32134
+EMDE excl. China and India,Total GDP-first,0.30000,16.19866,13.19228
+EMDE excl. China and India,Total GDP-first,0.50000,36.62787,27.58415
+EMDE excl. China and India,Agricultural-workers-first,0.10000,5.02935,4.14915
+EMDE excl. China and India,Agricultural-workers-first,0.20000,15.33147,14.64367
+EMDE excl. China and India,Agricultural-workers-first,0.30000,30.58786,28.75647
+EMDE excl. China and India,Agricultural-workers-first,0.50000,58.17022,64.37065
+EMDE excl. China and India,Poorest-first,0.10000,19.30719,32.57059
+EMDE excl. China and India,Poorest-first,0.20000,37.01008,53.16827
+EMDE excl. China and India,Poorest-first,0.30000,49.79255,65.33927
+EMDE excl. China and India,Poorest-first,0.50000,69.74910,84.84846
+EMDE excl. China and India,Most-agricultural-first,0.10000,20.80371,27.97483
+EMDE excl. China and India,Most-agricultural-first,0.20000,38.63343,55.59976
+EMDE excl. China and India,Most-agricultural-first,0.30000,51.36919,65.54085
+EMDE excl. China and India,Most-agricultural-first,0.50000,71.80820,83.84149
+EMDE excl. China and India,Exposure per person (eps=0),0.10000,24.13328,31.88507
+EMDE excl. China and India,Exposure per person (eps=0),0.20000,41.42913,50.93115
+EMDE excl. China and India,Exposure per person (eps=0),0.30000,54.32888,64.07339
+EMDE excl. China and India,Exposure per person (eps=0),0.50000,74.83320,83.49756
+EMDE excl. China and India,Exposure per person (eps=1),0.10000,21.27457,37.90765
+EMDE excl. China and India,Exposure per person (eps=1),0.20000,38.96029,55.92373
+EMDE excl. China and India,Exposure per person (eps=1),0.30000,50.56361,68.42507
+EMDE excl. China and India,Exposure per person (eps=1),0.50000,71.58477,85.57914

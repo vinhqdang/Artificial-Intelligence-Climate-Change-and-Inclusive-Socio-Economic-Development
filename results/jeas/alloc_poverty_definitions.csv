@@ -1,0 +1,7 @@
+sample,definition,k,eps0,eps1,crossings,eps_star,india_selected,india_rank,people_eps0,people_eps1
+All 126,GDP per capita 2022,37,28.09124,48.70559,1,1.06270,False,42,49.05054,68.28785
+All 126,GDP per capita 2000-23 mean,37,62.92717,75.03688,1,0.12775,True,35,51.13475,66.30460
+All 126,Household welfare,37,65.96467,80.58615,0,,True,35,49.35745,68.06960
+EMDE 86,GDP per capita 2022,25,19.75867,37.48774,1,1.51519,False,42,41.58389,62.36197
+EMDE 86,GDP per capita 2000-23 mean,25,21.08528,38.68418,1,1.49586,False,35,43.73692,60.36226
+EMDE 86,Household welfare,25,24.24087,45.98755,1,1.32250,False,35,41.90093,62.14191

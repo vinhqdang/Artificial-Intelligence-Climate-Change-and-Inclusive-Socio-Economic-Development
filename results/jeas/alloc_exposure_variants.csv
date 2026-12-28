@@ -1,0 +1,309 @@
+sample,exposure,rule,eps0,eps1
+"All 126, k=37",Main,Research per person,3.01199,1.14891
+"All 126, k=37",Main,Total climate-AI output,65.95105,51.43432
+"All 126, k=37",Main,Income-adjusted research intensity,9.67097,11.68230
+"All 126, k=37",Main,Total AI output,59.32425,40.71261
+"All 126, k=37",Main,Total scientific output,61.40206,41.84043
+"All 126, k=37",Main,Narrow climate-AI output (agriculture),69.61015,52.97356
+"All 126, k=37",Main,Population-first,83.50672,75.49863
+"All 126, k=37",Main,Total GDP-first,69.51196,52.18541
+"All 126, k=37",Main,Agricultural-workers-first,89.26405,91.44415
+"All 126, k=37",Main,Poorest-first,28.09124,48.70559
+"All 126, k=37",Main,Most-agricultural-first,66.29182,80.20109
+"All 126, k=37",Main,"Research per person, 2000-23 mean",3.22215,1.47900
+"All 126, k=37",Main,"Poorest by GDP per capita, 2000-23 mean",62.92717,75.03688
+"All 126, k=37",Main,Poorest by household welfare,65.96467,80.58615
+"All 126, k=37",Agricultural workers,Research per person,2.98197,1.04091
+"All 126, k=37",Agricultural workers,Total climate-AI output,66.86910,52.83375
+"All 126, k=37",Agricultural workers,Income-adjusted research intensity,8.69975,10.85707
+"All 126, k=37",Agricultural workers,Total AI output,60.10221,41.36342
+"All 126, k=37",Agricultural workers,Total scientific output,62.87515,42.82592
+"All 126, k=37",Agricultural workers,Narrow climate-AI output (agriculture),70.99881,54.58527
+"All 126, k=37",Agricultural workers,Population-first,84.59778,76.60085
+"All 126, k=37",Agricultural workers,Total GDP-first,71.44819,54.23210
+"All 126, k=37",Agricultural workers,Agricultural-workers-first,89.66191,92.24021
+"All 126, k=37",Agricultural workers,Poorest-first,25.24607,45.63330
+"All 126, k=37",Agricultural workers,Most-agricultural-first,63.01316,78.51480
+"All 126, k=37",Agricultural workers,"Research per person, 2000-23 mean",3.24632,1.30283
+"All 126, k=37",Agricultural workers,"Poorest by GDP per capita, 2000-23 mean",59.17305,72.45549
+"All 126, k=37",Agricultural workers,Poorest by household welfare,62.59384,78.75095
+"All 126, k=37",Rural population,Research per person,10.84471,2.71666
+"All 126, k=37",Rural population,Total climate-AI output,69.02773,55.33229
+"All 126, k=37",Rural population,Income-adjusted research intensity,11.41694,12.53047
+"All 126, k=37",Rural population,Total AI output,66.20472,47.20462
+"All 126, k=37",Rural population,Total scientific output,67.53639,48.23273
+"All 126, k=37",Rural population,Narrow climate-AI output (agriculture),73.73668,58.58140
+"All 126, k=37",Rural population,Population-first,84.40555,78.13269
+"All 126, k=37",Rural population,Total GDP-first,74.39611,58.07275
+"All 126, k=37",Rural population,Agricultural-workers-first,79.64040,88.40915
+"All 126, k=37",Rural population,Poorest-first,21.66113,42.63101
+"All 126, k=37",Rural population,Most-agricultural-first,56.42399,75.12404
+"All 126, k=37",Rural population,"Research per person, 2000-23 mean",11.54203,3.96671
+"All 126, k=37",Rural population,"Poorest by GDP per capita, 2000-23 mean",54.59968,71.21524
+"All 126, k=37",Rural population,Poorest by household welfare,56.75323,76.06003
+"All 126, k=37",No temperature term,Research per person,2.17718,0.90473
+"All 126, k=37",No temperature term,Total climate-AI output,66.25638,50.43898
+"All 126, k=37",No temperature term,Income-adjusted research intensity,8.94666,11.13094
+"All 126, k=37",No temperature term,Total AI output,59.36421,39.83088
+"All 126, k=37",No temperature term,Total scientific output,60.61807,40.59766
+"All 126, k=37",No temperature term,Narrow climate-AI output (agriculture),70.78207,53.31086
+"All 126, k=37",No temperature term,Population-first,84.15269,75.95571
+"All 126, k=37",No temperature term,Total GDP-first,70.86622,52.86232
+"All 126, k=37",No temperature term,Agricultural-workers-first,91.78293,92.59278
+"All 126, k=37",No temperature term,Poorest-first,29.10601,49.49491
+"All 126, k=37",No temperature term,Most-agricultural-first,65.16998,79.04622
+"All 126, k=37",No temperature term,"Research per person, 2000-23 mean",2.35280,1.16491
+"All 126, k=37",No temperature term,"Poorest by GDP per capita, 2000-23 mean",61.58991,73.45178
+"All 126, k=37",No temperature term,Poorest by household welfare,65.77776,80.29059
+"All 126, k=37",Heat weight T0=13 lam=0.1,Research per person,1.96441,0.77983
+"All 126, k=37",Heat weight T0=13 lam=0.1,Total climate-AI output,63.74795,49.95239
+"All 126, k=37",Heat weight T0=13 lam=0.1,Income-adjusted research intensity,9.85714,11.73003
+"All 126, k=37",Heat weight T0=13 lam=0.1,Total AI output,55.58174,37.78730
+"All 126, k=37",Heat weight T0=13 lam=0.1,Total scientific output,58.31496,39.11383
+"All 126, k=37",Heat weight T0=13 lam=0.1,Narrow climate-AI output (agriculture),68.72568,52.17206
+"All 126, k=37",Heat weight T0=13 lam=0.1,Population-first,83.55771,75.39509
+"All 126, k=37",Heat weight T0=13 lam=0.1,Total GDP-first,68.41549,51.31572
+"All 126, k=37",Heat weight T0=13 lam=0.1,Agricultural-workers-first,91.37772,92.66049
+"All 126, k=37",Heat weight T0=13 lam=0.1,Poorest-first,30.35275,49.81112
+"All 126, k=37",Heat weight T0=13 lam=0.1,Most-agricultural-first,74.35119,84.69920
+"All 126, k=37",Heat weight T0=13 lam=0.1,"Research per person, 2000-23 mean",2.08206,1.01220
+"All 126, k=37",Heat weight T0=13 lam=0.1,"Poorest by GDP per capita, 2000-23 mean",70.22741,78.24198
+"All 126, k=37",Heat weight T0=13 lam=0.1,Poorest by household welfare,74.61721,85.34856
+"All 126, k=37",Heat weight T0=13 lam=0.05,Research per person,2.33379,0.90497
+"All 126, k=37",Heat weight T0=13 lam=0.05,Total climate-AI output,64.52477,50.45484
+"All 126, k=37",Heat weight T0=13 lam=0.05,Income-adjusted research intensity,9.79150,11.71384
+"All 126, k=37",Heat weight T0=13 lam=0.05,Total AI output,56.90136,38.77913
+"All 126, k=37",Heat weight T0=13 lam=0.05,Total scientific output,59.40348,40.03829
+"All 126, k=37",Heat weight T0=13 lam=0.05,Narrow climate-AI output (agriculture),69.03755,52.44381
+"All 126, k=37",Heat weight T0=13 lam=0.05,Population-first,83.53973,75.43019
+"All 126, k=37",Heat weight T0=13 lam=0.05,Total GDP-first,68.80211,51.61059
+"All 126, k=37",Heat weight T0=13 lam=0.05,Agricultural-workers-first,90.63244,92.24809
+"All 126, k=37",Heat weight T0=13 lam=0.05,Poorest-first,29.55534,49.43629
+"All 126, k=37",Heat weight T0=13 lam=0.05,Most-agricultural-first,71.50943,83.17411
+"All 126, k=37",Heat weight T0=13 lam=0.05,"Research per person, 2000-23 mean",2.48406,1.17047
+"All 126, k=37",Heat weight T0=13 lam=0.05,"Poorest by GDP per capita, 2000-23 mean",67.65333,77.15528
+"All 126, k=37",Heat weight T0=13 lam=0.05,Poorest by household welfare,71.56630,83.73386
+"All 126, k=37",Heat weight T0=20 lam=0.2,Research per person,1.99809,0.73411
+"All 126, k=37",Heat weight T0=20 lam=0.2,Total climate-AI output,63.67966,50.19952
+"All 126, k=37",Heat weight T0=20 lam=0.2,Income-adjusted research intensity,9.57353,11.71253
+"All 126, k=37",Heat weight T0=20 lam=0.2,Total AI output,55.26797,37.21242
+"All 126, k=37",Heat weight T0=20 lam=0.2,Total scientific output,58.24303,38.63012
+"All 126, k=37",Heat weight T0=20 lam=0.2,Narrow climate-AI output (agriculture),69.29027,53.12745
+"All 126, k=37",Heat weight T0=20 lam=0.2,Population-first,83.38731,75.52853
+"All 126, k=37",Heat weight T0=20 lam=0.2,Total GDP-first,69.23291,52.38242
+"All 126, k=37",Heat weight T0=20 lam=0.2,Agricultural-workers-first,91.26661,92.75540
+"All 126, k=37",Heat weight T0=20 lam=0.2,Poorest-first,28.60515,47.67032
+"All 126, k=37",Heat weight T0=20 lam=0.2,Most-agricultural-first,73.00376,84.00770
+"All 126, k=37",Heat weight T0=20 lam=0.2,"Research per person, 2000-23 mean",2.13106,0.93400
+"All 126, k=37",Heat weight T0=20 lam=0.2,"Poorest by GDP per capita, 2000-23 mean",68.26818,76.47426
+"All 126, k=37",Heat weight T0=20 lam=0.2,Poorest by household welfare,73.41748,84.87705
+"All 126, k=37",Agricultural share 2000-23,Research per person,3.12951,1.22101
+"All 126, k=37",Agricultural share 2000-23,Total climate-AI output,67.60520,53.15903
+"All 126, k=37",Agricultural share 2000-23,Income-adjusted research intensity,9.39619,11.59468
+"All 126, k=37",Agricultural share 2000-23,Total AI output,61.40419,42.62233
+"All 126, k=37",Agricultural share 2000-23,Total scientific output,63.39229,43.74488
+"All 126, k=37",Agricultural share 2000-23,Narrow climate-AI output (agriculture),71.59960,54.99622
+"All 126, k=37",Agricultural share 2000-23,Population-first,84.38998,76.44402
+"All 126, k=37",Agricultural share 2000-23,Total GDP-first,71.87002,54.39991
+"All 126, k=37",Agricultural share 2000-23,Agricultural-workers-first,89.21976,91.33456
+"All 126, k=37",Agricultural share 2000-23,Poorest-first,25.59933,46.33126
+"All 126, k=37",Agricultural share 2000-23,Most-agricultural-first,62.02740,77.98012
+"All 126, k=37",Agricultural share 2000-23,"Research per person, 2000-23 mean",3.26799,1.53950
+"All 126, k=37",Agricultural share 2000-23,"Poorest by GDP per capita, 2000-23 mean",58.78738,72.79698
+"All 126, k=37",Agricultural share 2000-23,Poorest by household welfare,61.86859,78.52059
+"All 126, k=37",Uniform across deciles,Research per person,3.01199,0.71773
+"All 126, k=37",Uniform across deciles,Total climate-AI output,65.95105,50.59338
+"All 126, k=37",Uniform across deciles,Income-adjusted research intensity,9.67097,11.52075
+"All 126, k=37",Uniform across deciles,Total AI output,59.32425,39.45089
+"All 126, k=37",Uniform across deciles,Total scientific output,61.40206,40.27075
+"All 126, k=37",Uniform across deciles,Narrow climate-AI output (agriculture),69.61015,50.97721
+"All 126, k=37",Uniform across deciles,Population-first,83.50672,74.84321
+"All 126, k=37",Uniform across deciles,Total GDP-first,69.51196,49.76492
+"All 126, k=37",Uniform across deciles,Agricultural-workers-first,89.26405,92.87115
+"All 126, k=37",Uniform across deciles,Poorest-first,28.09124,51.69402
+"All 126, k=37",Uniform across deciles,Most-agricultural-first,66.29182,85.13496
+"All 126, k=37",Uniform across deciles,"Research per person, 2000-23 mean",3.22215,0.86145
+"All 126, k=37",Uniform across deciles,"Poorest by GDP per capita, 2000-23 mean",62.92717,80.28736
+"All 126, k=37",Uniform across deciles,Poorest by household welfare,65.96467,85.23672
+"All 126, k=37",Partial reach: internet use,Research per person,2.67257,0.97444
+"All 126, k=37",Partial reach: internet use,Total climate-AI output,39.99007,27.79151
+"All 126, k=37",Partial reach: internet use,Income-adjusted research intensity,4.26731,4.50414
+"All 126, k=37",Partial reach: internet use,Total AI output,38.60351,24.85943
+"All 126, k=37",Partial reach: internet use,Total scientific output,40.41848,25.80803
+"All 126, k=37",Partial reach: internet use,Narrow climate-AI output (agriculture),44.09800,30.48928
+"All 126, k=37",Partial reach: internet use,Population-first,48.38269,36.23767
+"All 126, k=37",Partial reach: internet use,Total GDP-first,44.57875,30.72214
+"All 126, k=37",Partial reach: internet use,Agricultural-workers-first,48.53460,39.55545
+"All 126, k=37",Partial reach: internet use,Poorest-first,7.10603,11.58845
+"All 126, k=37",Partial reach: internet use,Most-agricultural-first,29.26910,29.13782
+"All 126, k=37",Partial reach: internet use,"Research per person, 2000-23 mean",2.85053,1.23935
+"All 126, k=37",Partial reach: internet use,"Poorest by GDP per capita, 2000-23 mean",27.78536,27.09297
+"All 126, k=37",Partial reach: internet use,Poorest by household welfare,29.14990,29.53333
+"All 126, k=37",Partial reach: readiness,Research per person,1.64906,0.54623
+"All 126, k=37",Partial reach: readiness,Total climate-AI output,24.70847,17.81897
+"All 126, k=37",Partial reach: readiness,Income-adjusted research intensity,3.15418,3.53430
+"All 126, k=37",Partial reach: readiness,Total AI output,23.23848,15.25846
+"All 126, k=37",Partial reach: readiness,Total scientific output,23.95589,15.67667
+"All 126, k=37",Partial reach: readiness,Narrow climate-AI output (agriculture),26.12760,18.58940
+"All 126, k=37",Partial reach: readiness,Population-first,29.88680,24.20084
+"All 126, k=37",Partial reach: readiness,Total GDP-first,26.35717,18.56143
+"All 126, k=37",Partial reach: readiness,Agricultural-workers-first,30.80410,28.33330
+"All 126, k=37",Partial reach: readiness,Poorest-first,7.62501,12.80602
+"All 126, k=37",Partial reach: readiness,Most-agricultural-first,20.84150,23.28477
+"All 126, k=37",Partial reach: readiness,"Research per person, 2000-23 mean",1.78532,0.66633
+"All 126, k=37",Partial reach: readiness,"Poorest by GDP per capita, 2000-23 mean",19.99641,22.12727
+"All 126, k=37",Partial reach: readiness,Poorest by household welfare,20.73748,23.47132
+"EMDE 86, k=25",Main,Research per person,25.20902,19.26969
+"EMDE 86, k=25",Main,Total climate-AI output,76.54173,61.75432
+"EMDE 86, k=25",Main,Income-adjusted research intensity,11.07660,14.47226
+"EMDE 86, k=25",Main,Total AI output,71.05249,53.16573
+"EMDE 86, k=25",Main,Total scientific output,71.26993,52.75773
+"EMDE 86, k=25",Main,Narrow climate-AI output (agriculture),76.56105,61.55145
+"EMDE 86, k=25",Main,Population-first,83.19571,75.06869
+"EMDE 86, k=25",Main,Total GDP-first,76.56562,59.40559
+"EMDE 86, k=25",Main,Agricultural-workers-first,85.02786,83.84873
+"EMDE 86, k=25",Main,Poorest-first,19.75867,37.48774
+"EMDE 86, k=25",Main,Most-agricultural-first,23.49875,41.75655
+"EMDE 86, k=25",Main,"Research per person, 2000-23 mean",22.51407,14.16161
+"EMDE 86, k=25",Main,"Poorest by GDP per capita, 2000-23 mean",21.08528,38.68418
+"EMDE 86, k=25",Main,Poorest by household welfare,24.24087,45.98755
+"EMDE 86, k=25",Agricultural workers,Research per person,27.38456,20.30830
+"EMDE 86, k=25",Agricultural workers,Total climate-AI output,77.87142,63.34696
+"EMDE 86, k=25",Agricultural workers,Income-adjusted research intensity,9.84418,13.33995
+"EMDE 86, k=25",Agricultural workers,Total AI output,72.69411,54.99846
+"EMDE 86, k=25",Agricultural workers,Total scientific output,72.92188,54.60794
+"EMDE 86, k=25",Agricultural workers,Narrow climate-AI output (agriculture),77.68624,63.10194
+"EMDE 86, k=25",Agricultural workers,Population-first,84.55781,76.31830
+"EMDE 86, k=25",Agricultural workers,Total GDP-first,78.06548,61.29795
+"EMDE 86, k=25",Agricultural workers,Agricultural-workers-first,86.78291,85.73128
+"EMDE 86, k=25",Agricultural workers,Poorest-first,18.41017,35.93630
+"EMDE 86, k=25",Agricultural workers,Most-agricultural-first,22.21112,40.30891
+"EMDE 86, k=25",Agricultural workers,"Research per person, 2000-23 mean",25.54718,15.46950
+"EMDE 86, k=25",Agricultural workers,"Poorest by GDP per capita, 2000-23 mean",19.80818,37.21181
+"EMDE 86, k=25",Agricultural workers,Poorest by household welfare,23.37542,45.16484
+"EMDE 86, k=25",Rural population,Research per person,25.11811,20.19605
+"EMDE 86, k=25",Rural population,Total climate-AI output,79.08707,66.38131
+"EMDE 86, k=25",Rural population,Income-adjusted research intensity,11.18049,14.87943
+"EMDE 86, k=25",Rural population,Total AI output,75.44412,58.89685
+"EMDE 86, k=25",Rural population,Total scientific output,75.33941,58.10694
+"EMDE 86, k=25",Rural population,Narrow climate-AI output (agriculture),80.10109,66.69736
+"EMDE 86, k=25",Rural population,Population-first,84.96885,77.75469
+"EMDE 86, k=25",Rural population,Total GDP-first,80.45140,64.67225
+"EMDE 86, k=25",Rural population,Agricultural-workers-first,84.28420,83.34861
+"EMDE 86, k=25",Rural population,Poorest-first,15.29240,31.85953
+"EMDE 86, k=25",Rural population,Most-agricultural-first,18.45410,35.74925
+"EMDE 86, k=25",Rural population,"Research per person, 2000-23 mean",22.81152,15.50153
+"EMDE 86, k=25",Rural population,"Poorest by GDP per capita, 2000-23 mean",16.62223,33.09962
+"EMDE 86, k=25",Rural population,Poorest by household welfare,18.40900,39.06852
+"EMDE 86, k=25",No temperature term,Research per person,26.21390,19.17558
+"EMDE 86, k=25",No temperature term,Total climate-AI output,77.67486,62.07089
+"EMDE 86, k=25",No temperature term,Income-adjusted research intensity,10.44682,13.59461
+"EMDE 86, k=25",No temperature term,Total AI output,71.91245,53.52543
+"EMDE 86, k=25",No temperature term,Total scientific output,71.49262,52.68379
+"EMDE 86, k=25",No temperature term,Narrow climate-AI output (agriculture),77.44836,61.51056
+"EMDE 86, k=25",No temperature term,Population-first,83.82324,75.61115
+"EMDE 86, k=25",No temperature term,Total GDP-first,76.36537,58.57008
+"EMDE 86, k=25",No temperature term,Agricultural-workers-first,87.15518,85.07024
+"EMDE 86, k=25",No temperature term,Poorest-first,20.02000,37.64374
+"EMDE 86, k=25",No temperature term,Most-agricultural-first,23.22435,41.11428
+"EMDE 86, k=25",No temperature term,"Research per person, 2000-23 mean",23.34817,14.81148
+"EMDE 86, k=25",No temperature term,"Poorest by GDP per capita, 2000-23 mean",21.04526,38.53136
+"EMDE 86, k=25",No temperature term,Poorest by household welfare,25.39701,47.20575
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Research per person,18.38244,15.61125
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Total climate-AI output,76.12106,61.16366
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Income-adjusted research intensity,11.58037,14.64214
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Total AI output,69.77134,52.15270
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Total scientific output,69.32838,51.34700
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Narrow climate-AI output (agriculture),76.49900,61.38435
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Population-first,83.27354,75.07101
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Total GDP-first,75.14335,58.27446
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Agricultural-workers-first,86.82027,85.10418
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Poorest-first,21.35108,38.48784
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Most-agricultural-first,25.53270,43.15724
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,"Research per person, 2000-23 mean",15.83364,10.50770
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,"Poorest by GDP per capita, 2000-23 mean",22.89192,39.78886
+"EMDE 86, k=25",Heat weight T0=13 lam=0.1,Poorest by household welfare,27.22382,48.63707
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Research per person,20.76762,16.84859
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Total climate-AI output,76.26804,61.36343
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Income-adjusted research intensity,11.40436,14.58468
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Total AI output,70.21897,52.49532
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Total scientific output,70.00675,51.82413
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Narrow climate-AI output (agriculture),76.52068,61.44087
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Population-first,83.24635,75.07023
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Total GDP-first,75.64028,58.65702
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Agricultural-workers-first,86.19401,84.67957
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Poorest-first,20.79469,38.14959
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Most-agricultural-first,24.82205,42.68351
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,"Research per person, 2000-23 mean",18.16776,11.74350
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,"Poorest by GDP per capita, 2000-23 mean",22.26069,39.41524
+"EMDE 86, k=25",Heat weight T0=13 lam=0.05,Poorest by household welfare,26.18159,47.74097
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Research per person,19.35993,16.17106
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Total climate-AI output,76.45540,62.06136
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Income-adjusted research intensity,11.37007,14.61334
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Total AI output,70.30494,53.04754
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Total scientific output,69.76459,52.10117
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Narrow climate-AI output (agriculture),76.94526,62.37245
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Population-first,83.22868,75.28283
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Total GDP-first,75.45170,58.87424
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Agricultural-workers-first,86.80097,85.14820
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Poorest-first,20.74369,37.40407
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Most-agricultural-first,24.74177,41.85738
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,"Research per person, 2000-23 mean",17.43062,11.49946
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,"Poorest by GDP per capita, 2000-23 mean",22.25916,38.69163
+"EMDE 86, k=25",Heat weight T0=20 lam=0.2,Poorest by household welfare,27.25036,48.76730
+"EMDE 86, k=25",Agricultural share 2000-23,Research per person,28.61232,20.71584
+"EMDE 86, k=25",Agricultural share 2000-23,Total climate-AI output,78.50475,63.77748
+"EMDE 86, k=25",Agricultural share 2000-23,Income-adjusted research intensity,10.57732,14.18475
+"EMDE 86, k=25",Agricultural share 2000-23,Total AI output,73.27830,55.34692
+"EMDE 86, k=25",Agricultural share 2000-23,Total scientific output,73.31513,54.80983
+"EMDE 86, k=25",Agricultural share 2000-23,Narrow climate-AI output (agriculture),78.60453,63.61890
+"EMDE 86, k=25",Agricultural share 2000-23,Population-first,84.16202,76.00692
+"EMDE 86, k=25",Agricultural share 2000-23,Total GDP-first,78.59855,61.48867
+"EMDE 86, k=25",Agricultural share 2000-23,Agricultural-workers-first,85.19327,83.82761
+"EMDE 86, k=25",Agricultural share 2000-23,Poorest-first,17.87025,35.43291
+"EMDE 86, k=25",Agricultural share 2000-23,Most-agricultural-first,21.29598,39.49981
+"EMDE 86, k=25",Agricultural share 2000-23,"Research per person, 2000-23 mean",26.14693,15.74900
+"EMDE 86, k=25",Agricultural share 2000-23,"Poorest by GDP per capita, 2000-23 mean",19.11271,36.60505
+"EMDE 86, k=25",Agricultural share 2000-23,Poorest by household welfare,22.25043,43.93370
+"EMDE 86, k=25",Uniform across deciles,Research per person,25.20902,17.11285
+"EMDE 86, k=25",Uniform across deciles,Total climate-AI output,76.54173,59.75814
+"EMDE 86, k=25",Uniform across deciles,Income-adjusted research intensity,11.07660,14.60667
+"EMDE 86, k=25",Uniform across deciles,Total AI output,71.05249,50.55953
+"EMDE 86, k=25",Uniform across deciles,Total scientific output,71.26993,50.18762
+"EMDE 86, k=25",Uniform across deciles,Narrow climate-AI output (agriculture),76.56105,59.63792
+"EMDE 86, k=25",Uniform across deciles,Population-first,83.19571,74.46363
+"EMDE 86, k=25",Uniform across deciles,Total GDP-first,76.56562,57.48588
+"EMDE 86, k=25",Uniform across deciles,Agricultural-workers-first,85.02786,86.14528
+"EMDE 86, k=25",Uniform across deciles,Poorest-first,19.75867,40.94809
+"EMDE 86, k=25",Uniform across deciles,Most-agricultural-first,23.49875,45.44326
+"EMDE 86, k=25",Uniform across deciles,"Research per person, 2000-23 mean",22.51407,11.11385
+"EMDE 86, k=25",Uniform across deciles,"Poorest by GDP per capita, 2000-23 mean",21.08528,42.26569
+"EMDE 86, k=25",Uniform across deciles,Poorest by household welfare,24.24087,48.83664
+"EMDE 86, k=25",Partial reach: internet use,Research per person,16.43201,10.61656
+"EMDE 86, k=25",Partial reach: internet use,Total climate-AI output,46.07490,33.60613
+"EMDE 86, k=25",Partial reach: internet use,Income-adjusted research intensity,4.42378,5.16597
+"EMDE 86, k=25",Partial reach: internet use,Total AI output,45.18746,31.37764
+"EMDE 86, k=25",Partial reach: internet use,Total scientific output,45.45334,31.10368
+"EMDE 86, k=25",Partial reach: internet use,Narrow climate-AI output (agriculture),46.05140,33.50164
+"EMDE 86, k=25",Partial reach: internet use,Population-first,47.20190,35.58065
+"EMDE 86, k=25",Partial reach: internet use,Total GDP-first,46.95579,32.95942
+"EMDE 86, k=25",Partial reach: internet use,Agricultural-workers-first,45.36277,35.60031
+"EMDE 86, k=25",Partial reach: internet use,Poorest-first,4.28015,7.75462
+"EMDE 86, k=25",Partial reach: internet use,Most-agricultural-first,5.89576,9.43257
+"EMDE 86, k=25",Partial reach: internet use,"Research per person, 2000-23 mean",17.26242,10.08163
+"EMDE 86, k=25",Partial reach: internet use,"Poorest by GDP per capita, 2000-23 mean",4.92243,8.32454
+"EMDE 86, k=25",Partial reach: internet use,Poorest by household welfare,6.02026,11.18315
+"EMDE 86, k=25",Partial reach: readiness,Research per person,9.94916,6.90246
+"EMDE 86, k=25",Partial reach: readiness,Total climate-AI output,27.73107,21.14263
+"EMDE 86, k=25",Partial reach: readiness,Income-adjusted research intensity,3.39416,4.30207
+"EMDE 86, k=25",Partial reach: readiness,Total AI output,26.31520,18.76792
+"EMDE 86, k=25",Partial reach: readiness,Total scientific output,26.45282,18.64982
+"EMDE 86, k=25",Partial reach: readiness,Narrow climate-AI output (agriculture),27.66593,21.02250
+"EMDE 86, k=25",Partial reach: readiness,Population-first,29.18064,23.88340
+"EMDE 86, k=25",Partial reach: readiness,Total GDP-first,27.93218,20.49728
+"EMDE 86, k=25",Partial reach: readiness,Agricultural-workers-first,29.16766,25.82575
+"EMDE 86, k=25",Partial reach: readiness,Poorest-first,5.28616,9.63468
+"EMDE 86, k=25",Partial reach: readiness,Most-agricultural-first,6.17185,10.59715
+"EMDE 86, k=25",Partial reach: readiness,"Research per person, 2000-23 mean",9.39804,5.59064
+"EMDE 86, k=25",Partial reach: readiness,"Poorest by GDP per capita, 2000-23 mean",5.56484,9.89041
+"EMDE 86, k=25",Partial reach: readiness,Poorest by household welfare,6.32807,11.69545

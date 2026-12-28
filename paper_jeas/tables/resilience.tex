@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Heat response of agricultural growth and its difference by research capacity}
+\label{tab:resilience}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Estimate & SE & 95\% interval & Obs. & Countries \\
+\midrule
+\multicolumn{6}{l}{\emph{A. Cereal yields, hottest-month anomaly}}\\
+Average heat response, FE & $-$3.58 & 0.55 & [$-$4.66, $-$2.50] & 3,336 & 145 \\
+Difference by research capacity, FE interaction & 0.32 & 0.97 & [$-$1.59, 2.22] & 3,336 & 145 \\
+Difference by research capacity, doubly robust & 1.02 & 2.12 & [$-$3.13, 5.17] & 3,336 & 145 \\
+\multicolumn{6}{l}{\emph{B. Cereal yields, annual-mean anomaly}}\\
+Average heat response, FE & $-$0.63 & 1.04 & [$-$2.67, 1.42] & 3,336 & 145 \\
+Difference by research capacity, FE interaction & $-$1.64 & 1.69 & [$-$4.95, 1.67] & 3,336 & 145 \\
+Difference by research capacity, doubly robust & $-$5.39 & 3.17 & [$-$11.61, 0.83] & 3,336 & 145 \\
+\multicolumn{6}{l}{\emph{C. Agricultural value added, hottest-month anomaly}}\\
+Average heat response, FE & $-$1.28 & 0.28 & [$-$1.83, $-$0.74] & 3,305 & 146 \\
+Difference by research capacity, FE interaction & 0.82 & 0.46 & [$-$0.08, 1.71] & 3,305 & 146 \\
+Difference by research capacity, doubly robust & 0.07 & 1.01 & [$-$1.92, 2.05] & 3,305 & 146 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize\smallskip
+\emph{Notes:} Percentage points of annual growth per $^{\circ}$C, 2000--2023. FE: country and year fixed effects, standard errors clustered by country. The FE interaction adds the controls listed in Section~\ref{sec:yields}. Doubly robust: median of 20 sample splits with split-adjusted standard errors, propensities clipped to $[0.1,0.9]$. A positive difference means a smaller heat loss where research capacity is above the level predicted by income. All rows in a panel use the same observations.
+\emph{Source:} Author's own work.
+\end{minipage}
+\end{table}

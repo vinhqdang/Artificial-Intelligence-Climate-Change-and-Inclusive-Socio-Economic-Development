@@ -1,0 +1,200 @@
+GDP per capita not from 2022: {}
+internet fallback years {'MMR': 2020, 'PAK': 2020, 'SYR': 2018, 'TLS': 2021, 'TUN': 2021}
+                                                eps0                                                                                                   eps1                                                                                         
+sample                                 All 126, k=37 Excl. China and India, k=37 EMDE 86, k=25 EMDE 86, k=37 EMDE excl. China and India, k=25 All 126, k=37 Excl. China and India, k=37 EMDE 86, k=25 EMDE 86, k=37 EMDE excl. China and India, k=25
+rule                                                                                                                                                                                                                                                
+Research per person                              3.0                         5.6          25.2          33.2                             21.8           1.1                         1.6          19.3          24.6                             18.6
+Total climate-AI output                         66.0                        43.0          76.5          83.9                             56.4          51.4                        32.3          61.8          70.1                             45.4
+Income-adjusted research intensity               9.7                        17.8          11.1          30.4                             21.0          11.7                        16.7          14.5          27.4                             20.8
+Total AI output                                 59.3                        30.8          71.1          80.2                             54.4          40.7                        17.0          53.2          64.0                             41.2
+Total scientific output                         61.4                        35.2          71.3          83.3                             56.2          41.8                        25.0          52.8          69.3                             42.0
+Narrow climate-AI output (agriculture)          69.6                        44.4          76.6          82.8                             56.1          53.0                        32.9          61.6          75.4                             45.0
+Population-first                                83.5                        71.3          83.2          90.2                             71.1          75.5                        65.5          75.1          86.4                             65.4
+Total GDP-first                                 69.5                        44.4          76.6          83.3                             58.4          52.2                        31.9          59.4          67.3                             44.7
+Agricultural-workers-first                      89.3                        81.7          85.0          92.3                             74.7          91.4                        89.2          83.8          93.0                             78.7
+Poorest-first                                   28.1                        51.8          19.8          29.0                             37.5          48.7                        69.7          37.5          49.1                             53.9
+Most-agricultural-first                         66.3                        62.9          23.5          68.5                             44.6          80.2                        81.1          41.8          80.9                             60.0
+Exposure-first (ranked at eps=0)                89.7                        82.4          86.1          92.6                             76.0          91.6                        89.6          84.0          92.5                             79.6
+Exposure-first (ranked at eps=1)                88.8                        81.3          84.0          91.7                             71.7          92.9                        91.0          86.9          93.7                             83.2
+Random (expected)                               29.4                        29.8          29.1          43.0                             29.8          29.4                        29.8          29.1          43.0                             29.8
+    sample  eps  observed     mean      p5      p95   p_low
+0  All 126    0    3.0120   8.4165  3.4774  19.2631  0.0099
+1  All 126    1    1.1489   3.7876  1.2545   9.1558  0.0347
+2  EMDE 86    0   25.2090  27.5911  9.2672  59.0347  0.5206
+3  EMDE 86    1   19.2697  21.0286  7.6623  42.0935  0.5759
+     sample     measure  eps    rho      p     lo     hi
+0   All 126  ln_kpc_lag    0 -0.501  0.000 -0.624 -0.361
+1   All 126  ln_kpc_lag    1 -0.634  0.000 -0.740 -0.499
+2   All 126         res    0 -0.171  0.055 -0.331  0.014
+3   All 126         res    1 -0.140  0.118 -0.313  0.033
+4   All 126           K    0  0.094  0.297 -0.074  0.262
+5   All 126           K    1 -0.116  0.197 -0.286  0.058
+6   EMDE 86  ln_kpc_lag    0 -0.071  0.514 -0.284  0.160
+7   EMDE 86  ln_kpc_lag    1 -0.119  0.275 -0.321  0.112
+8   EMDE 86         res    0 -0.005  0.967 -0.214  0.217
+9   EMDE 86         res    1  0.065  0.555 -0.168  0.299
+10  EMDE 86           K    0  0.564  0.000  0.403  0.687
+11  EMDE 86           K    1  0.471  0.000  0.283  0.619
+eps0
+rule                                       Research per person  Total climate-AI output  Income-adjusted research intensity  Population-first  Poorest-first  Most-agricultural-first  Research per person, 2000-23 mean  Poorest by GDP per capita, 2000-23 mean  Poorest by household welfare
+sample        exposure                                                                                                                                                                                                                                                                         
+All 126, k=37 Main                                         3.0                     66.0                                 9.7              83.5           28.1                     66.3                                3.2                                     62.9                          66.0
+              Agricultural workers                         3.0                     66.9                                 8.7              84.6           25.2                     63.0                                3.2                                     59.2                          62.6
+              Rural population                            10.8                     69.0                                11.4              84.4           21.7                     56.4                               11.5                                     54.6                          56.8
+              No temperature term                          2.2                     66.3                                 8.9              84.2           29.1                     65.2                                2.4                                     61.6                          65.8
+              Heat weight T0=13 lam=0.1                    2.0                     63.7                                 9.9              83.6           30.4                     74.4                                2.1                                     70.2                          74.6
+              Heat weight T0=13 lam=0.05                   2.3                     64.5                                 9.8              83.5           29.6                     71.5                                2.5                                     67.7                          71.6
+              Heat weight T0=20 lam=0.2                    2.0                     63.7                                 9.6              83.4           28.6                     73.0                                2.1                                     68.3                          73.4
+              Agricultural share 2000-23                   3.1                     67.6                                 9.4              84.4           25.6                     62.0                                3.3                                     58.8                          61.9
+              Uniform across deciles                       3.0                     66.0                                 9.7              83.5           28.1                     66.3                                3.2                                     62.9                          66.0
+              Partial reach: internet use                  2.7                     40.0                                 4.3              48.4            7.1                     29.3                                2.9                                     27.8                          29.1
+              Partial reach: readiness                     1.6                     24.7                                 3.2              29.9            7.6                     20.8                                1.8                                     20.0                          20.7
+EMDE 86, k=25 Main                                        25.2                     76.5                                11.1              83.2           19.8                     23.5                               22.5                                     21.1                          24.2
+              Agricultural workers                        27.4                     77.9                                 9.8              84.6           18.4                     22.2                               25.5                                     19.8                          23.4
+              Rural population                            25.1                     79.1                                11.2              85.0           15.3                     18.5                               22.8                                     16.6                          18.4
+              No temperature term                         26.2                     77.7                                10.4              83.8           20.0                     23.2                               23.3                                     21.0                          25.4
+              Heat weight T0=13 lam=0.1                   18.4                     76.1                                11.6              83.3           21.4                     25.5                               15.8                                     22.9                          27.2
+              Heat weight T0=13 lam=0.05                  20.8                     76.3                                11.4              83.2           20.8                     24.8                               18.2                                     22.3                          26.2
+              Heat weight T0=20 lam=0.2                   19.4                     76.5                                11.4              83.2           20.7                     24.7                               17.4                                     22.3                          27.3
+              Agricultural share 2000-23                  28.6                     78.5                                10.6              84.2           17.9                     21.3                               26.1                                     19.1                          22.3
+              Uniform across deciles                      25.2                     76.5                                11.1              83.2           19.8                     23.5                               22.5                                     21.1                          24.2
+              Partial reach: internet use                 16.4                     46.1                                 4.4              47.2            4.3                      5.9                               17.3                                      4.9                           6.0
+              Partial reach: readiness                     9.9                     27.7                                 3.4              29.2            5.3                      6.2                                9.4                                      5.6                           6.3
+eps1
+rule                                       Research per person  Total climate-AI output  Income-adjusted research intensity  Population-first  Poorest-first  Most-agricultural-first  Research per person, 2000-23 mean  Poorest by GDP per capita, 2000-23 mean  Poorest by household welfare
+sample        exposure                                                                                                                                                                                                                                                                         
+All 126, k=37 Main                                         1.1                     51.4                                11.7              75.5           48.7                     80.2                                1.5                                     75.0                          80.6
+              Agricultural workers                         1.0                     52.8                                10.9              76.6           45.6                     78.5                                1.3                                     72.5                          78.8
+              Rural population                             2.7                     55.3                                12.5              78.1           42.6                     75.1                                4.0                                     71.2                          76.1
+              No temperature term                          0.9                     50.4                                11.1              76.0           49.5                     79.0                                1.2                                     73.5                          80.3
+              Heat weight T0=13 lam=0.1                    0.8                     50.0                                11.7              75.4           49.8                     84.7                                1.0                                     78.2                          85.3
+              Heat weight T0=13 lam=0.05                   0.9                     50.5                                11.7              75.4           49.4                     83.2                                1.2                                     77.2                          83.7
+              Heat weight T0=20 lam=0.2                    0.7                     50.2                                11.7              75.5           47.7                     84.0                                0.9                                     76.5                          84.9
+              Agricultural share 2000-23                   1.2                     53.2                                11.6              76.4           46.3                     78.0                                1.5                                     72.8                          78.5
+              Uniform across deciles                       0.7                     50.6                                11.5              74.8           51.7                     85.1                                0.9                                     80.3                          85.2
+              Partial reach: internet use                  1.0                     27.8                                 4.5              36.2           11.6                     29.1                                1.2                                     27.1                          29.5
+              Partial reach: readiness                     0.5                     17.8                                 3.5              24.2           12.8                     23.3                                0.7                                     22.1                          23.5
+EMDE 86, k=25 Main                                        19.3                     61.8                                14.5              75.1           37.5                     41.8                               14.2                                     38.7                          46.0
+              Agricultural workers                        20.3                     63.3                                13.3              76.3           35.9                     40.3                               15.5                                     37.2                          45.2
+              Rural population                            20.2                     66.4                                14.9              77.8           31.9                     35.7                               15.5                                     33.1                          39.1
+              No temperature term                         19.2                     62.1                                13.6              75.6           37.6                     41.1                               14.8                                     38.5                          47.2
+              Heat weight T0=13 lam=0.1                   15.6                     61.2                                14.6              75.1           38.5                     43.2                               10.5                                     39.8                          48.6
+              Heat weight T0=13 lam=0.05                  16.8                     61.4                                14.6              75.1           38.1                     42.7                               11.7                                     39.4                          47.7
+              Heat weight T0=20 lam=0.2                   16.2                     62.1                                14.6              75.3           37.4                     41.9                               11.5                                     38.7                          48.8
+              Agricultural share 2000-23                  20.7                     63.8                                14.2              76.0           35.4                     39.5                               15.7                                     36.6                          43.9
+              Uniform across deciles                      17.1                     59.8                                14.6              74.5           40.9                     45.4                               11.1                                     42.3                          48.8
+              Partial reach: internet use                 10.6                     33.6                                 5.2              35.6            7.8                      9.4                               10.1                                      8.3                          11.2
+              Partial reach: readiness                     6.9                     21.1                                 4.3              23.9            9.6                     10.6                                5.6                                      9.9                          11.7
+                    sample   k      D0      D1  crossings  eps_star
+9                  All 126  10  38.924  10.495          1     1.280
+19                 All 126  20  32.744  -2.722          1     0.936
+25                 All 126  26  37.173   2.062          1     1.047
+26                 All 126  27  36.639   1.091          1     1.025
+36                 All 126  37  37.860   2.729          1     1.063
+45                 All 126  46   6.323 -23.696          1     0.231
+46                 All 126  47   5.520 -24.057          1     0.206
+52                 All 126  53   7.015 -21.898          1     0.267
+134                EMDE 86  10  52.465  24.492          1     1.591
+139                EMDE 86  15  53.202  22.576          1     1.536
+144                EMDE 86  20  55.937  23.040          1     1.489
+149                EMDE 86  25  56.783  24.267          1     1.515
+154                EMDE 86  30  55.538  22.121          1     1.470
+161                EMDE 86  37  54.855  21.016          1     1.452
+169                EMDE 86  45  15.577  -9.402          1     0.664
+219  Excl. China and India  10 -12.279 -28.087          0       NaN
+229  Excl. China and India  20 -23.204 -46.836          0       NaN
+235  Excl. China and India  26 -15.746 -40.204          0       NaN
+236  Excl. China and India  27 -16.550 -41.543          0       NaN
+246  Excl. China and India  37  -8.763 -37.384          0       NaN
+255  Excl. China and India  46 -14.030 -42.629          0       NaN
+256  Excl. China and India  47 -13.352 -41.923          0       NaN
+262  Excl. China and India  53 -13.582 -41.255          0       NaN
+max crossings {'All 126': 1, 'EMDE 86': 1, 'Excl. China and India': 1}
+All 126 eps0 total>poor at k: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 121, 122] 
+   eps1: [2, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 26, 27, 28, 37, 38]
+EMDE 86 eps0 total>poor at k: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85] 
+   eps1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]
+Excl. China and India eps0 total>poor at k: [119, 120] 
+   eps1: []
+POVDEF
+    sample                   definition   k    eps0    eps1  crossings  eps_star  india_selected  india_rank  people_eps0  people_eps1
+0  All 126          GDP per capita 2022  37  28.091  48.706          1     1.063           False          42       49.051       68.288
+1  All 126  GDP per capita 2000-23 mean  37  62.927  75.037          1     0.128            True          35       51.135       66.305
+2  All 126            Household welfare  37  65.965  80.586          0       NaN            True          35       49.357       68.070
+3  EMDE 86          GDP per capita 2022  25  19.759  37.488          1     1.515           False          42       41.584       62.362
+4  EMDE 86  GDP per capita 2000-23 mean  25  21.085  38.684          1     1.496           False          35       43.737       60.362
+5  EMDE 86            Household welfare  25  24.241  45.988          1     1.322           False          35       41.901       62.142
+                  name  exposure  research_pp  total  poorest  agri  emde  share0_emde
+iso3                                                                                  
+VNM           Viet Nam        15           74     38       54    40     1     1.253487
+THA           Thailand         8           69     39       73    43     1     2.000341
+IDN          Indonesia        10           72     19       56    49     1     1.743964
+PHL        Philippines        18           94     52       44    57     1     0.967639
+NGA            Nigeria         5           93     37       39    35     1     3.483708
+ETH           Ethiopia         3           65     26       11    12     1     4.651661
+KEN              Kenya        14           58     41       30    19     1     1.283429
+TZA           Tanzania        12           91     61       18     7     1     1.535970
+EGY   Egypt, Arab Rep.        16           84     43       65    60     1     1.190008
+GHA              Ghana        40           55     48       37    36     1     0.387413
+CMR           Cameroon        33           90     75       26    25     1     0.507237
+CHN+IND share eps0, eps1 45.762284275477505 30.154403879162732
+sample                                 All 126                   EMDE 86                   EMDE excl. China and India                  
+pop_share                                  0.1   0.2   0.3   0.5     0.1   0.2   0.3   0.5                        0.1   0.2   0.3   0.5
+rule                                                                                                                                   
+Research per person                        0.2   3.5   7.7  21.8     4.9   7.8  11.6  24.8                        3.9   9.4  20.3  26.0
+Total climate-AI output                    2.0   5.5  10.5  30.9     2.9   5.8  14.3  31.4                        1.9   4.5  16.9  31.7
+Income-adjusted research intensity        11.5  22.7  29.8  54.6    14.5  17.7  20.6  42.5                        6.6  21.4  25.4  50.3
+Total AI output                            3.5   6.6  15.1  31.4     2.9   5.8  14.3  31.8                        2.4   4.5  12.1  21.0
+Total scientific output                    2.0   5.5  11.6  31.9     2.9   5.8  14.3  31.8                        2.2   4.6   7.3  24.6
+Narrow climate-AI output (agriculture)     6.9  19.4  26.0  31.6    10.4  20.7  25.9  34.4                        7.5   9.4  12.1  30.0
+Population-first                          12.4  24.0  27.5  37.9    10.4  20.7  25.9  31.8                        3.6  14.3  19.3  42.6
+Total GDP-first                            3.5   6.6  15.1  31.3     2.9   5.8  14.3  31.4                        1.8   4.3  13.2  27.6
+Agricultural-workers-first                12.4  24.0  27.5  48.3    10.4  20.7  25.9  31.8                        4.1  14.6  28.8  64.4
+Poorest-first                             38.7  55.7  68.3  86.3    36.1  50.0  62.4  82.7                       32.6  53.2  65.3  84.8
+Most-agricultural-first                   40.1  53.1  65.5  86.3    37.1  49.2  59.6  82.0                       28.0  55.6  65.5  83.8
+Exposure per person (eps=0)               37.4  49.8  63.7  87.1    31.2  45.9  56.2  81.7                       31.9  50.9  64.1  83.5
+Exposure per person (eps=1)               40.5  56.4  68.8  88.2    37.3  52.1  62.9  83.2                       37.9  55.9  68.4  85.6
+sample                                  All 126  EMDE 86  EMDE excl. China and India
+rule                                                                                
+Research per person                        13.3     18.9                        26.4
+Total climate-AI output                    19.5     24.7                        21.4
+Income-adjusted research intensity         24.9     23.8                        27.8
+Total AI output                            25.5     24.7                        17.7
+Total scientific output                    20.9     24.7                        13.2
+Narrow climate-AI output (agriculture)     37.3     37.7                        16.5
+Population-first                           40.2     37.7                        20.6
+Total GDP-first                            25.5     24.7                        16.2
+Agricultural-workers-first                 40.2     37.7                        30.6
+Poorest-first                              49.1     41.6                        49.8
+Most-agricultural-first                    54.4     47.1                        51.4
+Exposure per person (eps=0)                56.7     49.5                        54.3
+Exposure per person (eps=1)                50.4     43.0                        50.6
+ALLK All 126 0 research>best simple at k [] | >workers [] | climate-AI output>population at k []
+   people budget research>simple at []
+ALLK All 126 1 research>best simple at k [] | >workers [] | climate-AI output>population at k []
+   people budget research>simple at []
+ALLK EMDE 86 0 research>best simple at k [] | >workers [] | climate-AI output>population at k []
+   people budget research>simple at []
+ALLK EMDE 86 1 research>best simple at k [] | >workers [] | climate-AI output>population at k []
+   people budget research>simple at []
+ALLK EMDE excl. China and India 0 research>best simple at k [] | >workers [] | climate-AI output>population at k []
+   people budget research>simple at []
+ALLK EMDE excl. China and India 1 research>best simple at k [] | >workers [] | climate-AI output>population at k []
+   people budget research>simple at []
+PEOPLE All 126 0 climate-AI output > poorest at shares []
+PEOPLE All 126 1 climate-AI output > poorest at shares []
+PEOPLE EMDE 86 0 climate-AI output > poorest at shares []
+PEOPLE EMDE 86 1 climate-AI output > poorest at shares []
+PEOPLE EMDE excl. China and India 0 climate-AI output > poorest at shares []
+PEOPLE EMDE excl. China and India 1 climate-AI output > poorest at shares []
+PEOPLE Excl. China and India 0 climate-AI output > poorest at shares []
+PEOPLE Excl. China and India 1 climate-AI output > poorest at shares []
+AVERAGES
+All 126 0 research>simple k: [] people: [] output>population: [] {'Research per perso': 3.3, 'Income-adjusted re': 26.6, 'Total climate-AI o': 67.6, 'Population-first': 84.4, 'Agricultural-worke': 89.2}
+All 126 1 research>simple k: [] people: [] output>population: [] {'Research per perso': 1.5, 'Income-adjusted re': 20.5, 'Total climate-AI o': 53.2, 'Population-first': 76.4, 'Agricultural-worke': 91.3}
+EMDE 86 0 research>simple k: [] people: [] output>population: [] {'Research per perso': 26.1, 'Income-adjusted re': 27.3, 'Total climate-AI o': 78.5, 'Population-first': 84.2, 'Agricultural-worke': 85.2}
+EMDE 86 1 research>simple k: [] people: [] output>population: [] {'Research per perso': 15.7, 'Income-adjusted re': 20.7, 'Total climate-AI o': 63.8, 'Population-first': 76.0, 'Agricultural-worke': 83.8}
+EMDE excl. China and India 0 research>simple k: [] people: [] output>population: [] {'Research per perso': 25.9, 'Income-adjusted re': 22.2, 'Total climate-AI o': 58.6, 'Population-first': 71.8, 'Agricultural-worke': 74.3}
+EMDE excl. China and India 1 research>simple k: [] people: [] output>population: [] {'Research per perso': 19.8, 'Income-adjusted re': 21.9, 'Total climate-AI o': 47.2, 'Population-first': 66.0, 'Agricultural-worke': 78.3}
+INDIA All 126 [np.float64(32.3), np.float64(23.6)]
+INDIA EMDE 86 [np.float64(33.3), np.float64(23.8)]

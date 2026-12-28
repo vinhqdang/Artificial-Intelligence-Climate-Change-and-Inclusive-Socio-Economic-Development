@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=1.7cm,vmargin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplementary material: Whose climate exposure would AI adaptation funding reach? Research capacity, income and inclusive allocation in agriculture}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{S1. Publication counts}
+
+Counts come from the OpenAlex works endpoint, grouped by country of author affiliation, for each year
+from 1998. All document types are included. A work with authors in several countries counts once for
+each country, and a year without works counts as zero. The filters are as follows.
+\begin{itemize}
+\item AI works: concept C154945302 (artificial intelligence) or C119857082 (machine learning).
+\item Climate-AI works: the AI filter and concept C132651083 (climate change).
+\item All scientific works: no concept filter.
+\item Agricultural climate-AI works: a search of titles and abstracts for (``machine learning'' OR
+``deep learning'' OR ``artificial intelligence'' OR ``neural network'') AND (agriculture OR crop OR
+drought OR irrigation OR farmer OR ``early warning'') AND climate. This search does not use concept tags.
+\end{itemize}
+We apply no relevance threshold beyond OpenAlex's own assignment of concepts. Stocks use a
+depreciation rate of 0.15 and end in 2022. Queries were run on 27 November 2026 and, for the
+agricultural search, 28 December 2026.
+
+\section*{S2. Other data choices}
+
+The agricultural share of employment is World Bank series SL.AGR.EMPL.ZS, whose denominator is total
+employment. Other series are
+SP.POP.TOTL, NY.GDP.PCAP.PP.KD, IT.NET.USER.ZS, SP.URB.TOTL.IN.ZS,
+NV.AGR.TOTL.ZS, NV.AGR.TOTL.KD.ZG, AG.YLD.CREL.KG and AG.CON.FERT.ZS. Internet use in the
+partial-reach test is the latest value for 2022 or 2023; for Myanmar and Pakistan it is from 2020, for
+the Syrian Arab Republic from 2018, and for Timor-Leste and Tunisia from 2021. The latest household
+survey is from before 2015 in 14 of the 126 countries. GDP per capita is from 2022 for every country.
+
+\section*{S3. Doubly robust estimator}
+
+Let $Y$ be growth, $S$ the heat anomaly, $T\in\{0,1\}$ above-predicted research capacity and $X$ the
+covariates. The model is
+\[
+Y=\beta(X,T)\,S+g(X,T)+u,\qquad \rho=E[\beta(X,1)-\beta(X,0)].
+\]
+The nuisance functions are $s(X,T)=E[S\mid X,T]$, $v(X,T)=E[(S-s)^2\mid X,T]$, $\ell(X,T)=E[Y\mid X,T]$
+and $e(X)=P(T=1\mid X)$. Countries are divided into five folds and each function is predicted for a
+fold from a model fitted on the others. A preliminary slope signal is
+$\psi=(Y-\hat\ell)(S-\hat s)/\hat v$. Regressing $\psi$ on $X$ separately for $T=1$ and $T=0$ gives
+$\hat m_1(X)$ and $\hat m_0(X)$. The slope score is
+\[
+\psi^{*}=\hat m_T(X)+\frac{(Y-\hat\ell)(S-\hat s)-\hat m_T(X)(S-\hat s)^2}{\hat v},
+\]
+and the final score is
+\[
+\Gamma=\hat m_1-\hat m_0+\frac{T(\psi^{*}-\hat m_1)}{\hat e}-\frac{(1-T)(\psi^{*}-\hat m_0)}{1-\hat e}.
+\]
+The numerator of $\psi^{*}$ is a product of residuals, so an anomaly close to its prediction gives a
+finite score. The denominator is the conditional variance, which is floored at 5 per cent of the
+variance of $S$.
+
+The mean of $\Gamma$ estimates $\rho$ if (i) $S$ is independent of unobserved determinants of growth and
+of heat sensitivity given $(X,T)$; (ii) $T$ is independent of potential heat sensitivities given $X$;
+(iii) $0<e(X)<1$; and (iv) one country's research capacity does not affect another's heat sensitivity.
+These conditions are strong, and we interpret the estimates as conditional associations.
+
+All nuisance functions use histogram gradient boosting with 200 iterations, maximum depth 3,
+learning rate 0.05 and at least 20 observations per leaf. Splits use random seeds 42 to 61. For split
+$r$, $\hat\rho_r$ is the mean of $\Gamma$ and $\hat\sigma_r$ its standard error clustered by country. We
+report $\tilde\rho=\mathrm{median}_r\,\hat\rho_r$ with standard error
+$[\mathrm{median}_r\{\hat\sigma_r^2+(\hat\rho_r-\tilde\rho)^2\}]^{1/2}$.
+
+\section*{S4. Overlap}
+
+In the yield sample, 15, 36 and 49 per cent of observations have a propensity outside $[0.01,0.99]$,
+$[0.05,0.95]$ and $[0.10,0.90]$ (medians over splits). With clipping at 0.10 this affects 138 of 145
+countries, and the effective sample sizes of the inverse-propensity weights are 881 of 1,734
+observations with $T=1$ and 991 of 1,602 with $T=0$. Trimming discards observations outside
+$[0.10,0.90]$ and leaves a median of about 1,693 observations. Table~\ref{tab:sclip} shows the
+estimates. The last row for each outcome instead averages, over observations, the median score across
+splits, with standard errors clustered by country only. Those standard errors ignore variation across
+splits. On that basis alone the annual-mean interval excludes zero; once variation across splits is
+included it does not.
+
+\input{tables/s_clipping}
+
+\section*{S5. Additional allocation results}
+
+The main analysis uses the most recent data. If research per person, GDP per capita and the
+agricultural share are instead averaged over 2000--2023, research per person covers 26.1 per cent of
+exposure among 25 of 86 EMDEs at $\epsilon=0$ and 15.7 per cent at $\epsilon=1$ (25.2 and 19.3 per cent
+in the main analysis), and income-adjusted research intensity covers 27.3 and 20.7 per cent (11.1 and
+14.5). The comparison of all research measures with the best of the four simple rules is unchanged: no
+research measure covers more at any number of countries, or at any population share from 5 to 95 per
+cent, at $\epsilon=0$ or $\epsilon=1$, in the full sample, among EMDEs, or among EMDEs without China and
+India.
+
+\input{tables/s_poverty}
+\input{tables/s_permutation}
+\input{tables/s_people}
+\input{tables/s_countries}
+
+\end{document}
