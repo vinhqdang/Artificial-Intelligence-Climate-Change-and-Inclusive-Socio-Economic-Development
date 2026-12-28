@@ -1,4 +1,4 @@
-"""Build the Emerald (IJSE) submission files from main.tex.
+"""Build the Emerald (JEAS) submission files from main.tex.
 
 Outputs in submission/:
   manuscript_anonymous.docx  anonymised manuscript; tables and figures replaced by
@@ -7,7 +7,7 @@ Outputs in submission/:
   tables.docx                all tables, numbered in Roman numerals, one per page
   figure1.tif, figure2.tif   figures at 300 dpi (plus the original PDFs)
   title_page.docx            title, author details and declarations (not anonymised)
-Run from paper_ijse/: python make_submission.py   (needs pandoc and pdftoppm)
+Run from paper_jeas/: python make_submission.py   (needs pandoc and pdftoppm)
 """
 from __future__ import annotations
 
@@ -32,6 +32,20 @@ end = preamble.index(r"\date{}")
 clean_preamble = preamble[:start] + "\\title{" + title + "}\n\\author{}\n" + preamble[end:]
 
 
+def strip_custom_properties(docx: Path) -> None:
+    """Remove docProps/custom.xml entries (pandoc stores metadata such as the local
+    bibliography path there, which can identify the author)."""
+    import zipfile
+    tmp = docx.with_suffix(".tmp.docx")
+    with zipfile.ZipFile(docx) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "docProps/custom.xml":
+                data = re.sub(rb"<property .*?</property>", b"", data, flags=re.S)
+            zout.writestr(item, data)
+    tmp.replace(docx)
+
+
 def pandoc(tex: str, out: Path, citeproc: bool = True) -> None:
     tmp = OUT / f"_{out.stem}.tex"
     tmp.write_text(tex, encoding="utf-8")
@@ -44,6 +58,7 @@ def pandoc(tex: str, out: Path, citeproc: bool = True) -> None:
     if r.stderr.strip():
         print(f"pandoc messages for {out.name}:\n{r.stderr}")
     tmp.unlink()
+    strip_custom_properties(out)
 
 
 def refs_to_text(tex: str, labels: list[str], figs: list[str]) -> str:

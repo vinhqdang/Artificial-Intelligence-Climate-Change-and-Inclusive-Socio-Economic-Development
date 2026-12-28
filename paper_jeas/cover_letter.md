@@ -7,13 +7,13 @@ The paper asks how development funders should decide where to build capacity in 
 The main findings are:
 
 - Whom capability-based allocation reaches depends on how capability is measured: research per person covers 3.3 per cent of exposure at a 37-country budget, total research output 67.6 per cent, and poorest-first 58.8 per cent.
-- With greater weight on poorer households, need-based rules lead at every budget above 26 countries and under alternative exposure measures.
+- With greater weight on poorer households, need-based rules lead at every budget above 26 countries and, at a 37-country budget, under alternative exposure measures.
 - Research capacity beyond what income predicts is unrelated to exposure.
 - Cross-country evidence that research capacity reduces heat damage to cereal yields is inconclusive.
 
 For this submission we have revised the manuscript to add an analysis across all budget sizes, robustness to alternative definitions of exposure and of the research stock, and a discussion of implications for funders' allocation practice. We believe the paper fits the journal's interest in economic and administrative questions, as it concerns the design and accountability of allocation decisions in development organisations.
 
-The manuscript is about 7,200 words including tables and figures, follows the author guidelines, and is not under consideration elsewhere.
+The manuscript is about 7,300 words including tables and figures (counting 280 words per table or figure), follows the author guidelines, and is not under consideration elsewhere.
 
 Sincerely,
 
