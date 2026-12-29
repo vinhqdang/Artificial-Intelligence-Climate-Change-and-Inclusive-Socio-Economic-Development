@@ -6,8 +6,11 @@ trusting them. The DML check (test_dml_splits) refits a split and is marked slow
 """
 
 import importlib.util
+import os
 import re
 from pathlib import Path
+
+os.environ["OMP_NUM_THREADS"] = "1"  # set before scikit-learn is imported
 
 import numpy as np
 import pandas as pd

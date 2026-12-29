@@ -98,18 +98,25 @@ of heat sensitivity given $(X,T)$; (ii) $T$ is independent of potential heat sen
 These conditions are strong, and we interpret the estimates as conditional associations.
 
 All nuisance functions use histogram gradient boosting with 200 iterations, maximum depth 3,
-learning rate 0.05 and at least 20 observations per leaf. Splits use random seeds 42 to 61. For split
+learning rate 0.05 and at least 20 observations per leaf. Splits use random seeds 42 to 241. For split
 $r$, $\hat\rho_r$ is the mean of $\Gamma$ and $\hat\sigma_r$ its standard error clustered by country. We
 report $\tilde\rho=\mathrm{median}_r\,\hat\rho_r$ with standard error
 $[\mathrm{median}_r\{\hat\sigma_r^2+(\hat\rho_r-\tilde\rho)^2\}]^{1/2}$.
+
+\paragraph{Sample splits and software.} Estimates from single splits vary widely, with standard deviations of 2.3, 2.9 and
+0.9 points in the three analyses of the main table, so we use 200 splits. The bootstrap standard error of the median over
+splits is then 0.10, 0.25 and 0.09. Gradient boosting also grows different trees in different software
+releases. The reported estimates use scikit-learn 1.10.0. Version 1.8.0 gives 0.42 (standard error 1.90), $-5.79$ (3.41) and
+$-0.08$ (1.16), against 0.51 (1.92), $-5.72$ (3.35) and 0.01 (1.09) in the main table. With only the first 20 splits the
+two releases differ more, for example 1.02 and 0.17 in the first analysis. Every interval includes zero.
 
 \section*{S4. Overlap}
 
 In the yield sample, 15, 36 and 49 per cent of observations have a propensity outside $[0.01,0.99]$,
 $[0.05,0.95]$ and $[0.10,0.90]$ (medians over splits). With clipping at 0.10 this affects 138 of 145
-countries, and the effective sample sizes of the inverse-propensity weights are 881 of 1,734
-observations with $T=1$ and 991 of 1,602 with $T=0$. Trimming discards observations outside
-$[0.10,0.90]$ and leaves a median of about 1,693 observations. Trimming changes
+countries, and the effective sample sizes of the inverse-propensity weights are 879 of 1,734
+observations with $T=1$ and 1,002 of 1,602 with $T=0$. Trimming discards observations outside
+$[0.10,0.90]$ and leaves a median of 1,695 observations. Trimming changes
 the target population to country-years with greater overlap, so its estimates describe a different population
 from the full-sample estimates. Table~\ref{tab:sclip} shows the
 estimates. The last row for each outcome instead averages, over observations, the median score across

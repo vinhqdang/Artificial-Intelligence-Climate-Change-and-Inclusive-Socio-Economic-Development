@@ -97,7 +97,7 @@ if d.exists():
 \bottomrule
 \end{tabular}
 \begin{minipage}{0.95\textwidth}\footnotesize\smallskip
-\emph{Notes:} Percentage points of annual growth per $^{\circ}$C, 2000--2023. FE: country and year fixed effects, standard errors clustered by country. The FE interaction adds the controls listed in Section~\ref{sec:yields}. Doubly robust: median of 20 sample splits with split-adjusted standard errors, propensities clipped to $[0.1,0.9]$. A positive difference means a smaller heat loss where research capacity is above the level predicted by income. All rows in a panel use the same observations.
+\emph{Notes:} Percentage points of annual growth per $^{\circ}$C, 2000--2023. FE: country and year fixed effects, standard errors clustered by country. The FE interaction adds the controls listed in Section~\ref{sec:yields}. Doubly robust: median of 200 sample splits with split-adjusted standard errors, propensities clipped to $[0.1,0.9]$. A positive difference means a smaller heat loss where research capacity is above the level predicted by income. All rows in a panel use the same observations.
 \emph{Source:} Author's own work.
 \end{minipage}
 \end{table}

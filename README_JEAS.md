@@ -63,7 +63,7 @@ The tests recompute Tables I and II, the dominance results, the switching values
 | Table S12 | 60 | `alloc_country_ranks.csv`, `alloc_rules.csv` |
 | Continuous budgets and extended sample (Section S5) | 65 | `budget_breakpoints.csv`, `sample_extended.csv` |
 
-`dml_splits.csv` holds the estimate and standard error of every sample split.
+`dml_splits.csv` holds the estimate and standard error of every sample split. `dml_splits_sklearn_1.8.0.csv` holds the same splits under scikit-learn 1.8.0, for comparison.
 
 ## 5. Reconstruction from raw data
 

@@ -277,7 +277,7 @@ that allows a flexible relationship with covariates
 internet use, agricultural share, urbanisation, population, fertiliser use, readiness and general AI
 output; the precipitation shock is contemporaneous, and the doubly robust model adds baseline
 temperature, year and region. Unlike the fixed-effects models, it does not include country effects, so
-the two sets of estimates condition on different information. We take the median over 20 random sample splits and adjust standard
+the two sets of estimates condition on different information. We take the median over 200 random sample splits and adjust standard
 errors for variation across them. Propensities are clipped to $[0.1,0.9]$, which affects 49 per cent
 of observations in the yield sample; \citet{crump2009} instead recommend discarding such
 observations, and we report that variant too. The estimates are associations conditional on
@@ -435,12 +435,12 @@ the two, so its precision should be read with that choice in mind.
 \input{tables/resilience}
 
 The difference by research capacity is inconclusive in every panel, and its sign depends on the heat
-measure. With the hottest-month anomaly, the doubly robust estimate is 1.02 percentage points per
-degree (standard error 2.12), which would mean smaller losses where research capacity is above
-prediction. With the annual-mean anomaly it is $-5.39$ (3.17), which would mean larger losses. Both
-intervals include zero. A design with a standard error of 2.12 could detect only effects larger than
-about 5.9 points, more than the average heat loss itself. For agricultural value added, the
-interaction model gives 0.82 ($p\approx0.07$) and the doubly robust estimate 0.07. Alternative treatments of limited overlap, a
+measure. With the hottest-month anomaly, the doubly robust estimate is 0.51 percentage points per
+degree (standard error 1.92), which would mean smaller losses where research capacity is above
+prediction. With the annual-mean anomaly it is $-5.72$ (3.35), which would mean larger losses. Both
+intervals include zero. A design with a standard error of 1.92 could detect only effects larger than
+about 5.4 points, more than the average heat loss itself. For agricultural value added, the
+interaction model gives 0.82 ($p\approx0.07$) and the doubly robust estimate 0.01. Alternative treatments of limited overlap, a
 fully nested sample split and other variance floors do not change these conclusions, although the standard
 error rises sharply with a lower floor (supplementary material). The data
 therefore neither support nor rule out an efficiency argument for favouring research capacity.

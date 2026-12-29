@@ -1,31 +1,31 @@
-pair,estimator,rule,estimate,se,ci_low,ci_high,n_obs,n_countries,year_min,year_max
-A,EW-DRPL split-adjusted,clip lo=0.01,2.251391,2.497875,-2.644445,7.147226,3336.000000,145.000000,2000,2023
-A,EW-DRPL observation-level median (country-clustered SE),clip lo=0.01,1.656984,1.248656,-0.790382,4.104349,3336.000000,145.000000,2000,2023
-A,EW-DRPL split-adjusted,clip lo=0.05,1.355762,2.161231,-2.880251,5.591775,3336.000000,145.000000,2000,2023
-A,EW-DRPL observation-level median (country-clustered SE),clip lo=0.05,0.977693,1.070291,-1.120077,3.075462,3336.000000,145.000000,2000,2023
-A,EW-DRPL split-adjusted,clip lo=0.10,1.022115,2.117596,-3.128374,5.172603,3336.000000,145.000000,2000,2023
-A,EW-DRPL observation-level median (country-clustered SE),clip lo=0.10,0.842570,1.013689,-1.144261,2.829401,3336.000000,145.000000,2000,2023
-A,EW-DRPL trimmed split-adjusted,"trim e_hat outside [0.1, 0.9]",1.303764,2.967166,-4.511883,7.119410,1693.500000,143.000000,2000,2023
-A,TWFE shock alone (country + year FE),none (FE only),-3.578988,0.551558,-4.660043,-2.497934,3336.000000,145.000000,2000,2023
-A,"TWFE shock x T_res (country + year FE, baseline controls)",S_x_T,0.315341,0.969621,-1.585117,2.215798,3336.000000,145.000000,2000,2023
-A,TWFE shock main effect (same model as shock x T_res row),S_spell,-3.386293,0.820420,-4.994316,-1.778270,3336.000000,145.000000,2000,2023
-B,EW-DRPL split-adjusted,clip lo=0.01,-5.542940,4.026390,-13.434664,2.348783,3336.000000,145.000000,2000,2023
-B,EW-DRPL observation-level median (country-clustered SE),clip lo=0.01,-5.379287,2.218881,-9.728293,-1.030281,3336.000000,145.000000,2000,2023
-B,EW-DRPL split-adjusted,clip lo=0.05,-6.059176,3.636570,-13.186854,1.068502,3336.000000,145.000000,2000,2023
-B,EW-DRPL observation-level median (country-clustered SE),clip lo=0.05,-5.747120,2.098999,-9.861158,-1.633082,3336.000000,145.000000,2000,2023
-B,EW-DRPL split-adjusted,clip lo=0.10,-5.391623,3.172100,-11.608939,0.825693,3336.000000,145.000000,2000,2023
-B,EW-DRPL observation-level median (country-clustered SE),clip lo=0.10,-5.594348,1.916415,-9.350522,-1.838175,3336.000000,145.000000,2000,2023
-B,EW-DRPL trimmed split-adjusted,"trim e_hat outside [0.1, 0.9]",-7.332303,5.199968,-17.524240,2.859633,1693.500000,143.000000,2000,2023
-B,TWFE shock alone (country + year FE),none (FE only),-0.625292,1.042564,-2.668716,1.418133,3336.000000,145.000000,2000,2023
-B,"TWFE shock x T_res (country + year FE, baseline controls)",S_x_T,-1.642991,1.688819,-4.953077,1.667095,3336.000000,145.000000,2000,2023
-B,TWFE shock main effect (same model as shock x T_res row),S_spell,1.011719,1.409898,-1.751681,3.775120,3336.000000,145.000000,2000,2023
-C,EW-DRPL split-adjusted,clip lo=0.01,-0.095276,1.282181,-2.608352,2.417799,3305.000000,146.000000,2000,2023
-C,EW-DRPL observation-level median (country-clustered SE),clip lo=0.01,0.122483,0.736228,-1.320523,1.565489,3305.000000,146.000000,2000,2023
-C,EW-DRPL split-adjusted,clip lo=0.05,-0.113398,1.179876,-2.425956,2.199160,3305.000000,146.000000,2000,2023
-C,EW-DRPL observation-level median (country-clustered SE),clip lo=0.05,-0.006577,0.681855,-1.343012,1.329859,3305.000000,146.000000,2000,2023
-C,EW-DRPL split-adjusted,clip lo=0.10,0.065820,1.014452,-1.922507,2.054146,3305.000000,146.000000,2000,2023
-C,EW-DRPL observation-level median (country-clustered SE),clip lo=0.10,0.000551,0.610007,-1.195063,1.196166,3305.000000,146.000000,2000,2023
-C,EW-DRPL trimmed split-adjusted,"trim e_hat outside [0.1, 0.9]",0.364993,1.286017,-2.155601,2.885586,1680.000000,144.000000,2000,2023
-C,TWFE shock alone (country + year FE),none (FE only),-1.283868,0.277173,-1.827127,-0.740610,3305.000000,146.000000,2000,2023
-C,"TWFE shock x T_res (country + year FE, baseline controls)",S_x_T,0.817343,0.457207,-0.078783,1.713468,3305.000000,146.000000,2000,2023
-C,TWFE shock main effect (same model as shock x T_res row),S_spell,-1.766309,0.378700,-2.508562,-1.024056,3305.000000,146.000000,2000,2023
+pair,estimator,rule,estimate,se,ci_low,ci_high,n_obs,n_countries,year_min,year_max,mc_se
+A,EW-DRPL split-adjusted,clip lo=0.01,1.447864,2.637795,-3.722214,6.617941,3336.000000,145.000000,2000,2023,0.206263
+A,EW-DRPL observation-level median (country-clustered SE),clip lo=0.01,1.138480,1.198648,-1.210871,3.487830,3336.000000,145.000000,2000,2023,
+A,EW-DRPL split-adjusted,clip lo=0.05,0.665282,2.239593,-3.724321,5.054885,3336.000000,145.000000,2000,2023,0.095493
+A,EW-DRPL observation-level median (country-clustered SE),clip lo=0.05,0.454772,0.998190,-1.501680,2.411224,3336.000000,145.000000,2000,2023,
+A,EW-DRPL split-adjusted,clip lo=0.10,0.513728,1.918311,-3.246161,4.273618,3336.000000,145.000000,2000,2023,0.104447
+A,EW-DRPL observation-level median (country-clustered SE),clip lo=0.10,0.301893,0.952856,-1.565704,2.169491,3336.000000,145.000000,2000,2023,
+A,EW-DRPL trimmed split-adjusted,"trim e_hat outside [0.1, 0.9]",0.310394,2.653472,-4.890410,5.511198,1695.000000,143.500000,2000,2023,0.156202
+A,TWFE shock alone (country + year FE),none (FE only),-3.578988,0.551558,-4.660043,-2.497934,3336.000000,145.000000,2000,2023,
+A,"TWFE shock x T_res (country + year FE, baseline controls)",S_x_T,0.315341,0.969621,-1.585117,2.215798,3336.000000,145.000000,2000,2023,
+A,TWFE shock main effect (same model as shock x T_res row),S_spell,-3.386293,0.820420,-4.994316,-1.778270,3336.000000,145.000000,2000,2023,
+B,EW-DRPL split-adjusted,clip lo=0.01,-5.429138,4.209992,-13.680722,2.822446,3336.000000,145.000000,2000,2023,0.183095
+B,EW-DRPL observation-level median (country-clustered SE),clip lo=0.01,-5.171970,2.172552,-9.430172,-0.913768,3336.000000,145.000000,2000,2023,
+B,EW-DRPL split-adjusted,clip lo=0.05,-5.884892,3.795980,-13.325013,1.555229,3336.000000,145.000000,2000,2023,0.208542
+B,EW-DRPL observation-level median (country-clustered SE),clip lo=0.05,-5.572531,2.036223,-9.563528,-1.581533,3336.000000,145.000000,2000,2023,
+B,EW-DRPL split-adjusted,clip lo=0.10,-5.721451,3.349558,-12.286585,0.843683,3336.000000,145.000000,2000,2023,0.253335
+B,EW-DRPL observation-level median (country-clustered SE),clip lo=0.10,-5.496839,1.887155,-9.195662,-1.798015,3336.000000,145.000000,2000,2023,
+B,EW-DRPL trimmed split-adjusted,"trim e_hat outside [0.1, 0.9]",-8.419589,4.906484,-18.036298,1.197120,1695.000000,143.500000,2000,2023,0.264241
+B,TWFE shock alone (country + year FE),none (FE only),-0.625292,1.042564,-2.668716,1.418133,3336.000000,145.000000,2000,2023,
+B,"TWFE shock x T_res (country + year FE, baseline controls)",S_x_T,-1.642991,1.688819,-4.953077,1.667095,3336.000000,145.000000,2000,2023,
+B,TWFE shock main effect (same model as shock x T_res row),S_spell,1.011719,1.409898,-1.751681,3.775120,3336.000000,145.000000,2000,2023,
+C,EW-DRPL split-adjusted,clip lo=0.01,0.125378,1.420658,-2.659112,2.909868,3305.000000,146.000000,2000,2023,0.097032
+C,EW-DRPL observation-level median (country-clustered SE),clip lo=0.01,0.152266,0.694380,-1.208720,1.513251,3305.000000,146.000000,2000,2023,
+C,EW-DRPL split-adjusted,clip lo=0.05,-0.009592,1.240602,-2.441172,2.421988,3305.000000,146.000000,2000,2023,0.088165
+C,EW-DRPL observation-level median (country-clustered SE),clip lo=0.05,0.050599,0.646474,-1.216490,1.317688,3305.000000,146.000000,2000,2023,
+C,EW-DRPL split-adjusted,clip lo=0.10,0.010758,1.092079,-2.129717,2.151233,3305.000000,146.000000,2000,2023,0.089860
+C,EW-DRPL observation-level median (country-clustered SE),clip lo=0.10,0.054248,0.577086,-1.076841,1.185337,3305.000000,146.000000,2000,2023,
+C,EW-DRPL trimmed split-adjusted,"trim e_hat outside [0.1, 0.9]",0.362027,1.298744,-2.183511,2.907566,1679.500000,144.000000,2000,2023,0.078455
+C,TWFE shock alone (country + year FE),none (FE only),-1.283868,0.277173,-1.827127,-0.740610,3305.000000,146.000000,2000,2023,
+C,"TWFE shock x T_res (country + year FE, baseline controls)",S_x_T,0.817343,0.457207,-0.078783,1.713468,3305.000000,146.000000,2000,2023,
+C,TWFE shock main effect (same model as shock x T_res row),S_spell,-1.766309,0.378700,-2.508562,-1.024056,3305.000000,146.000000,2000,2023,
