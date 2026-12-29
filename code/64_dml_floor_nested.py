@@ -5,7 +5,7 @@ Outcome/shock pairs (always with treatment T_res, as in code 61):
   B  yields, annual:    outcome dly,            shock shock, sbar shock_sd_i
   C  agricultural VA:   outcome agri_growth_v,  shock hotm,  sbar hotm_sd_i
 
-Variants reported per pair (split-adjusted over 20 fold seeds, country-clustered SE per seed):
+Variants reported per pair (split-adjusted over 200 fold seeds, country-clustered SE per seed):
   floor=0.01, floor=0.05, floor=0.10
       v_hat is floored at max(1e-3, frac * Var_train(S)). s_hat, v_hat (unfloored), ell and e_hat
       do not depend on frac and are fitted once per seed; only the floor, psi_raw, m1, m0, psi_star
@@ -19,13 +19,13 @@ Variants reported per pair (split-adjusted over 20 fold seeds, country-clustered
       psi_star and gamma.
 
 The learners, folds, seeds and e_hat clipping are those of ewdrpl (default HistGradientBoosting
-learners, K = 5 outer country folds, FOLD_SEEDS 42..61, e_hat clipped to [0.1, 0.9]).
+learners, K = 5 outer country folds, seeds 42 to 241, e_hat clipped to [0.1, 0.9]).
 
 Outputs:
   results/jeas/dml_parts/floor_nested_{A,B,C}.csv   one part file per pair
   results/jeas/dml_floor_nested.csv                 merged table (--combine)
 
-Run (one pair per process, sequentially; each pair uses 3 joblib workers):
+Run (one pair per process, sequentially, after code 61; each pair uses 2 joblib workers):
   OMP_NUM_THREADS=1 python code/64_dml_floor_nested.py --pair A --time-one-seed
   OMP_NUM_THREADS=1 python code/64_dml_floor_nested.py --pair A
   OMP_NUM_THREADS=1 python code/64_dml_floor_nested.py --pair B
@@ -46,6 +46,7 @@ os.environ["OMP_NUM_THREADS"] = "1"
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+import sklearn  # noqa: E402
 from joblib import Parallel, delayed  # noqa: E402
 from sklearn.base import clone  # noqa: E402
 
@@ -68,10 +69,11 @@ from ewdrpl.scores import dr_score  # noqa: E402
 
 OUT = ROOT / "results" / "jeas"
 PARTS = OUT / "dml_parts"
-N_JOBS = 3
+N_JOBS = 2
+SKLEARN = "1.10.0"
 K_OUTER = agri.K_FOLDS        # 5 country folds
 K_INNER = 4                   # inner country folds in the nested variant
-SEEDS = list(agri.FOLD_SEEDS)  # 42..61
+SEEDS = list(range(42, 242))  # 200 sample splits, as in code 61
 E_CLIP = (0.1, 0.9)
 V_FLOOR = 1e-3
 MAIN_FRAC = 0.05
@@ -265,6 +267,8 @@ def run_pair(pair: str, time_one: bool = False) -> None:
             print(f"[{pair}] CHECK frac=0.05 vs dml_sensitivity.csv '{CHECK_ROW[0]}' '{CHECK_ROW[1]}': "
                   f"est {tm:.6f} (SE {sa:.6f}) vs {tgt.estimate:.6f} ({tgt.se:.6f}); "
                   f"max abs diff {diff:.2e}: {status}", flush=True)
+            if status != "MATCH":
+                raise SystemExit(1)
 
     tm, sa, lo, hi = summarise([r["gamma_nested"] for r in results], groups)
     rows.append(dict(pair=pair, variant="nested", estimate=tm, se=sa, ci_low=lo, ci_high=hi,
@@ -276,6 +280,10 @@ def run_pair(pair: str, time_one: bool = False) -> None:
               flush=True)
 
     PARTS.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([dict(pair=pair, variant=v, seed=s, estimate=q[0], se=q[1])
+                  for v, key in [(l, f"gamma_{f:.2f}") for l, f in VARIANTS] + [("nested", "gamma_nested")]
+                  for s, r in zip(SEEDS, results) for q in [cluster_mean_se(r[key], groups)]]
+                 ).to_csv(PARTS / f"floor_nested_splits_{pair}.csv", index=False, float_format="%.6f")
     pd.DataFrame(rows, columns=COLS).to_csv(PARTS / f"floor_nested_{pair}.csv", index=False, float_format="%.6f")
     print(f"[{pair}] wrote {PARTS / f'floor_nested_{pair}.csv'}", flush=True)
 
@@ -301,6 +309,8 @@ if __name__ == "__main__":
     parser.add_argument("--time-one-seed", action="store_true",
                         help="with --pair: time one fold seed (all variants) and exit without writing")
     args = parser.parse_args()
+    if sklearn.__version__ != SKLEARN and not args.combine:
+        raise SystemExit(f"scikit-learn {sklearn.__version__} found, {SKLEARN} required; see requirements-jeas.txt")
     if args.combine:
         combine()
     else:

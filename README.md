@@ -1,4 +1,13 @@
 # Artificial-Intelligence-Climate-Change-and-Inclusive-Socio-Economic-Development
+
+**Current manuscript (JEAS):** see [README_JEAS.md](README_JEAS.md) for the environment, the scripts, the automated checks and the source of each table and figure.
+
+---
+
+# Legacy analyses
+
+The instructions below belong to earlier versions of the project. They are not needed for the current manuscript.
+
 https://www.emerald.com/ijse/calls-for-submissions/2192/Artificial-Intelligence-Climate-Change-and
 
 ## Reproduce the agricultural exposure comparison

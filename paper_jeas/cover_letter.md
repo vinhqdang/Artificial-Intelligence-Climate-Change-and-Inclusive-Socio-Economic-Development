@@ -6,9 +6,9 @@ The manuscript examines a practical allocation problem facing organisations that
 
 The main findings are:
 
-- With equal costs per country, ranking by the number of agricultural workers matches or exceeds the coverage of every research-based rule at every budget examined, whether exposed people are weighted equally or inversely to household welfare, and reaches at least 94.6% of the maximum attainable coverage when 30 per cent of countries are funded.
-- With costs proportional to population, the agricultural share of employment does so, and poverty targeting reaches 99% of the maximum among emerging and developing economies when poorer households receive more weight. With equal costs per country, poverty targeting reaches only 43%.
-- The preferred criterion changes at a cost elasticity with respect to population of about one half when exposure is weighted inversely to household welfare.
+- Under equal country costs, selecting countries by their number of agricultural workers matches or exceeds the coverage of all six research-based rules at every budget, whether exposed people are weighted equally or inversely to household welfare. When 30 per cent of countries are funded, it achieves at least 94.6% of maximum attainable coverage.
+- Under population-proportional costs, the agricultural share of employment matches or exceeds all six research-based rules. Among emerging and developing economies, poverty targeting achieves 99% of maximum inequality-weighted coverage when 30 per cent of the population is funded, compared with 43% when 25 countries are funded at equal cost.
+- Between these cost structures, the preferred criterion changes at a cost elasticity with respect to population of about one half at the reference budget. The paper reports how this value varies with the budget and the eligible countries, and where a research-based rule leads.
 - Whether research output or poverty covers more depends on programme size, inequality aversion and whether large countries qualify as poor, and the paper identifies where the ranking switches.
 - Evidence that research capacity moderates heat losses in agriculture is inconclusive.
 

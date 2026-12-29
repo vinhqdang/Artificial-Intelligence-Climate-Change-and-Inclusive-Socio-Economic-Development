@@ -1,0 +1,65 @@
+sample,eps,simple,research,lo,hi,n_breakpoints,max_difference
+All 126,0,Most-agricultural-first,Research per person,0.01000,0.99000,1123,-1.61656
+All 126,0,Most-agricultural-first,Income-adjusted research intensity,0.01000,0.99000,1123,-0.68544
+All 126,0,Most-agricultural-first,Total climate-AI output,0.01000,0.99000,1123,-1.63748
+All 126,0,Most-agricultural-first,Narrow climate-AI output (agriculture),0.01000,0.99000,1123,-1.65387
+All 126,0,Most-agricultural-first,Total AI output,0.01000,0.99000,1123,-1.84238
+All 126,0,Most-agricultural-first,Total scientific output,0.01000,0.99000,1123,-1.90296
+All 126,0,Poorest-first,Total climate-AI output,0.05000,0.95000,203,-8.86250
+All 126,0,Poorest-first,Total climate-AI output,0.01000,0.99000,237,-1.58684
+All 126,1,Most-agricultural-first,Research per person,0.01000,0.99000,1123,-2.35616
+All 126,1,Most-agricultural-first,Income-adjusted research intensity,0.01000,0.99000,1123,-0.30739
+All 126,1,Most-agricultural-first,Total climate-AI output,0.01000,0.99000,1123,-1.60475
+All 126,1,Most-agricultural-first,Narrow climate-AI output (agriculture),0.01000,0.99000,1123,-1.70321
+All 126,1,Most-agricultural-first,Total AI output,0.01000,0.99000,1123,-2.53166
+All 126,1,Most-agricultural-first,Total scientific output,0.01000,0.99000,1123,-3.00151
+All 126,1,Poorest-first,Total climate-AI output,0.05000,0.95000,203,-15.70838
+All 126,1,Poorest-first,Total climate-AI output,0.01000,0.99000,237,-1.59892
+EMDE 86,0,Most-agricultural-first,Research per person,0.01000,0.99000,738,-1.19033
+EMDE 86,0,Most-agricultural-first,Income-adjusted research intensity,0.01000,0.99000,738,-0.81417
+EMDE 86,0,Most-agricultural-first,Total climate-AI output,0.01000,0.99000,738,-1.12894
+EMDE 86,0,Most-agricultural-first,Narrow climate-AI output (agriculture),0.01000,0.99000,738,-0.96738
+EMDE 86,0,Most-agricultural-first,Total AI output,0.01000,0.99000,738,-1.32370
+EMDE 86,0,Most-agricultural-first,Total scientific output,0.01000,0.99000,738,-1.53807
+EMDE 86,0,Poorest-first,Total climate-AI output,0.05000,0.95000,122,-4.58487
+EMDE 86,0,Poorest-first,Total climate-AI output,0.01000,0.99000,160,-0.49252
+EMDE 86,1,Most-agricultural-first,Research per person,0.01000,0.99000,738,-1.11564
+EMDE 86,1,Most-agricultural-first,Income-adjusted research intensity,0.01000,0.99000,738,-0.14796
+EMDE 86,1,Most-agricultural-first,Total climate-AI output,0.01000,0.99000,738,-0.79625
+EMDE 86,1,Most-agricultural-first,Narrow climate-AI output (agriculture),0.01000,0.99000,738,-1.14930
+EMDE 86,1,Most-agricultural-first,Total AI output,0.01000,0.99000,738,-1.62286
+EMDE 86,1,Most-agricultural-first,Total scientific output,0.01000,0.99000,738,-2.32683
+EMDE 86,1,Poorest-first,Total climate-AI output,0.05000,0.95000,122,-11.79251
+EMDE 86,1,Poorest-first,Total climate-AI output,0.01000,0.99000,160,-0.63293
+EMDE excl. China and India,0,Most-agricultural-first,Research per person,0.01000,0.99000,761,-1.03269
+EMDE excl. China and India,0,Most-agricultural-first,Income-adjusted research intensity,0.01000,0.99000,761,-0.74613
+EMDE excl. China and India,0,Most-agricultural-first,Total climate-AI output,0.01000,0.99000,761,-1.03269
+EMDE excl. China and India,0,Most-agricultural-first,Narrow climate-AI output (agriculture),0.01000,0.99000,761,-1.79446
+EMDE excl. China and India,0,Most-agricultural-first,Total AI output,0.01000,0.99000,761,-1.27242
+EMDE excl. China and India,0,Most-agricultural-first,Total scientific output,0.01000,0.99000,761,-1.44989
+EMDE excl. China and India,0,Poorest-first,Total climate-AI output,0.05000,0.95000,139,-5.19546
+EMDE excl. China and India,0,Poorest-first,Total climate-AI output,0.01000,0.99000,161,-0.37225
+EMDE excl. China and India,1,Most-agricultural-first,Research per person,0.01000,0.99000,761,-0.57212
+EMDE excl. China and India,1,Most-agricultural-first,Income-adjusted research intensity,0.01000,0.99000,761,-0.14502
+EMDE excl. China and India,1,Most-agricultural-first,Total climate-AI output,0.01000,0.99000,761,-0.57212
+EMDE excl. China and India,1,Most-agricultural-first,Narrow climate-AI output (agriculture),0.01000,0.99000,761,-1.37833
+EMDE excl. China and India,1,Most-agricultural-first,Total AI output,0.01000,0.99000,761,-1.14600
+EMDE excl. China and India,1,Most-agricultural-first,Total scientific output,0.01000,0.99000,761,-1.38606
+EMDE excl. China and India,1,Poorest-first,Total climate-AI output,0.05000,0.95000,139,-8.26191
+EMDE excl. China and India,1,Poorest-first,Total climate-AI output,0.01000,0.99000,161,-0.40697
+Excl. China and India,0,Most-agricultural-first,Research per person,0.01000,0.99000,1137,-1.58267
+Excl. China and India,0,Most-agricultural-first,Income-adjusted research intensity,0.01000,0.99000,1137,-0.98952
+Excl. China and India,0,Most-agricultural-first,Total climate-AI output,0.01000,0.99000,1137,-1.56706
+Excl. China and India,0,Most-agricultural-first,Narrow climate-AI output (agriculture),0.01000,0.99000,1137,-2.05711
+Excl. China and India,0,Most-agricultural-first,Total AI output,0.01000,0.99000,1137,-1.89253
+Excl. China and India,0,Most-agricultural-first,Total scientific output,0.01000,0.99000,1137,-2.59076
+Excl. China and India,0,Poorest-first,Total climate-AI output,0.05000,0.95000,213,-9.19671
+Excl. China and India,0,Poorest-first,Total climate-AI output,0.01000,0.99000,237,-1.47653
+Excl. China and India,1,Most-agricultural-first,Research per person,0.01000,0.99000,1137,-1.19030
+Excl. China and India,1,Most-agricultural-first,Income-adjusted research intensity,0.01000,0.99000,1137,-0.35258
+Excl. China and India,1,Most-agricultural-first,Total climate-AI output,0.01000,0.99000,1137,-1.10552
+Excl. China and India,1,Most-agricultural-first,Narrow climate-AI output (agriculture),0.01000,0.99000,1137,-1.68989
+Excl. China and India,1,Most-agricultural-first,Total AI output,0.01000,0.99000,1137,-1.86636
+Excl. China and India,1,Most-agricultural-first,Total scientific output,0.01000,0.99000,1137,-3.32786
+Excl. China and India,1,Poorest-first,Total climate-AI output,0.05000,0.95000,213,-11.65856
+Excl. China and India,1,Poorest-first,Total climate-AI output,0.01000,0.99000,237,-1.09831

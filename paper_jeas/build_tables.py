@@ -230,6 +230,33 @@ L = [f"$\\epsilon={e:g}$ & " + " & ".join(f"{w.loc[(s, e), 'last_alpha_workers_b
 \end{minipage}
 \end{table}
 """)
+q = pd.read_csv(R / "budget_sensitivity.csv", keep_default_na=False, na_values=[""]).set_index(["sample", "b", "eps"])
+NX = {"Poorest-first": "poverty", "Most-agricultural-first": "share", "Population-first": "population"}
+def cell(s, b, e):
+    a = q.loc[(s, b, e)]; star = "$^{*}$" if a.switches > 1 else ""; return f"{a.workers_lead_to:.2f}{star} & {NX[a.next_rule]}"
+def lead(b, e):
+    a = q.loc[("EMDE 86", b, e)]; return "-- & --" if not a.n_research else f"{a.alpha_lo:.2f}--{a.alpha_hi:.2f} & {a.research_max:.1f}"
+assert (q.loc[["All 126", "EMDE excl. China and India"]].grid_share == 0).all() and set(q.research_rule.dropna()) == {"Narrow climate-AI output (agriculture)"}
+L = [f"{100 * b:.0f}\\% & {e} & " + " & ".join([cell("All 126", b, e), cell("EMDE 86", b, e), lead(b, e), cell("EMDE excl. China and India", b, e)]) + r" \\" for e in (0, 1) for b in (.1, .2, .3, .4, .5)]
+(T / "s_budget.tex").write_text(r"""\begin{table}[htbp]
+\centering
+\caption{Cost elasticity up to which agricultural workers are the best simple rule, by budget share}
+\label{tab:sbudget}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+ & & \multicolumn{2}{c}{All countries} & \multicolumn{4}{c}{EMDEs} & \multicolumn{2}{c}{Excl.\ China, India} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}\cmidrule(lr){9-10}
+Budget & $\epsilon$ & Up to & Next & Up to & Next & Research leads & Points & Up to & Next \\
+\midrule
+""" + "\n".join(L) + r"""
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize\smallskip
+\emph{Notes:} Up to: elasticity, on a grid of 0.01, at which agricultural workers first stop covering at least as much as the other three simple rules. $^{*}$: they lead again at some higher elasticity. Next: the simple rule that then leads (share: agricultural share of employment). Research leads: lowest and highest elasticity at which total agricultural climate-AI output covers more than all four simple rules, with the largest difference in percentage points. This does not occur in the other two samples.
+\end{minipage}
+\end{table}
+""")
 x = rules.loc["Excl. China and India, k=37"]
 L = [LAB.get(r, r) + f" & {f(x.loc[r, 'eps0'])} & {f(x.loc[r, 'eps1'])}" + r" \\" for g_, rs in GROUPS for r in rs] + [f"Maximum attainable & {f(x.loc['Exposure-first (ranked at eps=0)', 'eps0'])} & {f(x.loc['Exposure-first (ranked at eps=1)', 'eps1'])}" + r" \\"]
 (T / "s_124.tex").write_text(r"""\begin{table}[htbp]

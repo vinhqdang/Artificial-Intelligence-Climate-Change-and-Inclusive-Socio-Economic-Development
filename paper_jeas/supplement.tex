@@ -128,6 +128,14 @@ rules in every scenario. With costs proportional to population, the agricultural
 in steps of 0.1, shortfalls appear only in the two EMDE samples, from $\epsilon=1.3$, and are at most 0.24 points. Table~\ref{tab:svariantsregret}
 repeats this comparison for other exposure measures.
 
+\paragraph{Continuous budgets.} With partial funding, coverage is piecewise linear in the budget share, so the
+difference between two rules reaches its extremes at the cumulative cost breakpoints of their rankings. We evaluate
+the rules at the union of these breakpoints between 1 and 99 per cent of population. The largest coverage of any
+research-based rule minus that of the agricultural share is $-0.69$ and $-0.31$ points in the full sample
+($\epsilon=0$ and $\epsilon=1$), $-0.81$ and $-0.15$ among EMDEs, and $-0.75$ and $-0.15$ without China and India. The
+agricultural share therefore covers more at every budget in this interval, and not only at the 99 whole
+percentages. The same check shows that climate-AI output never covers more than poverty targeting between 1 and 99 per cent.
+
 \paragraph{Cost elasticity.} Table~\ref{tab:scost} gives the cost elasticities at which the preferred rule
 changes. At $\alpha=0$ this analysis funds 30 per cent of the number of countries exactly, with the last one
 funded in part, so its values differ slightly from the main table for equal costs. In the grid of 101 values
@@ -135,14 +143,29 @@ of $\alpha$ and 101 of $\epsilon$ used for the figure on cost elasticity in the 
 rule covers more than all four simple rules in 1.3 per cent of cells among EMDEs and in none in the other
 two samples.
 
+\paragraph{Budget share.} Table~\ref{tab:sbudget} repeats the analysis for budgets of 10 to 50 per cent. In the full
+sample at $\epsilon=1$, agricultural workers lead up to an elasticity between 0.46 and 0.53. Without China and India the
+range is 0.26 to 0.43. Among EMDEs at budgets of 10 and 20 per cent, a few very large countries decide the
+ranking, and agricultural workers and population exchange first place more than once. Agricultural climate-AI output leads all four simple rules in
+2.8, 3.1 and 1.3 per cent of cells at budgets of 10, 20 and 30 per cent, by at most 0.5, 1.3 and 1.5 points, and in none at 40 and 50 per cent. No
+research-based rule leads in the other two samples.
+
 \paragraph{Switching values.} Sign changes of $D(\epsilon,k)$ are detected on a grid with steps of 0.02 and
-refined with Brent's method at a tolerance of $2\times10^{-12}$. A grid ten times finer also gives at
+refined with Brent's method at a tolerance of $2\times10^{-12}$. A zero on a grid point counts as a reversal only if the sign
+differs on its two sides. A grid ten times finer also gives at
 most one sign change for every $k$ in all samples. No two portfolios of climate-AI output and poverty
 targeting have identical coverage at all $\epsilon$ for $k<N$.
 
 \paragraph{Sample of 124 countries.} Table~\ref{tab:s124} reports the full sample without China and India. At
 $\epsilon=1$ poverty targeting covers more than climate-AI output for $k=1,\dots,123$. At $\epsilon=0$ it does so
 except at $k=119$ and $k=120$.
+
+\paragraph{Sample restriction.} The allocation sample requires complete exposure and welfare data and at least one
+observation with all covariates in the cereal-yield panel, so that the analyses share a common set of countries. One economy, West
+Bank and Gaza, meets the first condition but not the second, because it has no readiness score. Adding it gives 127 countries, 87 of them
+EMDEs, and budgets of 38 and 26 countries. The switching values move from 1.06 to 1.08 and from 1.52 to 1.50, coverage by agricultural
+workers at $\epsilon=1$ from 91.4 to 92.4 and from 83.8 to 84.5 per cent, and the two single rules still cover at least as
+much as every research-based rule at every budget.
 
 \paragraph{Reference periods.} The main analysis uses the most recent data. If research per person, GDP per
 capita and the agricultural share are instead averaged over 2000--2023, research per person covers 26.1 per
@@ -154,6 +177,7 @@ cover at least as much as every research-based rule at every budget in the three
 \input{tables/s_regret}
 \input{tables/s_variants_regret}
 \input{tables/s_cost}
+\input{tables/s_budget}
 \input{tables/s_124}
 \input{tables/variants}
 \input{tables/s_poverty}

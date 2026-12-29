@@ -128,6 +128,12 @@ va = pd.DataFrame(rows, columns="sample exposure rule eps0 eps1".split()); va.to
 keep = ["Research per person", "Research per person, 2000-23 mean", "Poorest by GDP per capita, 2000-23 mean", "Poorest by household welfare", "Total climate-AI output", "Income-adjusted research intensity", "Population-first", "Poorest-first", "Most-agricultural-first"]
 for e in ("eps0", "eps1"): print(e); print(va[va.rule.isin(keep)].pivot_table(index=["sample", "exposure"], columns="rule", values=e, sort=False).round(1).to_string())
 
+def roots(f, x, z, tol=1e-10):
+    """Sign reversals of f on the grid x, where z = f(x) up to scale. A zero on a grid point counts only if the sign differs on its two sides."""
+    nz = np.flatnonzero(np.abs(z) > tol); out = []
+    for i, j in zip(nz[:-1], nz[1:]):
+        if z[i] * z[j] < 0: out.append(brentq(f, x[i], x[j]) if j == i + 1 else float(x[(i + j) // 2]))
+    return out
 # inequality-aversion thresholds: D(eps,k) = coverage(total) - coverage(poorest)
 G = np.round(np.arange(0, 2.0001, .02), 2); grids = {}; rows = []
 for sn, d in [("All 126", full), ("EMDE 86", em), ("Excl. China and India", nocn)]:
@@ -135,7 +141,7 @@ for sn, d in [("All 126", full), ("EMDE 86", em), ("Excl. China and India", nocn
     D = np.array([100 * (np.cumsum(mass(d, e)[ot]) - np.cumsum(mass(d, e)[op])) for e in G]); grids[sn] = D
     for k in range(1, len(d)):
         f = lambda e, k=k: (mass(d, e)[ot[:k]].sum() - mass(d, e)[op[:k]].sum())
-        z = D[:, k - 1]; cr = [brentq(f, G[i], G[i + 1]) for i in range(len(G) - 1) if z[i] * z[i + 1] < 0]
+        z = D[:, k - 1]; cr = roots(f, G, z)
         rows.append([sn, k, z[0], z[50], len(cr), cr[0] if cr else np.nan])
 th = pd.DataFrame(rows, columns="sample k D0 D1 crossings eps_star".split()); th.to_csv(OUT / "alloc_threshold.csv", index=False, float_format="%.5f")
 print(th[((th["sample"] != "EMDE 86") & th.k.isin([10, 20, 26, 27, 37, 46, 47, 53])) | ((th["sample"] == "EMDE 86") & th.k.isin([10, 15, 20, 25, 30, 37, 45]))].round(3).to_string())

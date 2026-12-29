@@ -5,7 +5,7 @@ Three outcome/shock pairs, always with treatment T_res (column "T" in the frame 
   B  yields, annual:    outcome dly,            shock shock, sbar shock_sd_i
   C  agricultural VA:   outcome agri_growth_v,  shock hotm,  sbar hotm_sd_i
 
-Each pair is fitted once with 20 fold seeds (code 31 FOLD_SEEDS) using n_jobs = 2. The slope fits
+Each pair is fitted once with 200 fold seeds (42 to 241) using n_jobs = 2. The slope fits
 m1, m0 and the orthogonal score psi_star do not depend on the propensity, so the doubly robust
 score is rebuilt for every clipping rule from the stored components:
 
@@ -18,6 +18,11 @@ with clip (0, 1)) and checked against the stored clipped value.
 Outputs (repository root):
   results/jeas/dml_sensitivity.csv   estimates, SEs, CIs, sample sizes and year ranges
   results/jeas/dml_overlap.csv       clipping, trimming and effective-sample-size diagnostics
+  results/jeas/dml_splits.csv        estimate and SE of every single sample split
+
+Histogram gradient boosting gives different trees in different scikit-learn releases, so the script
+stops unless the version is the one in requirements-jeas.txt (--any-version overrides this).
+--check refits two splits per pair, compares them with dml_splits.csv and exits with an error if they differ.
 
 Run (one pair per process, sequentially so that at most two joblib workers run at a time):
   OMP_NUM_THREADS=1 python code/61_dml_sensitivity.py --pair A
@@ -38,6 +43,8 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+import sklearn  # noqa: E402
+from joblib import Parallel, delayed  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -52,6 +59,8 @@ from ewdrpl.scores import dr_score  # noqa: E402
 OUT = ROOT / "results" / "jeas"
 PARTS = OUT / "dml_parts"
 N_JOBS = 2
+SEEDS = list(range(42, 242))   # 200 sample splits
+SKLEARN = "1.10.0"
 E_FIT = (0.01, 0.99)          # e_clip used in the single fit per pair (stored e_hat is clipped here)
 LOS = [0.01, 0.05, 0.10]      # clipping rules lo: e = clip(e_hat, lo, 1 - lo)
 TRIM = (0.1, 0.9)             # trimming rule: drop observations with e_hat outside [0.1, 0.9]
@@ -63,12 +72,8 @@ PAIRS = {
 }
 CTRL = ["ln_gdppc_l1", "internet_l1", "agri_share_l1", "urban_l1", "ln_pop_l1", "readiness",
         "ln_ai_pc_lag", "precip_shock", "ln_fert_l1"]  # baseline TWFE controls in code 31 (base_temp absorbed by country FE)
-CHECK_TARGETS = {
-    "A": {"split": (1.022, 2.118), "obs": (0.843, 1.014)},
-    "C": {"split": (0.066, 1.014), "obs": None},
-}
 SENS_COLS = ["pair", "estimator", "rule", "estimate", "se", "ci_low", "ci_high", "n_obs", "n_countries",
-             "year_min", "year_max"]
+             "year_min", "year_max", "mc_se"]
 OV_COLS = ["pair", "rule", "n_obs", "n_countries", "share_clipped_median", "countries_clipped_median",
            "n_treated", "n_control", "ess_treated_median", "ess_control_median"]
 
@@ -78,6 +83,32 @@ def unclipped_propensity(est) -> np.ndarray:
     T = est.scores_["T"].to_numpy(float)
     folds = make_folds(est._groups, K=est.K, seed=est.seed)
     return crossfit_propensity(est._spell_X, T, folds, default_classifier(), clip=(0.0, 1.0))
+
+
+def mc_se(th, B=2000) -> float:
+    """Bootstrap standard error of the median over sample splits (Monte Carlo error of the reported estimate)."""
+    rng = np.random.default_rng(0)
+    return float(np.std(np.median(rng.choice(th, (B, len(th))), axis=1), ddof=1))
+
+
+def check(pairs=tuple(PAIRS), seeds=(42, 43), tol=1e-4) -> float:
+    """Refit a few splits and compare them with the stored ones; raises SystemExit on a mismatch."""
+    ref = pd.read_csv(OUT / "dml_splits.csv")
+    ref = ref[ref.rule == "clip lo=0.10"].set_index(["pair", "seed"])
+    worst = 0.0
+    for p in pairs:
+        cfg = PAIRS[p]
+        frame, rc = agri.make_frame(agri.load_panel(), outcome=cfg["outcome"], S=cfg["shock"], T="T_res", sbar=cfg["sbar"])
+        for s in seeds:
+            sc = agri._fit_one(frame, agri.xlist(rc), s, None, None, (0.10, 0.90)).scores_
+            m, se = agri.cluster_mean_se(sc["gamma_dr"].to_numpy(float), sc["country"].to_numpy())
+            d = max(abs(m - ref.loc[(p, s), "estimate"]), abs(se - ref.loc[(p, s), "se"]))
+            worst = max(worst, d)
+            print(f"[{p}] seed {s}: {m:.6f} ({se:.6f}); max abs difference {d:.1e}", flush=True)
+    if worst > tol:
+        raise SystemExit(f"MISMATCH: largest difference {worst:.2e} exceeds {tol}")
+    print("MATCH")
+    return worst
 
 
 def kish(w: np.ndarray) -> float:
@@ -91,8 +122,8 @@ def run_pair(pair: str) -> None:
     X = agri.xlist(rc)
     print(f"[{pair}] outcome {cfg['outcome']}, shock {cfg['shock']}, sbar {cfg['sbar']}; "
           f"frame rows {len(frame)}, countries {frame.iso3.nunique()}, years {frame.year.min()}-{frame.year.max()}; "
-          f"seeds {len(agri.FOLD_SEEDS)}", flush=True)
-    ests = agri.fit_seeds(frame, X, e_clip=E_FIT, n_jobs=N_JOBS)
+          f"seeds {len(SEEDS)}", flush=True)
+    ests = Parallel(n_jobs=N_JOBS)(delayed(agri._fit_one)(frame, X, s, None, None, E_FIT) for s in SEEDS)
 
     base = ests[0].scores_
     units = base["unit"].to_numpy()
@@ -144,7 +175,7 @@ def run_pair(pair: str) -> None:
     n_all = len(units)
     n_ctry_all = int(pd.Series(groups).nunique())
     y_min_all, y_max_all = int(years.min()), int(years.max())
-    rep = {}
+    splits = []
     for lo in LOS:
         G = np.stack(gam[lo])                       # seeds x units
         per = [agri.cluster_mean_se(G[s], groups) for s in range(G.shape[0])]
@@ -154,24 +185,25 @@ def run_pair(pair: str) -> None:
         obs = np.median(G, axis=0)
         m_obs, se_obs = agri.cluster_mean_se(obs, groups)
         rule = f"clip lo={lo:.2f}"
-        sens.append(dict(pair=pair, estimator="EW-DRPL split-adjusted", rule=rule, estimate=tm, se=sa,
+        splits += [dict(pair=pair, rule=rule, seed=sd, estimate=a_, se=b_) for sd, a_, b_ in zip(SEEDS, th, se_s)]
+        sens.append(dict(pair=pair, estimator="EW-DRPL split-adjusted", rule=rule, estimate=tm, se=sa, mc_se=mc_se(th),
                          ci_low=lo_ci, ci_high=hi_ci, n_obs=n_all, n_countries=n_ctry_all,
                          year_min=y_min_all, year_max=y_max_all))
         sens.append(dict(pair=pair, estimator="EW-DRPL observation-level median (country-clustered SE)", rule=rule,
                          estimate=m_obs, se=se_obs, ci_low=m_obs - Z95 * se_obs, ci_high=m_obs + Z95 * se_obs,
                          n_obs=n_all, n_countries=n_ctry_all, year_min=y_min_all, year_max=y_max_all))
-        rep[lo] = (tm, sa, m_obs, se_obs)
 
     # trimming: per-seed mean over kept observations, then split adjustment
     tper = [agri.cluster_mean_se(trim_gam[s], groups[trim_keep[s]]) for s in range(len(ests))]
     th_t = np.array([p_[0] for p_ in tper])
     se_t = np.array([p_[1] for p_ in tper])
     tm_t, sa_t, lo_t, hi_t = agri.split_adj(th_t, se_t)
+    splits += [dict(pair=pair, rule="trim 0.10", seed=sd, estimate=a_, se=b_) for sd, a_, b_ in zip(SEEDS, th_t, se_t)]
     n_kept = np.array([k.sum() for k in trim_keep])
     c_kept = np.array(trim_ctry)
     union = np.any(np.stack(trim_keep), axis=0)
     sens.append(dict(pair=pair, estimator="EW-DRPL trimmed split-adjusted", rule=f"trim e_hat outside [{TRIM[0]}, {TRIM[1]}]",
-                     estimate=tm_t, se=sa_t, ci_low=lo_t, ci_high=hi_t, n_obs=float(np.median(n_kept)),
+                     estimate=tm_t, se=sa_t, mc_se=mc_se(th_t), ci_low=lo_t, ci_high=hi_t, n_obs=float(np.median(n_kept)),
                      n_countries=float(np.median(c_kept)), year_min=int(years[union].min()),
                      year_max=int(years[union].max())))
     print(f"[{pair}] trimming: median kept obs {np.median(n_kept)}, median kept countries {np.median(c_kept)}; "
@@ -209,37 +241,26 @@ def run_pair(pair: str) -> None:
                    n_control=float(np.median([(k & (T == 0)).sum() for k in trim_keep])),
                    ess_treated_median=float(np.median(trim_ess_t)), ess_control_median=float(np.median(trim_ess_c))))
 
-    # reproduction check against the values quoted in the revision brief
-    for lo in (0.10,):
-        tm, sa, m_obs, se_obs = rep[lo]
-        print(f"[{pair}] lo={lo:.2f}: split-adjusted {tm:.3f} (SE {sa:.3f}); observation-level median {m_obs:.3f} "
-              f"(country-clustered SE {se_obs:.3f})", flush=True)
-        tgt = CHECK_TARGETS.get(pair)
-        if tgt:
-            if tgt["split"]:
-                ok = abs(tm - tgt["split"][0]) < 5e-4 and abs(sa - tgt["split"][1]) < 5e-4
-                print(f"[{pair}] CHECK split-adjusted vs target {tgt['split']}: {'MATCH' if ok else 'MISMATCH'}", flush=True)
-            if tgt["obs"]:
-                ok = abs(m_obs - tgt["obs"][0]) < 5e-4 and abs(se_obs - tgt["obs"][1]) < 5e-4
-                print(f"[{pair}] CHECK observation-level vs target {tgt['obs']}: {'MATCH' if ok else 'MISMATCH'}", flush=True)
-
     PARTS.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(sens, columns=SENS_COLS).to_csv(PARTS / f"sensitivity_{pair}.csv", index=False, float_format="%.6f")
+    pd.DataFrame(splits).to_csv(PARTS / f"splits_{pair}.csv", index=False, float_format="%.6f")
     pd.DataFrame(ov, columns=OV_COLS).to_csv(PARTS / f"overlap_{pair}.csv", index=False, float_format="%.6f")
     print(f"[{pair}] wrote part files to {PARTS}", flush=True)
 
 
 def combine() -> None:
-    sens, ov = [], []
+    sens, ov, spl = [], [], []
     for p in PAIRS:
         fs, fo = PARTS / f"sensitivity_{p}.csv", PARTS / f"overlap_{p}.csv"
         if not fs.exists() or not fo.exists():
             raise SystemExit(f"missing part files for pair {p}; run --pair {p} first")
         sens.append(pd.read_csv(fs))
         ov.append(pd.read_csv(fo))
+        spl.append(pd.read_csv(PARTS / f"splits_{p}.csv"))
     OUT.mkdir(parents=True, exist_ok=True)
     s = pd.concat(sens, ignore_index=True)
     o = pd.concat(ov, ignore_index=True)
+    pd.concat(spl, ignore_index=True).to_csv(OUT / "dml_splits.csv", index=False, float_format="%.6f")
     s.to_csv(OUT / "dml_sensitivity.csv", index=False, float_format="%.6f")
     o.to_csv(OUT / "dml_overlap.csv", index=False, float_format="%.6f")
     print(f"wrote {OUT / 'dml_sensitivity.csv'} ({len(s)} rows) and {OUT / 'dml_overlap.csv'} ({len(o)} rows)")
@@ -250,8 +271,14 @@ if __name__ == "__main__":
     grp = parser.add_mutually_exclusive_group(required=True)
     grp.add_argument("--pair", choices=sorted(PAIRS), help="run one outcome/shock pair and write its part files")
     grp.add_argument("--combine", action="store_true", help="merge the part files of pairs A, B, C")
+    grp.add_argument("--check", action="store_true", help="refit two splits per pair and compare with dml_splits.csv")
+    parser.add_argument("--any-version", action="store_true", help="run with another scikit-learn version")
     args = parser.parse_args()
-    if args.combine:
+    if sklearn.__version__ != SKLEARN and not (args.any_version or args.combine):
+        raise SystemExit(f"scikit-learn {sklearn.__version__} found, {SKLEARN} required; see requirements-jeas.txt")
+    if args.check:
+        check()
+    elif args.combine:
         combine()
     else:
         run_pair(args.pair)
