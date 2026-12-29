@@ -2,7 +2,7 @@
 
 Manuscript: "Whose climate exposure would AI adaptation funding reach? Research capacity, income and inclusive allocation in agriculture" (`paper_jeas/`).
 
-The Git tag `jeas-submission` marks the submitted version.
+The submission files in `paper_jeas/submission/` were built at commit `dd93b62`.
 
 ## 1. Environment
 
