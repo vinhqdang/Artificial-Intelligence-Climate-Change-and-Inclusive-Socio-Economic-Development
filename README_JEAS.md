@@ -2,6 +2,8 @@
 
 Manuscript: "Whose climate exposure would AI adaptation funding reach? Research capacity, income and inclusive allocation in agriculture" (`paper_jeas/`).
 
+The Git tag `jeas-submission` marks the submitted version.
+
 ## 1. Environment
 
 Python 3.13 with the versions in `requirements-jeas.txt`.
