@@ -145,10 +145,10 @@ practice. Studies of actual flows find that more vulnerable countries receive mo
 but that governance and donor interests also matter \citep{betzold2017,weiler2018}, in line with the
 wider literature on aid \citep{alesina2000}.
 
-Our question differs in two respects. We study a specific form of capacity, climate-AI research,
-which a technology-focused funder may use as a signal of readiness. We also ask how alternative allocation rules distribute
-potential coverage, rather than what explains past flows. The answer depends on a feature that the
-debate rarely makes explicit: how the cost of a programme rises with the size of the country.
+We study a specific form of capacity, climate-AI research,
+which a technology-focused funder may use as a signal of readiness, and ask how alternative allocation rules distribute
+potential coverage, rather than what explains past flows. The answer depends on how the cost of a programme rises with
+the size of the country, which the debate rarely makes explicit.
 Developing a national early-warning model has a cost that depends little on population, whereas
 extension visits and connectivity have costs that rise with the number of people served. We therefore compare rules under both extremes and between them.
 
@@ -182,9 +182,9 @@ year is 2022. All decile means are positive. We refer to both as household welfa
 
 \paragraph{Samples and reference periods.} The selection rules use the most recent data because they
 inform current decisions. We test 2000--2023 averages, and poverty measured by mean household welfare,
-as alternatives. The allocation sample contains the 126 countries with complete exposure and
-welfare data and at least one eligible observation in the cereal-yield panel. The second condition excludes one
-economy, and adding it changes little (supplementary material). Because
+as alternatives. The allocation sample contains the 126 countries with complete exposure, household
+welfare and GDP per capita data and at least one eligible observation in the cereal-yield panel. The last condition
+alone excludes one economy, and adding it changes little (supplementary material). Because
 high-income economies are generally not eligible for development finance, we report results for the 86 EMDEs alongside the full
 sample, and for the 84 EMDEs without China and India. EMDEs are the low- and middle-income countries in the
 World Bank classification in force in November 2026 (financial year 2027). That classification uses gross
@@ -239,8 +239,8 @@ We use two main budgets. With equal costs per country ($\alpha=0$), $z_i$ is zer
 $k=\lfloor0.3N\rfloor$ countries are funded: 37 of 126, or 25 of 86 EMDEs. With costs proportional to
 population ($\alpha=1$), countries are funded until they contain 30 per cent of the sample's population
 and the last one may be funded in part. In both cases, ranking by $H_i(\epsilon)/c_i$ gives the maximum
-attainable coverage. We then vary $\alpha$ between 0 and 1 at $b=0.3$, with partial funding of the last
-country throughout.
+attainable coverage. We then vary $\alpha$ between 0 and 1 at $b=0.3$, and repeat this for $b$ from 0.1 to 0.5, with partial
+funding of the last country throughout.
 
 Part of any ranking of rules follows from the exposure index. With $\epsilon=0$ and $\alpha=1$, the ratio
 $H_i/c_i$ equals $a_i\bar s_i$, so the agricultural share would be the optimal criterion if temperature
@@ -350,8 +350,8 @@ proportional to population, the agricultural share does so at every population s
 2 the largest shortfall is below 0.3 points.
 Regret points the same way. Among EMDEs, averaged over all budgets and both values of $\epsilon$, it is 1.3
 percentage points for agricultural workers and 11.1 for total climate-AI output with equal costs, and 2.0
-for the agricultural share and 29.2 for climate-AI output with proportional costs. The largest regret of
-agricultural workers with equal costs is 9.6 points, when five countries are funded. The rules with
+for the agricultural share and 29.2 for climate-AI output with proportional costs. The largest regret of agricultural workers with equal costs is
+9.6 points, for five countries. The rules with
 the lowest average regret under one cost structure have much higher regret under the other (supplementary material).
 
 \begin{figure}[htbp]
@@ -371,9 +371,9 @@ these values. In one region of the grid a research-based rule leads: among EMDEs
 $\epsilon$ below 0.4, total agricultural climate-AI output covers up to 1.5 points more than the best simple rule.
 
 These values depend on the budget. For budgets between 10 and 50 per cent and $\epsilon=1$, agricultural workers lead up to an
-elasticity between 0.46 and 0.53 in the full sample, but between 0.26 and 0.43 without China and India. Among
-EMDEs at 10 and 20 per cent, agricultural workers and population alternate, and agricultural climate-AI output leads in
-some cells by up to 1.3 points, including at $\epsilon=1$ with a budget of 10 per cent (supplementary material).
+elasticity between 0.46 and 0.53 in the full sample, 0.16 and 0.51 among EMDEs, and 0.26 and 0.43 without China and
+India. Among EMDEs at budgets of 10 to 30 per cent, agricultural workers and population can exchange first place more than
+once, and at 10 per cent agricultural climate-AI output leads in a few cells even at $\epsilon=1$ (supplementary material).
 
 \subsection{When does the ranking of research and poverty rules switch?}
 
@@ -436,8 +436,7 @@ the two, so its precision should be read with that choice in mind.
 
 The difference by research capacity is inconclusive in every panel, and its sign depends on the heat
 measure. With the hottest-month anomaly, the doubly robust estimate is 0.51 percentage points per
-degree (standard error 1.92), which would mean smaller losses where research capacity is above
-prediction. With the annual-mean anomaly it is $-5.72$ (3.35), which would mean larger losses. Both
+degree (standard error 1.92), or smaller losses where research capacity is above prediction. With the annual-mean anomaly it is $-5.72$ (3.35), or larger losses. Both
 intervals include zero. A design with a standard error of 1.92 could detect only effects larger than
 about 5.4 points, more than the average heat loss itself. For agricultural value added, the
 interaction model gives 0.82 ($p\approx0.07$) and the doubly robust estimate 0.01. Alternative treatments of limited overlap, a
@@ -460,8 +459,8 @@ exposure per person is high and welfare is low, and it is close to the maximum w
 population and poorer households receive more weight. When a budget covers a fixed number of countries, it favours small, poor countries and can
 leave out large exposed populations. A modest change in how poverty is measured can
 then move India, with about a quarter of inequality-weighted exposure, in or out of a portfolio of 37
-countries. This extends the argument of
-\citet{barr2010} on weights: the way costs rise with country size matters as much.
+countries. This extends \citet{barr2010}: the way costs rise with country size
+matters as much as the weights given to vulnerability and capacity.
 
 \subsection{Implications for programme design}
 
@@ -475,9 +474,9 @@ countries, so funders should locate it for their own budget and eligible countri
 
 The second is to assess research capacity separately from eligibility. Capacity may indicate where partnerships or
 staff training are needed.
-The coverage results provide limited support for using
-existing research capacity as an eligibility criterion. The case is stronger where delivery depends entirely
-on connectivity. 
+The results provide limited support for using
+it as an eligibility criterion. The case for using it is stronger where delivery depends entirely on
+connectivity. 
 
 The third is to report potential coverage alongside disbursement, at more than one level of
 inequality aversion. 
@@ -486,8 +485,7 @@ inequality aversion.
 
  Several low-income African countries have large
 exposed populations and little climate-AI research. The Democratic Republic of the Congo ranks
-seventh in exposure and 93rd in climate-AI output, and Uganda ninth and 71st.  Middle-income countries in Southeast
-Asia are in the opposite position. Thailand ranks eighth in exposure, Indonesia tenth and Viet Nam
+seventh in exposure and 93rd in climate-AI output, and Uganda ninth and 71st.  Southeast Asia is in the opposite position. Thailand ranks eighth in exposure, Indonesia tenth and Viet Nam
 fifteenth, and among EMDEs poverty targeting leaves out all three. Selection by the number of
 agricultural workers includes both groups.
 

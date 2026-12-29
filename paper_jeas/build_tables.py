@@ -253,7 +253,7 @@ Budget & $\epsilon$ & Up to & Next & Up to & Next & Research leads & Points & Up
 \bottomrule
 \end{tabular}
 \begin{minipage}{0.95\textwidth}\footnotesize\smallskip
-\emph{Notes:} Up to: elasticity, on a grid of 0.01, at which agricultural workers first stop covering at least as much as the other three simple rules. $^{*}$: they lead again at some higher elasticity. Next: the simple rule that then leads (share: agricultural share of employment). Research leads: lowest and highest elasticity at which total agricultural climate-AI output covers more than all four simple rules, with the largest difference in percentage points. This does not occur in the other two samples.
+\emph{Notes:} Up to: highest elasticity, on a grid of 0.01, up to which agricultural workers cover at least as much as the other three simple rules without interruption from zero. $^{*}$: they lead again at some higher elasticity. Next: the simple rule that then leads (share: agricultural share of employment). Research leads: lowest and highest elasticity at which total agricultural climate-AI output covers more than all four simple rules, with the largest difference in percentage points. This does not occur in the other two samples.
 \end{minipage}
 \end{table}
 """)

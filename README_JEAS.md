@@ -18,7 +18,15 @@ The version of scikit-learn matters. The doubly robust estimates use histogram g
 
 ## 2. Replication from processed data
 
-The processed data are in `data/processed/`. No download is needed.
+The processed data are in `data/processed/`. No download is needed. Run the commands from the repository root with the environment activated, for example:
+
+```bash
+source .venv/bin/activate
+```
+
+```bash
+OMP_NUM_THREADS=1 python code/60_jeas_allocation.py
+```
 
 | Script | Purpose | Time on 4 cores |
 |---|---|---|
@@ -50,7 +58,7 @@ The tests recompute Tables I and II, the dominance results, the switching values
 | Figure 1 | 62 | `fig_map.pdf` |
 | Figure 2 | 63 | `fig_cost.pdf` |
 | Figure 3 | 60 | `fig_threshold.pdf`, `alloc_threshold.csv` |
-| Table S1 | 61 | `dml_sensitivity.csv` |
+| Table S1 | 61 | `dml_sensitivity.csv`, `dml_overlap.csv` |
 | Table S2 | 64 | `dml_floor_nested.csv` |
 | Tables S3, S4 | 63 | `regret.csv`, `regret_dominance.csv`, `regret_variants.csv` |
 | Table S5 | 63 | `cost_workers_best.csv`, `cost_switch.csv` |
