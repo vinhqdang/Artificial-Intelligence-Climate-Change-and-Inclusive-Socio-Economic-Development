@@ -179,7 +179,109 @@ Sample & Poverty ranking & rank & $\epsilon=0$ & $\epsilon=1$ & value $\epsilon^
 \bottomrule
 \end{tabular}
 \begin{minipage}{0.95\textwidth}\footnotesize\smallskip
-\emph{Notes:} $\epsilon^*$ is the inequality aversion above which poverty targeting covers more than total climate-AI output, searched between 0 and 3. ``None'' means that poverty targeting covers more throughout. India's rank is its position from the poorest within the sample. In the full sample, poverty targeting by household welfare and climate-AI output are effectively tied at $\epsilon=0$ (66.0 per cent each).
+\emph{Notes:} $\epsilon^*$ is the inequality aversion above which poverty targeting covers more than total climate-AI output, searched between 0 and 2. ``None'' means that poverty targeting covers more throughout. India's rank is its position from the poorest within the sample. In the full sample, poverty targeting by household welfare and climate-AI output are effectively tied at $\epsilon=0$ (66.0 per cent each).
+\end{minipage}
+\end{table}
+""")
+
+# ---- regret, single-rule comparison, cost elasticity, 124 countries, variance floor
+rg = pd.read_csv(R / "regret.csv").set_index(["sample", "budget", "rule"]); dm = pd.read_csv(R / "regret_dominance.csv")
+dm = dm[dm.research.str.startswith("Best")].set_index(["sample", "budget", "simple"]).share_ge
+RR = ["Research per person", "Income-adjusted research intensity", "Total climate-AI output", "Narrow climate-AI output (agriculture)", "Total AI output", "Total scientific output", "Population-first", "Poorest-first", "Most-agricultural-first", "Agricultural-workers-first"]
+def regret(sn): return "\n".join(LAB.get(r, r) + " & " + " & ".join(" & ".join([f(x["mean"]), f(x["median"]), f(x["max"]), f(x.first_share, 0), f(dm[(sn, b, r)], 0) if (sn, b, r) in dm.index else "--"]) for b in ("countries", "people") for x in [rg.loc[(sn, b, r)]]) + r" \\" for r in RR)
+(T / "s_regret.tex").write_text(r"""\begin{table}[htbp]
+\centering
+\caption{Regret of selection rules over all budgets (percentage points)}
+\label{tab:sregret}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{5}{c}{Equal costs per country} & \multicolumn{5}{c}{Costs proportional to population} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Selection rule & Mean & Median & Max. & First \% & $\ge$ res.\ \% & Mean & Median & Max. & First \% & $\ge$ res.\ \% \\
+\midrule
+\multicolumn{11}{l}{\emph{A. All 126 countries}}\\
+""" + regret("All 126") + "\n" + r"\multicolumn{11}{l}{\emph{B. 86 EMDEs}}\\" + "\n" + regret("EMDE 86") + "\n" + r"\multicolumn{11}{l}{\emph{C. 84 EMDEs without China and India}}\\" + "\n" + regret("EMDE excl. China and India") + r"""
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.97\textwidth}\footnotesize\smallskip
+\emph{Notes:} Regret is the maximum attainable coverage minus the coverage of the rule, for $\epsilon=0$ and $\epsilon=1$ together. Budgets are every number of countries from 1 to $N-1$, or every population share from 1 to 99 per cent. First: share of scenarios in which the rule has the highest coverage of the ten rules, ties included. $\ge$ res.: share of scenarios in which the simple rule covers at least as much as all six research-based rules.
+\end{minipage}
+\end{table}
+""")
+w = pd.read_csv(R / "cost_workers_best.csv"); c = pd.read_csv(R / "cost_switch.csv"); SN = [("All 126", "All countries"), ("EMDE 86", "EMDEs"), ("EMDE excl. China and India", "EMDEs excl.\\ China, India")]
+w = w.set_index(["sample", "eps"]); c = c.set_index(["sample", "eps"])
+L = [f"$\\epsilon={e:g}$ & " + " & ".join(f"{w.loc[(s, e), 'last_alpha_workers_best']:.2f} & {c.loc[(s, e), 'alpha_star']:.2f}" for s, _ in SN) + r" \\" for e in (0, .5, 1, 1.5, 2)]
+(T / "s_cost.tex").write_text(r"""\begin{table}[htbp]
+\centering
+\caption{Highest cost elasticity at which agricultural workers are the best simple rule, and elasticity at which poverty targeting overtakes them}
+\label{tab:scost}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & """ + " & ".join(rf"\multicolumn{{2}}{{c}}{{{n}}}" for _, n in SN) + r""" \\
+ & Any rule & Poorest & Any rule & Poorest & Any rule & Poorest \\
+\midrule
+""" + "\n".join(L) + r"""
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize\smallskip
+\emph{Notes:} Budget of 30 per cent of the cost of funding every country, with partial funding of the last country. Any rule: highest elasticity, on a grid of 0.01, at which agricultural workers cover at least as much as the other three simple rules. For EMDEs at $\epsilon=0$ the lead is not continuous: population ranks first over part of the range below 0.80. Poorest: elasticity at which poverty targeting overtakes agricultural workers.
+\end{minipage}
+\end{table}
+""")
+x = rules.loc["Excl. China and India, k=37"]
+L = [LAB.get(r, r) + f" & {f(x.loc[r, 'eps0'])} & {f(x.loc[r, 'eps1'])}" + r" \\" for g_, rs in GROUPS for r in rs] + [f"Maximum attainable & {f(x.loc['Exposure-first (ranked at eps=0)', 'eps0'])} & {f(x.loc['Exposure-first (ranked at eps=1)', 'eps1'])}" + r" \\"]
+(T / "s_124.tex").write_text(r"""\begin{table}[htbp]
+\centering
+\caption{Potential coverage of 37 countries in the sample of 124 countries without China and India, equal costs per country (per cent)}
+\label{tab:s124}
+\small
+\begin{tabular}{lcc}
+\toprule
+Selection rule & $\epsilon=0$ & $\epsilon=1$ \\
+\midrule
+""" + "\n".join(L) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
+fl = R / "dml_floor_nested.csv"
+if fl.exists():
+    fl = pd.read_csv(fl); L = []
+    for p, t in [("A", "Yields, hottest month"), ("B", "Yields, annual mean"), ("C", "Value added, hottest month")]:
+        for v_, n in [("floor=0.01", "floor at 1 per cent"), ("floor=0.05", "floor at 5 per cent (main)"), ("floor=0.10", "floor at 10 per cent"), ("nested", "fully nested cross-fitting")]:
+            a = fl[(fl.pair == p) & (fl.variant == v_)]; assert len(a) == 1; a = a.iloc[0]
+            L.append(f"{t}, {n} & {f(a.estimate, 2)} & {a.se:.2f} & [{f(a.ci_low, 2)}, {f(a.ci_high, 2)}] & " + (f"{100 * a.share_floored_median:.1f}" if v_ != "nested" else "--") + r" \\")
+    (T / "s_floor.tex").write_text(r"""\begin{table}[htbp]
+\centering
+\caption{Doubly robust difference in heat response: variance floor and nested cross-fitting}
+\label{tab:sfloor}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Outcome, shock and variant & Estimate & SE & 95\% interval & Floored (\%) \\
+\midrule
+""" + "\n".join(L) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
+
+vr = pd.read_csv(R / "regret_variants.csv").set_index(["exposure", "budget", "sample", "eps"])
+NM = {"Main": "Main measure", "Rural population": "Rural population", "Partial reach: internet use": "Partial reach: internet use", "Partial reach: readiness": "Partial reach: ND-GAIN readiness"}
+SX = ["All 126", "EMDE 86", "EMDE excl. China and India"]
+same = [e for e in vr.index.get_level_values(0).unique() if vr.loc[e].max_shortfall.max() < 1e-6 and e != "Main"]; print("no shortfall:", same)
+L = [NM[e] + " & " + " & ".join(f(vr.loc[(e, b_, s, ep), "max_shortfall"]) for b_ in ("countries", "people") for s in SX for ep in (0, 1)) + r" \\" for e in NM] + [f"{len(same)} other measures & " + " & ".join(["0.0"] * 12) + r" \\"]
+(T / "s_variants_regret.tex").write_text(r"""\begin{table}[htbp]
+\centering
+\caption{Largest shortfall of the single rule against any research-based rule, by exposure measure (percentage points)}
+\label{tab:svariantsregret}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccccccc}
+\toprule
+ & \multicolumn{6}{c}{Equal costs: agricultural workers} & \multicolumn{6}{c}{Proportional costs: agricultural share} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+ & \multicolumn{2}{c}{All} & \multicolumn{2}{c}{EMDEs} & \multicolumn{2}{c}{Excl.\ CN, IN} & \multicolumn{2}{c}{All} & \multicolumn{2}{c}{EMDEs} & \multicolumn{2}{c}{Excl.\ CN, IN} \\
+Exposure measure, $\epsilon=$ & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 \\
+\midrule
+""" + "\n".join(L) + r"""
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.97\textwidth}\footnotesize\smallskip
+\emph{Notes:} Largest amount, over all budgets, by which a research-based rule covers more than the single rule. Zero means that the single rule covers at least as much at every budget. Excl.\ CN, IN: 84 EMDEs without China and India. The other measures are the number of agricultural workers, no temperature term, three hot-climate weightings, the 2000--2023 agricultural share, and exposure uniform across deciles.
 \end{minipage}
 \end{table}
 """)

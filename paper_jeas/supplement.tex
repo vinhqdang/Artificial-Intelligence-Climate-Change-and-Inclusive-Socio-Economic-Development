@@ -35,12 +35,21 @@ employment. Other series are
 SP.POP.TOTL, NY.GDP.PCAP.PP.KD, IT.NET.USER.ZS, SP.URB.TOTL.IN.ZS,
 NV.AGR.TOTL.ZS, NV.AGR.TOTL.KD.ZG, AG.YLD.CREL.KG and AG.CON.FERT.ZS. Internet use in the
 partial-reach test is the latest value for 2022 or 2023; for Myanmar and Pakistan it is from 2020, for
-the Syrian Arab Republic from 2018, and for Timor-Leste and Tunisia from 2021. The latest household
-survey is from before 2015 in 14 of the 126 countries. GDP per capita is from 2022 for every country.
+the Syrian Arab Republic from 2018, and for Timor-Leste and Tunisia from 2021. Income groups are those returned by the World Bank country interface in November 2026
+(financial year 2027). The number of agricultural workers is for 2023, except for Ukraine (2021), and rural
+population is for 2023. The latest household survey is from before 2015 in 14 of the 126 countries. GDP per capita is from 2022 for every country.
 
 \section*{S3. Doubly robust estimator}
 
-Let $Y$ be growth, $S$ the heat anomaly, $T\in\{0,1\}$ above-predicted research capacity and $X$ the
+\paragraph{Treatment.} Let $K_{it}$ be the climate-AI stock and $G_{it}$ GDP per capita. We estimate, over all
+country-years with data,
+\[
+\ln\!\left(1+\frac{K_{i,t-1}}{\text{pop}_{i,t-1}}\right)=\sum_{p=1}^{3}b_p\,(\ln G_{i,t-1})^p+\lambda_t+r_{it},
+\]
+with population in millions and year effects $\lambda_t$. For an outcome in year $t$ the treatment is
+$T_{it}=1$ if $r_{i,t-1}>0$ and 0 otherwise. It therefore uses research and income in year $t-2$.
+
+\paragraph{Score.} Let $Y$ be growth, $S$ the heat anomaly, $T\in\{0,1\}$ above-predicted research capacity and $X$ the
 covariates. The model is
 \[
 Y=\beta(X,T)\,S+g(X,T)+u,\qquad \rho=E[\beta(X,1)-\beta(X,0)].
@@ -48,8 +57,22 @@ Y=\beta(X,T)\,S+g(X,T)+u,\qquad \rho=E[\beta(X,1)-\beta(X,0)].
 The nuisance functions are $s(X,T)=E[S\mid X,T]$, $v(X,T)=E[(S-s)^2\mid X,T]$, $\ell(X,T)=E[Y\mid X,T]$
 and $e(X)=P(T=1\mid X)$. Countries are divided into five folds and each function is predicted for a
 fold from a model fitted on the others. A preliminary slope signal is
-$\psi=(Y-\hat\ell)(S-\hat s)/\hat v$. Regressing $\psi$ on $X$ separately for $T=1$ and $T=0$ gives
-$\hat m_1(X)$ and $\hat m_0(X)$. The slope score is
+$\psi=(Y-\hat\ell)(S-\hat s)/\hat v$, and $m_1(X)$ and $m_0(X)$ are the regressions of $\psi$ on $X$ for $T=1$ and
+$T=0$. The steps for one sample split are as follows.
+\begin{enumerate}
+\item Assign countries to five folds.
+\item For each fold $k$, fit $s$, $v$, $\ell$ and $e$ on the other four folds and predict them for fold $k$. The
+targets for $v$ are squared residuals of $s$ from a further two-fold split of the training countries.
+\item Compute $\psi$ for every observation from these out-of-fold predictions.
+\item For each fold $k$, fit $\hat m_1$ and $\hat m_0$ on the $\psi$ values of the other four folds and predict them
+for fold $k$.
+\item Compute $\psi^*$ and $\Gamma$ below for every observation and average $\Gamma$.
+\end{enumerate}
+No observation is used to fit the second-stage model that predicts it. However, the $\psi$ values used to train
+the second stage for fold $k$ come from first-stage models that included fold $k$. We therefore also report a
+fully nested version, in which the first stage behind the second-stage training data is refitted within the
+four training folds (Table~\ref{tab:sfloor}).
+ The slope score is
 \[
 \psi^{*}=\hat m_T(X)+\frac{(Y-\hat\ell)(S-\hat s)-\hat m_T(X)(S-\hat s)^2}{\hat v},
 \]
@@ -59,7 +82,15 @@ and the final score is
 \]
 The numerator of $\psi^{*}$ is a product of residuals, so an anomaly close to its prediction gives a
 finite score. The denominator is the conditional variance, which is floored at 5 per cent of the
-variance of $S$.
+variance of $S$ in the training folds. The floor binds for 0.4, 0.7 and 0.5 per cent of observations in the three
+analyses (medians over splits). Table~\ref{tab:sfloor} varies it. With a floor of 1 per cent the standard errors are
+roughly two to four times larger, although fewer than 0.4 per cent of observations reach it, so a small number of
+observations with low predicted variance has a large influence. The fully nested estimates are close to the main ones. Every
+interval in the table includes zero. 
+
+Clipping and variance flooring stabilise the empirical scores but may introduce approximation bias when the
+corresponding bounds are active, so the double robustness of the theoretical score need not carry over. We
+treat the estimates as regularised and exploratory.
 
 The mean of $\Gamma$ estimates $\rho$ if (i) $S$ is independent of unobserved determinants of growth and
 of heat sensitivity given $(X,T)$; (ii) $T$ is independent of potential heat sensitivities given $X$;
@@ -78,25 +109,53 @@ In the yield sample, 15, 36 and 49 per cent of observations have a propensity ou
 $[0.05,0.95]$ and $[0.10,0.90]$ (medians over splits). With clipping at 0.10 this affects 138 of 145
 countries, and the effective sample sizes of the inverse-propensity weights are 881 of 1,734
 observations with $T=1$ and 991 of 1,602 with $T=0$. Trimming discards observations outside
-$[0.10,0.90]$ and leaves a median of about 1,693 observations. Table~\ref{tab:sclip} shows the
+$[0.10,0.90]$ and leaves a median of about 1,693 observations. Trimming changes
+the target population to country-years with greater overlap, so its estimates describe a different population
+from the full-sample estimates. Table~\ref{tab:sclip} shows the
 estimates. The last row for each outcome instead averages, over observations, the median score across
 splits, with standard errors clustered by country only. Those standard errors ignore variation across
 splits. On that basis alone the annual-mean interval excludes zero; once variation across splits is
 included it does not.
 
 \input{tables/s_clipping}
+\input{tables/s_floor}
 
 \section*{S5. Additional allocation results}
 
-The main analysis uses the most recent data. If research per person, GDP per capita and the
-agricultural share are instead averaged over 2000--2023, research per person covers 26.1 per cent of
-exposure among 25 of 86 EMDEs at $\epsilon=0$ and 15.7 per cent at $\epsilon=1$ (25.2 and 19.3 per cent
-in the main analysis), and income-adjusted research intensity covers 27.3 and 20.7 per cent (11.1 and
-14.5). The comparison of all research measures with the best of the four simple rules is unchanged: no
-research measure covers more at any number of countries, or at any population share from 5 to 95 per
-cent, at $\epsilon=0$ or $\epsilon=1$, in the full sample, among EMDEs, or among EMDEs without China and
-India.
+\paragraph{Regret and rules fixed in advance.} Table~\ref{tab:sregret} summarises performance over all
+budgets. With equal costs per country, agricultural workers cover at least as much as all six research-based
+rules in every scenario. With costs proportional to population, the agricultural share does. For $\epsilon$ from 0 to 2
+in steps of 0.1, shortfalls appear only in the two EMDE samples, from $\epsilon=1.3$, and are at most 0.24 points. Table~\ref{tab:svariantsregret}
+repeats this comparison for other exposure measures.
 
+\paragraph{Cost elasticity.} Table~\ref{tab:scost} gives the cost elasticities at which the preferred rule
+changes. At $\alpha=0$ this analysis funds 30 per cent of the number of countries exactly, with the last one
+funded in part, so its values differ slightly from the main table for equal costs. In the grid of 101 values
+of $\alpha$ and 101 of $\epsilon$ used for the figure on cost elasticity in the main text, a research-based
+rule covers more than all four simple rules in 1.3 per cent of cells among EMDEs and in none in the other
+two samples.
+
+\paragraph{Switching values.} Sign changes of $D(\epsilon,k)$ are detected on a grid with steps of 0.02 and
+refined with Brent's method at a tolerance of $2\times10^{-12}$. A grid ten times finer also gives at
+most one sign change for every $k$ in all samples. No two portfolios of climate-AI output and poverty
+targeting have identical coverage at all $\epsilon$ for $k<N$.
+
+\paragraph{Sample of 124 countries.} Table~\ref{tab:s124} reports the full sample without China and India. At
+$\epsilon=1$ poverty targeting covers more than climate-AI output for $k=1,\dots,123$. At $\epsilon=0$ it does so
+except at $k=119$ and $k=120$.
+
+\paragraph{Reference periods.} The main analysis uses the most recent data. If research per person, GDP per
+capita and the agricultural share are instead averaged over 2000--2023, research per person covers 26.1 per
+cent of exposure among 25 of 86 EMDEs at $\epsilon=0$ and 15.7 per cent at $\epsilon=1$ (25.2 and 19.3 per cent
+in the main analysis), and income-adjusted research intensity covers 27.3 and 20.7 per cent (11.1 and
+14.5). Agricultural workers with equal costs, and the agricultural share with proportional costs, still
+cover at least as much as every research-based rule at every budget in the three samples.
+
+\input{tables/s_regret}
+\input{tables/s_variants_regret}
+\input{tables/s_cost}
+\input{tables/s_124}
+\input{tables/variants}
 \input{tables/s_poverty}
 \input{tables/s_permutation}
 \input{tables/s_people}

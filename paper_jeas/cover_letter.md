@@ -6,13 +6,13 @@ The manuscript examines a practical allocation problem facing organisations that
 
 The main findings are:
 
-- No measure of research capacity covers more exposure than the best simple rule at any number of countries funded, whether costs are fixed per country or rise with population.
-- Total climate-AI output covers a large share of exposure only when large countries cost no more to fund than small ones, and even then less than ranking countries by population.
-- The number of agricultural workers is a reliable criterion when costs are fixed per country; poverty and the agricultural share of employment are when costs rise with population.
-- When costs are fixed per country, whether research output or poverty covers more depends on programme size, inequality aversion and whether large countries qualify as poor, and the paper identifies where the ranking switches.
+- With equal costs per country, ranking by the number of agricultural workers matches or exceeds the coverage of every research-based rule at every budget examined, whether exposed people are weighted equally or inversely to household welfare, and reaches at least 94.6% of the maximum attainable coverage when 30 per cent of countries are funded.
+- With costs proportional to population, the agricultural share of employment does so, and poverty targeting reaches 99% of the maximum among emerging and developing economies when poorer households receive more weight. With equal costs per country, poverty targeting reaches only 43%.
+- The preferred criterion changes at a cost elasticity with respect to population of about one half when exposure is weighted inversely to household welfare.
+- Whether research output or poverty covers more depends on programme size, inequality aversion and whether large countries qualify as poor, and the paper identifies where the ranking switches.
 - Evidence that research capacity moderates heat losses in agriculture is inconclusive.
 
-We believe the paper fits the journal's interest in economic and administrative questions, as it concerns the design and accountability of allocation decisions. The manuscript is about 7,300 words, counting 280 words for each table and figure. Technical details are in the supplementary material. The manuscript is not under consideration elsewhere.
+We believe the paper fits the journal's interest in economic and administrative questions, as it concerns the design and accountability of allocation decisions. The manuscript is about 7,950 words, counting 280 words for each table and figure. Technical details are in the supplementary material. The manuscript is not under consideration elsewhere.
 
 Sincerely,
 

@@ -5,7 +5,7 @@ Outputs in submission/:
                              "[Table I about here]" / "[Figure 1 about here]" markers,
                              figure captions listed at the end
   tables.docx                all tables, numbered in Roman numerals, one per page
-  figure1.tif, figure2.tif   figures at 300 dpi (plus the original PDFs)
+  figure1.tif, ...           figures at 300 dpi (plus the original PDFs)
   title_page.docx            title, author details and declarations (not anonymised)
 Run from paper_jeas/: python make_submission.py   (needs pandoc and pdftoppm)
 """
@@ -63,7 +63,7 @@ def pandoc(tex: str, out: Path, citeproc: bool = True) -> None:
     strip_custom_properties(out)
 
 
-GREEK = {r"\epsilon": "ε", r"\tau": "τ", r"\delta": "δ", r"\Delta": "Δ", r"\pi": "π", r"\geq": "≥", r"\leq": "≤",
+GREEK = {r"\epsilon": "ε", r"\alpha": "α", r"\tau": "τ", r"\delta": "δ", r"\Delta": "Δ", r"\pi": "π", r"\geq": "≥", r"\leq": "≤",
          r"\le": "≤", r"\times": "×", r"\in": "∈", r"\ln": "ln", r"\max": "max", r"\min": "min", r"\circ": "°",
          r"\lfloor": "⌊", r"\rfloor": "⌋", r"\{": "{", r"\}": "}", r"\%": "%"}
 
@@ -215,4 +215,5 @@ title_tex = (clean_preamble + "\\begin{document}\n\\maketitle\n"
 pandoc(title_tex, OUT / "title_page.docx", citeproc=False)
 
 shutil.copy(HERE / "supplement.pdf", OUT / "supplementary_material.pdf")
+subprocess.run(["pandoc", str(HERE / "cover_letter.md"), "-o", str(OUT / "cover_letter.docx")], check=True)
 print("written:", sorted(p.name for p in OUT.iterdir()))

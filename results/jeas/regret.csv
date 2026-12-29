@@ -1,0 +1,61 @@
+sample,budget,rule,n_scenarios,mean,median,max,first_share,min_ratio
+All 126,countries,Research per person,250,57.10017,71.14294,94.22714,0.00000,0.00553
+All 126,countries,Income-adjusted research intensity,250,42.89079,44.46318,82.23763,0.00000,0.01425
+All 126,countries,Total climate-AI output,250,22.34584,23.06995,52.23133,0.00000,0.22295
+All 126,countries,Narrow climate-AI output (agriculture),250,18.26705,17.58947,43.42541,0.00000,0.22295
+All 126,countries,Total AI output,250,24.45595,24.12671,52.22952,0.00000,20.78208
+All 126,countries,Total scientific output,250,24.41837,25.50732,54.14207,0.00000,0.22295
+All 126,countries,Population-first,250,5.11602,1.99978,21.23648,1.60000,68.48342
+All 126,countries,Agricultural-workers-first,250,1.00660,0.37967,9.56422,100.00000,80.79420
+All 126,countries,Poorest-first,250,21.67880,12.75850,64.97502,0.00000,1.91916
+All 126,countries,Most-agricultural-first,250,15.80575,4.87213,60.74738,0.00000,1.91916
+All 126,people,Research per person,198,42.01210,45.28545,71.66075,0.00000,0.26021
+All 126,people,Income-adjusted research intensity,198,20.15073,21.28991,38.95535,0.00000,1.12816
+All 126,people,Total climate-AI output,198,35.71826,33.57883,58.95403,0.00000,0.13386
+All 126,people,Narrow climate-AI output (agriculture),198,30.53112,29.20416,56.83109,0.00000,0.13386
+All 126,people,Total AI output,198,35.41144,32.26165,58.87474,0.00000,3.96880
+All 126,people,Total scientific output,198,36.56191,33.72670,58.82927,0.00000,0.13386
+All 126,people,Population-first,198,24.74838,24.27432,54.07940,0.00000,14.05975
+All 126,people,Agricultural-workers-first,198,16.87244,11.84816,50.84598,0.00000,14.05975
+All 126,people,Poorest-first,198,2.24298,1.39988,7.70247,34.34343,73.64775
+All 126,people,Most-agricultural-first,198,1.62712,1.82222,6.95989,65.65657,65.55567
+EMDE 86,countries,Research per person,170,40.20090,45.87785,76.67518,0.00000,0.23527
+EMDE 86,countries,Income-adjusted research intensity,170,39.74578,50.70335,75.12171,0.00000,0.34121
+EMDE 86,countries,Total climate-AI output,170,11.14537,9.15836,27.17341,1.17647,27.69109
+EMDE 86,countries,Narrow climate-AI output (agriculture),170,9.60784,7.92107,29.33387,2.35294,59.03184
+EMDE 86,countries,Total AI output,170,14.65888,12.12296,34.97988,2.35294,27.69109
+EMDE 86,countries,Total scientific output,170,14.04304,10.80763,37.19628,2.35294,27.69109
+EMDE 86,countries,Population-first,170,3.64237,2.21528,16.21366,11.76471,74.06898
+EMDE 86,countries,Agricultural-workers-first,170,1.31038,0.59608,9.64361,91.76471,80.79420
+EMDE 86,countries,Poorest-first,170,31.90124,24.87783,67.12049,0.00000,1.91916
+EMDE 86,countries,Most-agricultural-first,170,23.04523,20.29701,62.75325,0.58824,1.91916
+EMDE 86,people,Research per person,198,32.81025,33.91682,58.46358,0.00000,3.44463
+EMDE 86,people,Income-adjusted research intensity,198,23.46647,23.75231,48.19997,0.00000,4.79421
+EMDE 86,people,Total climate-AI output,198,29.20974,24.80029,53.50725,0.00000,3.80013
+EMDE 86,people,Narrow climate-AI output (agriculture),198,24.90457,22.70153,50.69346,0.00000,13.46222
+EMDE 86,people,Total AI output,198,30.44212,24.84093,53.64998,0.00000,3.80013
+EMDE 86,people,Total scientific output,198,30.46286,25.54102,54.02578,0.00000,3.80013
+EMDE 86,people,Population-first,198,23.25132,21.84956,51.46087,0.00000,13.46222
+EMDE 86,people,Agricultural-workers-first,198,19.82327,16.33370,51.46087,0.00000,13.46222
+EMDE 86,people,Poorest-first,198,2.74047,2.05674,7.95681,37.87879,70.07732
+EMDE 86,people,Most-agricultural-first,198,1.97539,2.14561,6.92225,62.12121,62.81559
+EMDE excl. China and India,countries,Research per person,166,38.32189,40.88470,71.27568,0.00000,0.68556
+EMDE excl. China and India,countries,Income-adjusted research intensity,166,31.98162,34.08535,64.11526,0.00000,0.98092
+EMDE excl. China and India,countries,Total climate-AI output,166,17.60119,17.35422,39.04489,0.00000,5.87210
+EMDE excl. China and India,countries,Narrow climate-AI output (agriculture),166,15.60266,13.11824,42.14919,0.00000,5.87210
+EMDE excl. China and India,countries,Total AI output,166,23.30079,22.91583,50.26183,1.20482,10.71682
+EMDE excl. China and India,countries,Total scientific output,166,22.37187,20.18799,53.44652,1.20482,11.74906
+EMDE excl. China and India,countries,Population-first,166,5.76860,3.85082,23.29705,9.03614,16.79764
+EMDE excl. China and India,countries,Agricultural-workers-first,166,2.06533,1.05248,13.85669,91.56627,16.79764
+EMDE excl. China and India,countries,Poorest-first,166,17.74409,19.25762,39.93196,0.60241,13.74826
+EMDE excl. China and India,countries,Most-agricultural-first,166,15.06254,12.46431,37.80933,0.60241,13.74826
+EMDE excl. China and India,people,Research per person,198,34.24862,34.61254,59.78521,0.00000,3.39331
+EMDE excl. China and India,people,Income-adjusted research intensity,198,21.58667,22.35164,43.45892,0.00000,4.81228
+EMDE excl. China and India,people,Total climate-AI output,198,34.29870,34.20153,54.80827,0.00000,3.98243
+EMDE excl. China and India,people,Narrow climate-AI output (agriculture),198,33.88351,36.56966,57.26000,0.00000,3.98243
+EMDE excl. China and India,people,Total AI output,198,37.86853,39.86739,65.17464,0.00000,3.67090
+EMDE excl. China and India,people,Total scientific output,198,37.95390,41.06718,63.44778,0.00000,3.67090
+EMDE excl. China and India,people,Population-first,198,29.11076,31.33801,52.32211,0.00000,3.67090
+EMDE excl. China and India,people,Agricultural-workers-first,198,19.02812,19.52367,41.28006,0.00000,3.67090
+EMDE excl. China and India,people,Poorest-first,198,3.55669,3.31104,8.64533,20.70707,71.59555
+EMDE excl. China and India,people,Most-agricultural-first,198,2.43612,2.38732,10.08352,79.29293,49.77709

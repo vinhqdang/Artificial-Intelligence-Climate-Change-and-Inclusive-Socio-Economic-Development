@@ -1,0 +1,133 @@
+sample,exposure,budget,rule,eps,share_ge,max_shortfall
+All 126,Main,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Main,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Main,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,Main,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Agricultural workers,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Agricultural workers,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Agricultural workers,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,Agricultural workers,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Rural population,countries,Agricultural-workers-first,0,99.20000,0.56653
+All 126,Rural population,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Rural population,people,Most-agricultural-first,0,91.91919,1.42373
+All 126,Rural population,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,No temperature term,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,No temperature term,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,No temperature term,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,No temperature term,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Heat weight T0=13 lam=0.1,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Heat weight T0=13 lam=0.1,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Heat weight T0=13 lam=0.1,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,Heat weight T0=13 lam=0.1,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Heat weight T0=13 lam=0.05,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Heat weight T0=13 lam=0.05,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Heat weight T0=13 lam=0.05,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,Heat weight T0=13 lam=0.05,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Heat weight T0=20 lam=0.2,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Heat weight T0=20 lam=0.2,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Heat weight T0=20 lam=0.2,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,Heat weight T0=20 lam=0.2,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Agricultural share 2000-23,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Agricultural share 2000-23,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Agricultural share 2000-23,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,Agricultural share 2000-23,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Uniform across deciles,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Uniform across deciles,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Uniform across deciles,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,Uniform across deciles,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Partial reach: internet use,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Partial reach: internet use,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Partial reach: internet use,people,Most-agricultural-first,0,72.72727,2.01087
+All 126,Partial reach: internet use,people,Most-agricultural-first,1,100.00000,0.00000
+All 126,Partial reach: readiness,countries,Agricultural-workers-first,0,100.00000,0.00000
+All 126,Partial reach: readiness,countries,Agricultural-workers-first,1,100.00000,0.00000
+All 126,Partial reach: readiness,people,Most-agricultural-first,0,100.00000,0.00000
+All 126,Partial reach: readiness,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Main,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,Main,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Main,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE 86,Main,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Agricultural workers,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,Agricultural workers,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Agricultural workers,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE 86,Agricultural workers,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Rural population,countries,Agricultural-workers-first,0,98.82353,0.96593
+EMDE 86,Rural population,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Rural population,people,Most-agricultural-first,0,76.76768,2.17465
+EMDE 86,Rural population,people,Most-agricultural-first,1,98.98990,0.54264
+EMDE 86,No temperature term,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,No temperature term,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,No temperature term,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE 86,No temperature term,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Heat weight T0=13 lam=0.1,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,Heat weight T0=13 lam=0.1,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Heat weight T0=13 lam=0.1,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE 86,Heat weight T0=13 lam=0.1,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Heat weight T0=13 lam=0.05,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,Heat weight T0=13 lam=0.05,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Heat weight T0=13 lam=0.05,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE 86,Heat weight T0=13 lam=0.05,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Heat weight T0=20 lam=0.2,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,Heat weight T0=20 lam=0.2,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Heat weight T0=20 lam=0.2,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE 86,Heat weight T0=20 lam=0.2,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Agricultural share 2000-23,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,Agricultural share 2000-23,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Agricultural share 2000-23,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE 86,Agricultural share 2000-23,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Uniform across deciles,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,Uniform across deciles,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Uniform across deciles,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE 86,Uniform across deciles,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Partial reach: internet use,countries,Agricultural-workers-first,0,80.00000,1.37588
+EMDE 86,Partial reach: internet use,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Partial reach: internet use,people,Most-agricultural-first,0,49.49495,6.50710
+EMDE 86,Partial reach: internet use,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE 86,Partial reach: readiness,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE 86,Partial reach: readiness,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE 86,Partial reach: readiness,people,Most-agricultural-first,0,77.77778,1.08267
+EMDE 86,Partial reach: readiness,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Main,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,Main,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Main,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Main,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Agricultural workers,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,Agricultural workers,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Agricultural workers,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Agricultural workers,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Rural population,countries,Agricultural-workers-first,0,98.79518,1.89474
+EMDE excl. China and India,Rural population,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Rural population,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Rural population,people,Most-agricultural-first,1,96.96970,0.90670
+EMDE excl. China and India,No temperature term,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,No temperature term,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,No temperature term,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,No temperature term,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=13 lam=0.1,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=13 lam=0.1,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=13 lam=0.1,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=13 lam=0.1,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=13 lam=0.05,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=13 lam=0.05,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=13 lam=0.05,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=13 lam=0.05,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=20 lam=0.2,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=20 lam=0.2,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=20 lam=0.2,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Heat weight T0=20 lam=0.2,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Agricultural share 2000-23,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,Agricultural share 2000-23,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Agricultural share 2000-23,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Agricultural share 2000-23,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Uniform across deciles,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,Uniform across deciles,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Uniform across deciles,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Uniform across deciles,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Partial reach: internet use,countries,Agricultural-workers-first,0,79.51807,2.60946
+EMDE excl. China and India,Partial reach: internet use,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Partial reach: internet use,people,Most-agricultural-first,0,60.60606,2.00399
+EMDE excl. China and India,Partial reach: internet use,people,Most-agricultural-first,1,100.00000,0.00000
+EMDE excl. China and India,Partial reach: readiness,countries,Agricultural-workers-first,0,100.00000,0.00000
+EMDE excl. China and India,Partial reach: readiness,countries,Agricultural-workers-first,1,100.00000,0.00000
+EMDE excl. China and India,Partial reach: readiness,people,Most-agricultural-first,0,100.00000,0.00000
+EMDE excl. China and India,Partial reach: readiness,people,Most-agricultural-first,1,100.00000,0.00000

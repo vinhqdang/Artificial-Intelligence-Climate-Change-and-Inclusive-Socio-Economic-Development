@@ -148,7 +148,7 @@ rows = []
 for sn, d, k in [("All 126", full, 37), ("EMDE 86", em, 25)]:
     for n, pv in [("GDP per capita 2022", d.ln_gdppc), ("GDP per capita 2000-23 mean", d.ln_gdppc_avg), ("Household welfare", d.welfare)]:
         a_, b_ = top(d.K, k), top(-pv, k); f = lambda e: mass(d, e)[a_].sum() - mass(d, e)[b_].sum()
-        z = np.array([f(e) for e in np.arange(0, 3.01, .05)]); j = np.flatnonzero(z[:-1] * z[1:] < 0)
+        z = np.array([f(e) for e in np.arange(0, 2.01, .05)]); j = np.flatnonzero(z[:-1] * z[1:] < 0)
         rows.append([sn, n, k, 100 * mass(d, 0)[b_].sum(), 100 * mass(d, 1)[b_].sum(), len(j), brentq(f, .05 * j[0], .05 * (j[0] + 1)) if len(j) else np.nan, "IND" in d.index[b_], int(pv.rank()["IND"])])
         for sh in (.3,): rows[-1] += [cov_pop(-pv, d, mass(d, 0), sh), cov_pop(-pv, d, mass(d, 1), sh)]
 pdn = pd.DataFrame(rows, columns="sample definition k eps0 eps1 crossings eps_star india_selected india_rank people_eps0 people_eps1".split()); pdn.to_csv(OUT / "alloc_poverty_definitions.csv", index=False, float_format="%.5f"); print("POVDEF"); print(pdn.round(3).to_string())
@@ -158,10 +158,13 @@ for a, sn, k0 in [(ax[0], "All 126", 37), (ax[1], "EMDE 86", 25)]:
     D = grids[sn][:, :-1]; kk = np.arange(1, D.shape[1] + 1)
     im = a.pcolormesh(kk, G, D, cmap="PuOr_r", vmin=-40, vmax=40, shading="nearest", rasterized=True)
     a.contour(kk, G, D, levels=[0], colors="black", linewidths=1); a.axvline(k0, color="black", lw=.8, ls=":")
+    es = float(th[(th["sample"] == sn) & (th.k == k0)].eps_star.iloc[0]); box = dict(boxstyle="round,pad=.2", fc="white", ec="none", alpha=.9)
+    a.plot(k0, es, "o", ms=5, color="black", mec="white", zorder=5); a.annotate(rf"$k={k0}$: $\epsilon^*={es:.2f}$", (k0, es), (k0 + 4, es + .3), ha="left", fontsize=7.5, bbox=box, zorder=6)
+    a.annotate("India enters\npoverty portfolio\n($k=42$)", (42, .3 if k0 == 37 else .8), (74 if k0 == 37 else 60, .55 if k0 == 37 else .35), ha="center", va="center", fontsize=7.5, bbox=box, arrowprops=dict(arrowstyle="->", lw=.8), zorder=6)
     a.set_title(("A. All 126 countries" if a is ax[0] else "B. 86 emerging and developing economies"), fontsize=9)
     a.set_xlabel("Number of countries funded", fontsize=8); a.tick_params(labelsize=8)
 ax[0].set_ylabel(r"Inequality aversion $\epsilon$", fontsize=8)
-cb = fig.colorbar(im, ax=ax, pad=.02, extend="both"); cb.set_label("Total output minus poorest-first\n(percentage points)", fontsize=8); cb.ax.tick_params(labelsize=8)
+cb = fig.colorbar(im, ax=ax, pad=.02, extend="both"); cb.set_label("Coverage difference (percentage points)", fontsize=8); cb.ax.tick_params(labelsize=8)
 for x in ("pdf", "png"): fig.savefig(OUT / f"fig_threshold.{x}", dpi=300, bbox_inches="tight")
 
 # country ranks

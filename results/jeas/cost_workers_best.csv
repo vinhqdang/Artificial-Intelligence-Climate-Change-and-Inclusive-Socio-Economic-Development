@@ -1,0 +1,16 @@
+sample,eps,last_alpha_workers_best,switches,next_rule
+All 126,0.0,0.68,1,Most-agricultural-first
+All 126,0.5,0.57,1,Most-agricultural-first
+All 126,1.0,0.46,1,Most-agricultural-first
+All 126,1.5,0.16,1,Most-agricultural-first
+All 126,2.0,0.09,1,Most-agricultural-first
+EMDE 86,0.0,0.8,3,Most-agricultural-first
+EMDE 86,0.5,0.6,1,Population-first
+EMDE 86,1.0,0.51,1,Most-agricultural-first
+EMDE 86,1.5,0.41,1,Most-agricultural-first
+EMDE 86,2.0,0.27,1,Most-agricultural-first
+EMDE excl. China and India,0.0,0.63,1,Most-agricultural-first
+EMDE excl. China and India,0.5,0.51,1,Most-agricultural-first
+EMDE excl. China and India,1.0,0.43,1,Most-agricultural-first
+EMDE excl. China and India,1.5,0.36,1,Most-agricultural-first
+EMDE excl. China and India,2.0,0.09,1,Most-agricultural-first
